@@ -48,7 +48,7 @@ lab_payload <- list(
 ```
 
 ::: {.banner-historico}
-**Enfoque híbrido de ciencia abierta (`GNU GPL-3.0-only`):** Esta sección combina un **Laboratorio Interactivo en vivo** (corre en tu navegador en tiempo real sin servidor externo para experimentar con los modelos **SEAIHR**, **Curva de Richards** sobre las 6 olas reales de Costa Rica y **Tasa de Reproducción <i>R</i><sub>t</sub>**), la **colección navegable en HTML de los 13 manuales técnicos `.Rmd`/`.qmd`** del CIOdD-UCR y el explorador completo de los **`r nrow(mods)` activos de código y visores Power BI**.
+**Enfoque híbrido de ciencia abierta (`GNU GPL-3.0-only`):** Esta sección combina un **Laboratorio Interactivo en vivo** (corre en tu navegador en tiempo real sin servidor externo para experimentar con los modelos **SEAIHR**, **Curva de Richards** sobre las 6 olas reales de Costa Rica y **Tasa de Reproducción <i>R</i><sub>t</sub>**), la **colección navegable en HTML de los 13 manuales técnicos `.Rmd`/`.qmd`** del CIOdD-UCR y el explorador completo de los **`r nrow(mods)` activos de código y visores Power BI**. Para modelado **SEIRS semanal, tendencia logarítmica y <i>R</i><sub>t</sub> sobre toda la serie continua 2020–2026 (353 SE)**, visite el [Laboratorio de Continuidad 2020–2026](continuidad-2024-2026.html#laboratorio-continuidad).
 :::
 
 ## 1. Laboratorio Interactivo de Modelos (Ejecución en Vivo en el Navegador) {#laboratorio}

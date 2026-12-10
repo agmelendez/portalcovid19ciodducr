@@ -421,11 +421,11 @@ def main():
         if not found:
             add("CIFRAS-CRUCE", "ALTA", "index.html", f"Cifra oficial '{lbl}' ({expected}) no encontrada en index.html")
 
-    # Check 16 products in datapackage.json and datos-abiertos.html
+    # Check 17 products in datapackage.json and datos-abiertos.html (including producto17 continuity)
     dp_prods = len(dp.get("resources", []))
-    prod_missing_html = [f"producto{i:02d}" for i in range(1, 17) if f"producto{i:02d}" not in da_txt]
-    if dp_prods < 16:
-        add("CIFRAS-CRUCE", "ALTA", "datapackage.json", f"Solo {dp_prods} recursos en datapackage.json (se esperaban >= 16)")
+    prod_missing_html = [f"producto{i:02d}" for i in range(1, 18) if f"producto{i:02d}" not in da_txt]
+    if dp_prods < 17:
+        add("CIFRAS-CRUCE", "ALTA", "datapackage.json", f"Solo {dp_prods} recursos en datapackage.json (se esperaban >= 17)")
     if prod_missing_html:
         add("CIFRAS-CRUCE", "ALTA", "datos-abiertos.html", f"Productos ausentes en datos-abiertos.html: {prod_missing_html}")
 

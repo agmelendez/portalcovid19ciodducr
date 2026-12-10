@@ -1,8 +1,8 @@
 {
-  "total_html_pages": 31,
+  "total_html_pages": 32,
   "english_native_pages": 3,
   "bilingual_switcher_present": true,
-  "datapackage_resources": 16,
+  "datapackage_resources": 17,
   "etl_mvp_passed": true,
   "etl_fase3_passed": true,
   "kpi_cross_checks": [

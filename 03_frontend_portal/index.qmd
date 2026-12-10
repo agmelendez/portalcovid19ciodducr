@@ -1,6 +1,6 @@
 ---
 title: "MEGAREPOSITORIO COVID-19 Costa Rica"
-subtitle: "Portal de Memoria Científica, Datos Abiertos, SIG Distrital y Modelado Epidemiológico (2020–2024) · CIOdD-UCR"
+subtitle: "Portal de Memoria Científica, Datos Abiertos, SIG Distrital y Vigilancia Epidemiológica Continua (2020–2026) · CIOdD-UCR"
 toc: false
 ---
 
@@ -25,20 +25,20 @@ h <- function(x) htmlEscape(as.character(x), attribute = TRUE)
 <section class="ucr-hero" aria-label="Presentación del MEGAREPOSITORIO COVID-19 Costa Rica">
   <div class="ucr-hero-inner">
 <span class="ucr-hero-eyebrow">Proyecto UCR 748-C0-245 · Ciencia Abierta y Memoria Científica</span>
-<h2 class="ucr-hero-title">Cuatro años de vigilancia epidemiológica, modelado matemático y datos abiertos para Costa Rica</h2>
+<h2 class="ucr-hero-title">Seis años de vigilancia epidemiológica, modelado matemático y datos abiertos para Costa Rica (2020–2026)</h2>
 <p>Este portal preserva, valida y pone a disposición pública el acervo integral de series epidemiológicas, modelos en R/MATLAB/Power BI, cartografía hasta escala de <strong>487 distritos</strong>, informes técnicos, presentaciones y memoria audiovisual producido por el <strong>Centro de Investigación Observatorio del Desarrollo (CIOdD-UCR)</strong> junto a <strong>8 unidades académicas UCR</strong> y las principales instituciones del Estado costarricense.</p>
 <div class="ucr-hero-actions">
-<a class="btn-hero-primary" href="mapa-cantonal.html">Explorar SIG 82 Cantones / 487 Distritos</a>
+<a class="btn-hero-primary" href="continuidad-2024-2026.html">Continuidad 2020–2026 y Laboratorio SEIRS</a>
+<a class="btn-hero-secondary" href="mapa-cantonal.html">Explorar SIG 82 Cantones / 487 Distritos</a>
 <a class="btn-hero-secondary" href="vigilancia.html">Ver Vigilancia, Olas y Rt</a>
-<a class="btn-hero-secondary" href="modelos-y-sistema-r.html">Sistema en R y Modelos</a>
-<a class="btn-hero-secondary" href="datos-abiertos.html">Descargar Datos Abiertos</a>
+<a class="btn-hero-secondary" href="datos-abiertos.html">Descargar 17 Productos Abiertos</a>
 </div>
   </div>
 </section>
 
 ::: {.banner-alerta-corte}
 **Aviso de continuidad de series (Ciberataque institucional a la CCSS — Mayo/Junio 2022):**
-La serie diaria nacional, cantonal y distrital continua (`archived`) cubre **816 días consecutivos** del **`r kpi$corte_diario_inicio`** al **`r kpi$corte_diario_fin`** (víspera del ciberataque a los sistemas EDUS de la CCSS, totalizando **904,934 casos** consistentes en las tres escalas territoriales). El seguimiento posterior hasta agosto de 2024 se ofrece por separado en frecuencia de **Semana Epidemiológica (`post-apagón`)** en `producto04_serie_semanal_post_apagon`.
+La serie diaria nacional, cantonal y distrital continua (`archived`) cubre **816 días consecutivos** del **`r kpi$corte_diario_inicio`** al **`r kpi$corte_diario_fin`** (víspera del ciberataque a los sistemas EDUS de la CCSS, totalizando **904,934 casos** consistentes en las tres escalas territoriales). El seguimiento semanal se extiende ahora por **353 Semanas Epidemiológicas (2020–2026)** enlazando `producto04` (`post-apagón`, con 30 fechas de 2024 auditadas) con los **Boletines Epidemiológicos oficiales del MINSA (`producto17`, hasta SE 46–48 de 2026)**.
 :::
 
 ## Indicadores clave del acervo verificado
@@ -57,7 +57,7 @@ La serie diaria nacional, cantonal y distrital continua (`archived`) cubre **816
   <div class="kpi-card">
 <div class="kpi-label">Resolución territorial SIG</div>
 <div class="kpi-value">`r kpi$cantones_mapeados` / `r kpi$distritos_mapeados`</div>
-<div class="kpi-meta">82 cantones y 487 distritos mapeados en WGS84 + Índice RISK/IDS + `r kpi$semanas_serie_extendida` SE hasta 2024</div>
+<div class="kpi-meta">82 cantones y 487 distritos mapeados en WGS84 + Índice RISK/IDS + 353 SE (2020–2026)</div>
   </div>
   <div class="kpi-card kpi-verde">
 <div class="kpi-label">Dosis de vacuna registradas</div>
@@ -84,7 +84,11 @@ La serie diaria nacional, cantonal y distrital continua (`archived`) cubre **816
   </a>
   <a class="quick-nav-tile" href="vigilancia.html">
 <span class="qnt-title">Vigilancia, Olas y Rt</span>
-<span class="qnt-sub">5 tableros interactivos SVG (2020–2024) con tablas y CSV</span>
+<span class="qnt-sub">5 tableros interactivos SVG (2020–2026) con tablas y CSV</span>
+  </a>
+  <a class="quick-nav-tile" href="continuidad-2024-2026.html">
+<span class="qnt-title">Continuidad 2023–2026 y SEIRS</span>
+<span class="qnt-sub">Boletines MINSA (353 SE), Rt semanal, SEIRS, IRAS/IRAG/HNN y PJ.2.1</span>
   </a>
   <a class="quick-nav-tile" href="pediatria-hnn-y-respiratoria.html">
 <span class="qnt-title">Pediatría HNN e IRAG/ETIS</span>
@@ -103,8 +107,8 @@ La serie diaria nacional, cantonal y distrital continua (`archived`) cubre **816
 <span class="qnt-sub">`r nrow(mods)` scripts R/Shiny, SEAIHR, ARIMA, MATLAB, DuckDB y Power BI</span>
   </a>
   <a class="quick-nav-tile" href="datos-abiertos.html">
-<span class="qnt-title">16 Productos de Datos</span>
-<span class="qnt-sub">Catálogo completo Producto 01–16 en UTF-8 (CC BY 4.0)</span>
+<span class="qnt-title">17 Productos de Datos</span>
+<span class="qnt-sub">Catálogo completo Producto 01–17 en UTF-8 (CC BY 4.0)</span>
   </a>
   <a class="quick-nav-tile" href="biblioteca-recursos.html">
 <span class="qnt-title">Biblioteca de Recursos (`r nrow(bib)`)</span>
@@ -145,7 +149,7 @@ La serie diaria nacional, cantonal y distrital continua (`archived`) cubre **816
 <div>
 <span class="badge-estado badge-archived">Eje 1 · `r fmt_num(cat_idx$totals$by_eje_tematico[["Eje 1 · Vigilancia y Escenarios Epidemiológicos"]])` activos</span>
 <h3>Vigilancia y Escenarios Epidemiológicos</h3>
-<p>Series diarias nacionales (2020–2022), continuidad semanal post-apagón CCSS (2020–2024), delimitación de las 6 olas pandémicas y tasa de reproducción efectiva <i>R</i><sub>t</sub>.</p>
+<p>Series diarias nacionales (2020–2022), continuidad semanal unificada (2020–2026 · 353 SE desde boletines MINSA), delimitación de las 6 olas pandémicas, tasa de reproducción efectiva <i>R</i><sub>t</sub> y vigilancia genómica (PJ.2.1).</p>
 </div>
 <a class="btn-ucr-sec" href="vigilancia.html">Ver tablero de vigilancia</a>
   </div>

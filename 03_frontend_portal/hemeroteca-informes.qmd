@@ -1,6 +1,6 @@
 ---
 title: "Hemeroteca de Informes Técnicos y Publicaciones en PDF"
-subtitle: "543 informes, boletines, artículos, compilados y notas de divulgación propios del acervo curado CIOdD-UCR"
+subtitle: "547 informes, boletines, artículos, compilados y notas de divulgación propios del acervo curado CIOdD-UCR (2020–2026)"
 toc: false
 ---
 
@@ -33,6 +33,14 @@ cat('\n```{=html}\n', paste(cards, collapse = "\n"), '\n```\n', sep = "")
 ## Informes y libros emblemáticos recomendados
 
 <div class="cards-grid">
+  <div class="portal-card">
+<div>
+<span class="badge-estado badge-vigente">Nuevo · 2025–2026</span>
+<h3>Boletines de Continuidad CIOdD-UCR (PJ.2.1, IRA y Tendencias 2026)</h3>
+<p>Incluye el <em>Boletín Especial COVID-19 y variante PJ.2.1 (SE 45–48 de 2026)</em>, <em>Patrones Epidemiológicos SE 40–46</em>, <em>IRA Costa Rica 2022–2026</em> y <em>Tendencias Epidemiológicas 2025–2026 v2</em>.</p>
+</div>
+<button type="button" class="btn-ucr" data-quick-serie="Boletines de Continuidad CIOdD-UCR (2025–2026)">Filtrar boletines 2025–2026 (4 PDFs)</button>
+  </div>
   <div class="portal-card">
 <div>
 <span class="badge-estado badge-archived">Serie UCR–MS–MIDEPLAN</span>

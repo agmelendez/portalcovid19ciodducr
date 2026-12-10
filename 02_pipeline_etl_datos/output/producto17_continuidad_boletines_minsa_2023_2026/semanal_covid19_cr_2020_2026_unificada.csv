@@ -1,0 +1,354 @@
+semana_orden,anio_epi,semana_epidem,clave_se,fecha_inicio,fecha_fin,casos_semanales,fallecidos_semana,hospitalizados_valor,hosp_salon,hosp_uci,tipo_medicion_hosp,brotes_semana,regimen_vigilancia,fuente_serie,boletin_ref,qc_flag
+1,2020,10,2020-SE10,2020-03-01,2020-03-07,7,,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+2,2020,11,2020-SE11,2020-03-08,2020-03-14,20,,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+3,2020,12,2020-SE12,2020-03-15,2020-03-21,90,2,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+4,2020,13,2020-SE13,2020-03-22,2020-03-28,178,,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+5,2020,14,2020-SE14,2020-03-29,2020-04-04,140,,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+6,2020,15,2020-SE15,2020-04-05,2020-04-11,142,1,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+7,2020,16,2020-SE16,2020-04-12,2020-04-18,78,1,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+8,2020,17,2020-SE17,2020-04-19,2020-04-25,38,2,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+9,2020,18,2020-SE18,2020-04-26,2020-05-02,40,,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+10,2020,19,2020-SE19,2020-05-03,2020-05-09,47,,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+11,2020,20,2020-SE20,2020-05-10,2020-05-16,73,4,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+12,2020,21,2020-SE21,2020-05-17,2020-05-23,65,,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+13,2020,22,2020-SE22,2020-05-24,2020-05-30,129,,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+14,2020,23,2020-SE23,2020-05-31,2020-06-06,216,,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+15,2020,24,2020-SE24,2020-06-07,2020-06-13,399,2,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+16,2020,25,2020-SE25,2020-06-14,2020-06-20,465,,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+17,2020,26,2020-SE26,2020-06-21,2020-06-27,852,1,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+18,2020,27,2020-SE27,2020-06-28,2020-07-04,1642,5,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+19,2020,28,2020-SE28,2020-07-05,2020-07-11,2610,10,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+20,2020,29,2020-SE29,2020-07-12,2020-07-18,3320,26,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+21,2020,30,2020-SE30,2020-07-19,2020-07-25,4049,44,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+22,2020,31,2020-SE31,2020-07-26,2020-08-01,3587,56,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+23,2020,32,2020-SE32,2020-08-02,2020-08-08,4615,74,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+24,2020,33,2020-SE33,2020-08-09,2020-08-15,4935,63,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+25,2020,34,2020-SE34,2020-08-16,2020-08-22,5347,57,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+26,2020,35,2020-SE35,2020-08-23,2020-08-29,6615,70,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+27,2020,36,2020-SE36,2020-08-30,2020-09-05,7221,60,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+28,2020,37,2020-SE37,2020-09-06,2020-09-12,8534,112,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+29,2020,38,2020-SE38,2020-09-13,2020-09-19,8258,116,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+30,2020,39,2020-SE39,2020-09-20,2020-09-26,8337,122,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+31,2020,40,2020-SE40,2020-09-27,2020-10-03,7133,122,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+32,2020,41,2020-SE41,2020-10-04,2020-10-10,8257,126,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+33,2020,42,2020-SE42,2020-10-11,2020-10-17,8075,107,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+34,2020,43,2020-SE43,2020-10-18,2020-10-24,7574,99,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+35,2020,44,2020-SE44,2020-10-25,2020-10-31,6883,103,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+36,2020,45,2020-SE45,2020-11-01,2020-11-07,6392,79,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+37,2020,46,2020-SE46,2020-11-08,2020-11-14,6860,82,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+38,2020,47,2020-SE47,2020-11-15,2020-11-21,7499,78,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+39,2020,48,2020-SE48,2020-11-22,2020-11-28,7526,76,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+40,2020,49,2020-SE49,2020-11-29,2020-12-05,6643,93,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+41,2020,50,2020-SE50,2020-12-06,2020-12-12,7205,120,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+42,2020,51,2020-SE51,2020-12-13,2020-12-19,6395,98,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+43,2020,52,2020-SE52,2020-12-20,2020-12-26,6116,106,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+44,2021,0,2021-SE00,2020-12-27,2021-01-02,6523,88,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+45,2021,1,2021-SE01,2021-01-03,2021-01-09,7519,117,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+46,2021,2,2021-SE02,2021-01-10,2021-01-16,6496,111,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+47,2021,3,2021-SE03,2021-01-17,2021-01-23,4814,99,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+48,2021,4,2021-SE04,2021-01-24,2021-01-30,3885,80,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+49,2021,5,2021-SE05,2021-01-31,2021-02-06,3100,68,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+50,2021,6,2021-SE06,2021-02-07,2021-02-13,2633,39,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+51,2021,7,2021-SE07,2021-02-14,2021-02-20,2650,52,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+52,2021,8,2021-SE08,2021-02-21,2021-02-27,2479,32,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+53,2021,9,2021-SE09,2021-02-28,2021-03-06,2350,32,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+54,2021,10,2021-SE10,2021-03-07,2021-03-13,2517,32,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+55,2021,11,2021-SE11,2021-03-14,2021-03-20,2817,30,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+56,2021,12,2021-SE12,2021-03-21,2021-03-27,3316,39,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+57,2021,13,2021-SE13,2021-03-28,2021-04-03,2743,45,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+58,2021,14,2021-SE14,2021-04-04,2021-04-10,4986,43,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+59,2021,15,2021-SE15,2021-04-11,2021-04-17,6202,60,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+60,2021,16,2021-SE16,2021-04-18,2021-04-24,9123,59,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+61,2021,17,2021-SE17,2021-04-25,2021-05-01,14222,111,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+62,2021,18,2021-SE18,2021-05-02,2021-05-08,14533,132,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+63,2021,19,2021-SE19,2021-05-09,2021-05-15,18021,185,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+64,2021,20,2021-SE20,2021-05-16,2021-05-22,16128,226,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+65,2021,21,2021-SE21,2021-05-23,2021-05-29,14776,196,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+66,2021,22,2021-SE22,2021-05-30,2021-06-05,13375,182,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+67,2021,23,2021-SE23,2021-06-06,2021-06-12,11727,171,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+68,2021,24,2021-SE24,2021-06-13,2021-06-19,10670,144,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+69,2021,25,2021-SE25,2021-06-20,2021-06-26,10356,124,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+70,2021,26,2021-SE26,2021-06-27,2021-07-03,10073,89,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+71,2021,27,2021-SE27,2021-07-04,2021-07-10,9237,83,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+72,2021,28,2021-SE28,2021-07-11,2021-07-17,9189,94,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+73,2021,29,2021-SE29,2021-07-18,2021-07-24,8684,69,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+74,2021,30,2021-SE30,2021-07-25,2021-07-31,8449,93,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+75,2021,31,2021-SE31,2021-08-01,2021-08-07,10151,94,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+76,2021,32,2021-SE32,2021-08-08,2021-08-14,11736,89,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+77,2021,33,2021-SE33,2021-08-15,2021-08-21,12608,105,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+78,2021,34,2021-SE34,2021-08-22,2021-08-28,15367,127,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+79,2021,35,2021-SE35,2021-08-29,2021-09-04,16601,136,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+80,2021,36,2021-SE36,2021-09-05,2021-09-11,17667,187,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+81,2021,37,2021-SE37,2021-09-12,2021-09-18,15182,211,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+82,2021,38,2021-SE38,2021-09-19,2021-09-25,15941,223,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+83,2021,39,2021-SE39,2021-09-26,2021-10-02,12490,227,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+84,2021,40,2021-SE40,2021-10-03,2021-10-09,9333,200,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+85,2021,41,2021-SE41,2021-10-10,2021-10-16,6817,178,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+86,2021,42,2021-SE42,2021-10-17,2021-10-23,4614,142,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+87,2021,43,2021-SE43,2021-10-24,2021-10-30,3411,87,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+88,2021,44,2021-SE44,2021-10-31,2021-11-06,2537,97,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+89,2021,45,2021-SE45,2021-11-07,2021-11-13,1723,60,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+90,2021,46,2021-SE46,2021-11-14,2021-11-20,1362,50,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+91,2021,47,2021-SE47,2021-11-21,2021-11-27,1013,35,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+92,2021,48,2021-SE48,2021-11-28,2021-12-04,754,26,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+93,2021,49,2021-SE49,2021-12-05,2021-12-11,562,18,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+94,2021,50,2021-SE50,2021-12-12,2021-12-18,572,7,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+95,2021,51,2021-SE51,2021-12-19,2021-12-25,1104,11,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+96,2021,52,2021-SE52,2021-12-26,2022-01-01,3385,7,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+97,2022,1,2022-SE01,2022-01-02,2022-01-08,14628,21,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+98,2022,2,2022-SE02,2022-01-09,2022-01-15,26672,34,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+99,2022,3,2022-SE03,2022-01-16,2022-01-22,34297,49,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+100,2022,4,2022-SE04,2022-01-23,2022-01-29,39611,85,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+101,2022,5,2022-SE05,2022-01-30,2022-02-05,39036,111,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+102,2022,6,2022-SE06,2022-02-06,2022-02-12,34191,126,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+103,2022,7,2022-SE07,2022-02-13,2022-02-19,24762,122,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+104,2022,8,2022-SE08,2022-02-20,2022-02-26,18137,107,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+105,2022,9,2022-SE09,2022-02-27,2022-03-05,11318,84,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+106,2022,10,2022-SE10,2022-03-06,2022-03-12,7970,74,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+107,2022,11,2022-SE11,2022-03-13,2022-03-19,6384,61,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+108,2022,12,2022-SE12,2022-03-20,2022-03-26,5153,39,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+109,2022,13,2022-SE13,2022-03-27,2022-04-02,4563,42,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+110,2022,14,2022-SE14,2022-04-03,2022-04-09,3977,34,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+111,2022,15,2022-SE15,2022-04-10,2022-04-16,2359,22,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+112,2022,16,2022-SE16,2022-04-17,2022-04-23,4233,31,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+113,2022,17,2022-SE17,2022-04-24,2022-04-30,4737,13,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+114,2022,18,2022-SE18,2022-05-01,2022-05-07,7558,24,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+115,2022,19,2022-SE19,2022-05-08,2022-05-14,10213,24,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+116,2022,20,2022-SE20,2022-05-15,2022-05-21,12925,25,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+117,2022,21,2022-SE21,2022-05-22,2022-05-28,15525,31,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+118,2022,22,2022-SE22,2022-05-29,2022-06-04,14938,8,,,,,,pre_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+119,2022,23,2022-SE23,2022-06-05,2022-06-11,16554,13,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+120,2022,24,2022-SE24,2022-06-12,2022-06-18,17324,26,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+121,2022,25,2022-SE25,2022-06-19,2022-06-25,18010,38,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+122,2022,26,2022-SE26,2022-06-26,2022-07-02,20357,27,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+123,2022,27,2022-SE27,2022-07-03,2022-07-09,17220,29,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+124,2022,28,2022-SE28,2022-07-10,2022-07-16,19038,37,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+125,2022,29,2022-SE29,2022-07-17,2022-07-23,16010,50,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+126,2022,30,2022-SE30,2022-07-24,2022-07-30,13310,35,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+127,2022,31,2022-SE31,2022-07-31,2022-08-06,11467,32,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+128,2022,32,2022-SE32,2022-08-07,2022-08-13,10663,28,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+129,2022,33,2022-SE33,2022-08-14,2022-08-20,8891,28,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+130,2022,34,2022-SE34,2022-08-21,2022-08-27,8913,31,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+131,2022,35,2022-SE35,2022-08-28,2022-09-03,8166,26,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+132,2022,36,2022-SE36,2022-09-04,2022-09-10,6177,20,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+133,2022,37,2022-SE37,2022-09-11,2022-09-17,6020,20,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+134,2022,38,2022-SE38,2022-09-18,2022-09-24,5033,13,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+135,2022,39,2022-SE39,2022-09-25,2022-10-01,4729,10,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+136,2022,40,2022-SE40,2022-10-02,2022-10-08,2996,10,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+137,2022,41,2022-SE41,2022-10-09,2022-10-15,2528,10,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+138,2022,42,2022-SE42,2022-10-16,2022-10-22,2535,10,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+139,2022,43,2022-SE43,2022-10-23,2022-10-29,2703,10,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+140,2022,44,2022-SE44,2022-10-30,2022-11-05,2448,10,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+141,2022,45,2022-SE45,2022-11-06,2022-11-12,2808,12,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+142,2022,46,2022-SE46,2022-11-13,2022-11-19,2538,7,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+143,2022,47,2022-SE47,2022-11-20,2022-11-26,2779,8,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+144,2022,48,2022-SE48,2022-11-27,2022-12-03,3552,5,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+145,2022,49,2022-SE49,2022-12-04,2022-12-10,4031,8,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+146,2022,50,2022-SE50,2022-12-11,2022-12-17,5190,13,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+147,2022,51,2022-SE51,2022-12-18,2022-12-24,5155,13,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+148,2022,52,2022-SE52,2022-12-25,2022-12-31,4978,19,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+149,2023,1,2023-SE01,2023-01-01,2023-01-07,5712,19,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+150,2023,2,2023-SE02,2023-01-08,2023-01-14,4857,19,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+151,2023,3,2023-SE03,2023-01-15,2023-01-21,3928,16,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+152,2023,4,2023-SE04,2023-01-22,2023-01-28,4213,23,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+153,2023,5,2023-SE05,2023-01-29,2023-02-04,4223,14,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+154,2023,6,2023-SE06,2023-02-05,2023-02-11,4485,19,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+155,2023,7,2023-SE07,2023-02-12,2023-02-18,5126,16,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+156,2023,8,2023-SE08,2023-02-19,2023-02-25,5563,15,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+157,2023,9,2023-SE09,2023-02-26,2023-03-04,4927,21,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+158,2023,10,2023-SE10,2023-03-05,2023-03-11,4423,25,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+159,2023,11,2023-SE11,2023-03-12,2023-03-18,3143,17,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+160,2023,12,2023-SE12,2023-03-19,2023-03-25,3163,17,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+161,2023,13,2023-SE13,2023-03-26,2023-04-01,2408,15,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+162,2023,14,2023-SE14,2023-04-02,2023-04-08,1082,11,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+163,2023,15,2023-SE15,2023-04-09,2023-04-15,1231,13,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+164,2023,16,2023-SE16,2023-04-16,2023-04-22,1173,12,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+165,2023,17,2023-SE17,2023-04-23,2023-04-29,928,11,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+166,2023,18,2023-SE18,2023-04-30,2023-05-06,965,4,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+167,2023,19,2023-SE19,2023-05-07,2023-05-13,1037,7,79,72,7,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.18,OK_VALIDADO_MINSA
+168,2023,20,2023-SE20,2023-05-14,2023-05-20,987,1,74,67,7,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.19,OK_VALIDADO_MINSA
+169,2023,21,2023-SE21,2023-05-21,2023-05-27,906,5,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.20,OK_VALIDADO_MINSA
+170,2023,22,2023-SE22,2023-05-28,2023-06-03,902,3,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+171,2023,23,2023-SE23,2023-06-04,2023-06-10,772,2,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+172,2023,24,2023-SE24,2023-06-11,2023-06-17,805,2,,,,,1,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.23,OK
+173,2023,25,2023-SE25,2023-06-18,2023-06-24,835,6,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+174,2023,26,2023-SE26,2023-06-25,2023-07-01,815,10,39,,,promedio_semanal,0,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.25,OK_VALIDADO_MINSA
+175,2023,27,2023-SE27,2023-07-02,2023-07-08,632,9,55,,,promedio_semanal,2,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.26,OK_VALIDADO_MINSA
+176,2023,28,2023-SE28,2023-07-09,2023-07-15,329,8,58,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.27,OK
+177,2023,29,2023-SE29,2023-07-16,2023-07-22,311,11,59,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.28,OK_VALIDADO_MINSA
+178,2023,30,2023-SE30,2023-07-23,2023-07-29,253,1,64,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.29,OK_VALIDADO_MINSA
+179,2023,31,2023-SE31,2023-07-30,2023-08-05,227,4,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.30,OK_VALIDADO_MINSA
+180,2023,32,2023-SE32,2023-08-06,2023-08-12,240,4,46,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.31,OK_VALIDADO_MINSA
+181,2023,33,2023-SE33,2023-08-13,2023-08-19,236,9,46,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.32,OK_VALIDADO_MINSA
+182,2023,34,2023-SE34,2023-08-20,2023-08-26,235,2,49,,,promedio_semanal,1,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.33,OK_VALIDADO_MINSA
+183,2023,35,2023-SE35,2023-08-27,2023-09-02,183,2,54,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.34,OK_VALIDADO_MINSA
+184,2023,36,2023-SE36,2023-09-03,2023-09-09,204,9,56,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.35,OK_VALIDADO_MINSA
+185,2023,37,2023-SE37,2023-09-10,2023-09-16,148,6,38,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.36,OK_VALIDADO_MINSA
+186,2023,38,2023-SE38,2023-09-17,2023-09-23,195,3,37,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.37,OK_VALIDADO_MINSA
+187,2023,39,2023-SE39,2023-09-24,2023-09-30,173,3,44,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.38,OK_VALIDADO_MINSA
+188,2023,40,2023-SE40,2023-10-01,2023-10-07,149,7,34,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.39,OK_VALIDADO_MINSA
+189,2023,41,2023-SE41,2023-10-08,2023-10-14,87,4,33,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.40,OK_VALIDADO_MINSA
+190,2023,42,2023-SE42,2023-10-15,2023-10-21,127,1,29,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.41,OK_VALIDADO_MINSA
+191,2023,43,2023-SE43,2023-10-22,2023-10-28,127,3,27,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.42,OK_VALIDADO_MINSA
+192,2023,44,2023-SE44,2023-10-29,2023-11-04,124,2,29,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.43,OK_VALIDADO_MINSA
+193,2023,45,2023-SE45,2023-11-05,2023-11-11,131,3,26,,,promedio_semanal,1,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.44,OK_VALIDADO_MINSA
+194,2023,46,2023-SE46,2023-11-12,2023-11-18,150,4,36,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.45,OK_VALIDADO_MINSA
+195,2023,47,2023-SE47,2023-11-19,2023-11-25,138,2,40,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.46,OK_VALIDADO_MINSA
+196,2023,48,2023-SE48,2023-11-26,2023-12-02,150,0,42,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.47,OK_VALIDADO_MINSA
+197,2023,49,2023-SE49,2023-12-03,2023-12-09,185,4,44,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2023 N.48,OK_VALIDADO_MINSA
+198,2023,50,2023-SE50,2023-12-10,2023-12-16,191,3,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+199,2023,51,2023-SE51,2023-12-17,2023-12-23,175,3,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+200,2023,52,2023-SE52,2023-12-24,2023-12-30,184,3,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+201,2024,1,2024-SE01,2023-12-31,2024-01-06,308,3,47,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.1,OK_VALIDADO_MINSA
+202,2024,2,2024-SE02,2024-01-07,2024-01-13,345,3,60,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.2,OK_VALIDADO_MINSA
+203,2024,3,2024-SE03,2024-01-13,2024-01-20,524,14,80,,,promedio_semanal,2,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.3,OK
+204,2024,4,2024-SE04,2024-01-21,2024-01-27,496,4,77,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.4,OK_VALIDADO_MINSA
+205,2024,5,2024-SE05,2024-01-28,2024-02-02,352,10,66,,,promedio_semanal,0,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.5,OK
+206,2024,6,2024-SE06,2024-02-03,2024-02-09,316,8,58,,,promedio_semanal,0,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.6,OK
+207,2024,7,2024-SE07,2024-02-10,2024-02-16,208,9,56,,,promedio_semanal,1,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.7,OK
+208,2024,8,2024-SE08,2024-02-17,2024-02-23,162,4,51,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.8,OK
+209,2024,9,2024-SE09,2024-02-24,2024-03-01,83,3,43,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.9,OK
+210,2024,10,2024-SE10,2024-03-02,2024-03-08,87,4,36,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.10,OK
+211,2024,11,2024-SE11,2024-03-09,2024-03-15,113,4,29,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.11,OK
+212,2024,12,2024-SE12,2024-03-16,2024-03-22,77,4,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,CCSS/MINSA semanal,OK
+213,2024,13,2024-SE13,2024-03-23,2024-03-29,54,4,21,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.12,OK_VALIDADO_MINSA
+214,2024,14,2024-SE14,2024-03-30,2024-04-05,150,3,15,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.13,OK_VALIDADO_MINSA
+215,2024,15,2024-SE15,2024-04-06,2024-04-12,121,3,11,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.14,OK_VALIDADO_MINSA
+216,2024,16,2024-SE16,2024-04-13,2024-04-19,91,0,11,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.15,OK_VALIDADO_MINSA
+217,2024,17,2024-SE17,2024-04-20,2024-04-26,109,0,11,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.16,OK_VALIDADO_MINSA
+218,2024,18,2024-SE18,2024-04-27,2024-05-03,105,0,5,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.17,OK_VALIDADO_MINSA
+219,2024,19,2024-SE19,2024-05-04,2024-05-10,100,0,6,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.18,OK_VALIDADO_MINSA
+220,2024,20,2024-SE20,2024-05-11,2024-05-17,120,1,,,,,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.19,OK_VALIDADO_MINSA
+221,2024,21,2024-SE21,2024-05-18,2024-05-24,168,0,6,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.20,OK_VALIDADO_MINSA
+222,2024,22,2024-SE22,2024-05-25,2024-05-31,94,0,8,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.21,OK_VALIDADO_MINSA
+223,2024,23,2024-SE23,2024-06-01,2024-06-07,104,3,10,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.22,OK_VALIDADO_MINSA
+224,2024,24,2024-SE24,2024-06-08,2024-06-14,94,1,13,,,promedio_semanal,,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.23,OK_VALIDADO_MINSA
+225,2024,25,2024-SE25,2024-06-15,2024-06-21,219,2,19,,,promedio_semanal,2,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.24,OK_VALIDADO_MINSA
+226,2024,26,2024-SE26,2024-06-22,2024-06-28,198,4,24,,,promedio_semanal,0,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.25,OK_VALIDADO_MINSA
+227,2024,27,2024-SE27,2024-06-29,2024-07-05,275,5,32,,,promedio_semanal,2,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.26,OK_VALIDADO_MINSA
+228,2024,28,2024-SE28,2024-07-06,2024-07-12,409,3,68,,,promedio_semanal,6,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.27,OK_VALIDADO_MINSA
+229,2024,29,2024-SE29,2024-07-13,2024-07-19,463,7,98,,,promedio_semanal,5,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.28,OK_VALIDADO_MINSA
+230,2024,30,2024-SE30,2024-07-20,2024-07-26,372,10,122,,,promedio_semanal,0,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.29,OK_VALIDADO_MINSA
+231,2024,31,2024-SE31,2024-07-27,2024-08-02,304,10,115,,,promedio_semanal,0,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.30,OK_VALIDADO_MINSA
+232,2024,32,2024-SE32,2024-08-03,2024-08-09,255,6,117,,,promedio_semanal,0,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.31,OK_VALIDADO_MINSA
+233,2024,33,2024-SE33,2024-08-10,2024-08-16,161,8,113,,,promedio_semanal,0,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.32,OK_VALIDADO_MINSA
+234,2024,34,2024-SE34,2024-08-17,2024-08-23,159,8,103,,,promedio_semanal,0,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.33,OK_VALIDADO_MINSA
+235,2024,35,2024-SE35,2024-08-24,2024-08-30,99,8,85,,,promedio_semanal,0,post_apagon_ccss_semanal,producto04_post_apagon,MINSA 2024 N.34,OK_VALIDADO_MINSA
+236,2024,36,2024-SE36,2024-09-01,2024-09-07,68,2,62,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2024 N.35 (p.28),OK
+237,2024,37,2024-SE37,2024-09-08,2024-09-14,52,0,29,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2024 N.36 (p.27),OK
+238,2024,38,2024-SE38,2024-09-15,2024-09-21,48,4,20,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2024 N.37 (p.33),OK
+239,2024,39,2024-SE39,2024-09-22,2024-09-28,42,0,14,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2024 N.38 (p.31),OK
+240,2024,40,2024-SE40,2024-09-29,2024-10-05,23,1,11,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2024 N.39 (p.30),OK
+241,2024,41,2024-SE41,2024-10-06,2024-10-12,23,1,8,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2024 N.40 (p.28),OK
+242,2024,42,2024-SE42,2024-10-13,2024-10-19,29,2,10,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2024 N.41 (p.30),OK
+243,2024,43,2024-SE43,2024-10-20,2024-10-26,20,1,9,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2024 N.42 (p.40),OK
+244,2024,44,2024-SE44,2024-10-27,2024-11-02,17,1,6,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2024 N.43 (p.30),OK
+245,2024,45,2024-SE45,2024-11-03,2024-11-09,19,1,6,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2024 N.44 (p.33),OK
+246,2024,46,2024-SE46,2024-11-10,2024-11-16,16,0,7,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2024 N.45 (p.31),OK
+247,2024,47,2024-SE47,2024-11-17,2024-11-23,9,0,5,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2024 N.46 (p.37),OK
+248,2024,48,2024-SE48,2024-11-24,2024-11-30,8,0,5,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2024 N.48 (p.31),"casos:REVISION_R5_MULTIPLES_CORTES([8, 20])"
+249,2024,49,2024-SE49,2024-12-01,2024-12-07,,1,5,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2024 N.48 (p.31),casos:NA_SIN_ETIQUETA_TEXTUAL_R8
+250,2024,50,2024-SE50,2024-12-08,2024-12-14,21,0,4,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2024 N.49 (p.31),OK
+251,2024,51,2024-SE51,2024-12-15,2024-12-21,,,,,,,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,NA_SIN_CORTE_R8,NA_HUECO_R8
+252,2024,52,2024-SE52,2024-12-22,2024-12-28,14,0,3,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.1 (p.34),OK
+253,2025,1,2025-SE01,2024-12-29,2025-01-04,,,,,,,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,NA_SIN_CORTE_R8,NA_HUECO_R8
+254,2025,2,2025-SE02,2025-01-05,2025-01-11,,,,,,,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,NA_SIN_CORTE_R8,NA_HUECO_R8
+255,2025,3,2025-SE03,2025-01-12,2025-01-18,66,0,3,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.2 (p.22),OK
+256,2025,4,2025-SE04,2025-01-19,2025-01-25,,,,,,,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,NA_SIN_CORTE_R8,NA_HUECO_R8
+257,2025,5,2025-SE05,2025-01-26,2025-02-01,,,,,,,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.5 (p.28),OK
+258,2025,6,2025-SE06,2025-02-02,2025-02-08,111,2,8,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.5 (p.26),OK
+259,2025,7,2025-SE07,2025-02-09,2025-02-15,36,0,8,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.6 (p.25),OK
+260,2025,8,2025-SE08,2025-02-16,2025-02-22,42,0,4,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.7 (p.27),OK
+261,2025,9,2025-SE09,2025-02-23,2025-03-01,133,2,7,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.8 (p.23),OK
+262,2025,10,2025-SE10,2025-03-02,2025-03-08,121,1,13,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.9 (p.26),OK
+263,2025,11,2025-SE11,2025-03-09,2025-03-15,146,1,13,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.10 (p.25),OK
+264,2025,12,2025-SE12,2025-03-16,2025-03-22,171,0,19,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.11 (p.30),OK
+265,2025,13,2025-SE13,2025-03-23,2025-03-29,,,,,,,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,NA_SIN_CORTE_R8,NA_HUECO_R8
+266,2025,14,2025-SE14,2025-03-30,2025-04-05,163,0,15,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.13 (p.29),OK
+267,2025,15,2025-SE15,2025-04-06,2025-04-12,,,,,,,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,NA_SIN_CORTE_R8,NA_HUECO_R8
+268,2025,16,2025-SE16,2025-04-13,2025-04-19,66,0,10,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.14 (p.27),OK
+269,2025,17,2025-SE17,2025-04-20,2025-04-26,109,1,13,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.15 (p.27),OK
+270,2025,18,2025-SE18,2025-04-27,2025-05-03,91,1,17,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.16 (p.29),"hosp:REVISION_R5_MULTIPLES_CORTES([14, 17])"
+271,2025,19,2025-SE19,2025-05-04,2025-05-10,155,1,,,,,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.17 (p.28),OK
+272,2025,20,2025-SE20,2025-05-11,2025-05-17,143,0,18,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.18 (p.28),"casos:REVISION_R5_MULTIPLES_CORTES([143, 207])"
+273,2025,21,2025-SE21,2025-05-18,2025-05-24,207,1,19,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.19 (p.29),OK
+274,2025,22,2025-SE22,2025-05-25,2025-05-31,219,0,21,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.20 (p.28),OK
+275,2025,23,2025-SE23,2025-06-01,2025-06-07,200,1,30,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.21 (p.26),OK
+276,2025,24,2025-SE24,2025-06-08,2025-06-14,231,1,39,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.22 (p.28),OK
+277,2025,25,2025-SE25,2025-06-15,2025-06-21,198,6,42,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.23 (p.23),OK
+278,2025,26,2025-SE26,2025-06-22,2025-06-28,173,3,32,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.24 (p.29),OK
+279,2025,27,2025-SE27,2025-06-29,2025-07-05,234,3,42,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.25 (p.29),OK
+280,2025,28,2025-SE28,2025-07-06,2025-07-12,235,,,,,,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.27 (p.28),OK
+281,2025,29,2025-SE29,2025-07-13,2025-07-19,243,4,42,,,promedio_semanal,2,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.27 (p.28),OK
+282,2025,30,2025-SE30,2025-07-20,2025-07-26,155,5,40,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.28 (p.29),OK
+283,2025,31,2025-SE31,2025-07-27,2025-08-02,114,3,31,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.29 (p.30),OK
+284,2025,32,2025-SE32,2025-08-03,2025-08-09,116,3,27,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.30 (p.29),OK
+285,2025,33,2025-SE33,2025-08-10,2025-08-16,121,3,31,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.31 (p.29),OK
+286,2025,34,2025-SE34,2025-08-17,2025-08-23,138,1,33,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.32 (p.31),OK
+287,2025,35,2025-SE35,2025-08-24,2025-08-30,91,2,27,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.33 (p.30),OK
+288,2025,36,2025-SE36,2025-08-31,2025-09-06,90,1,21,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.34 (p.31),OK
+289,2025,37,2025-SE37,2025-09-07,2025-09-13,112,3,28,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.36 (p.32),OK
+290,2025,38,2025-SE38,2025-09-14,2025-09-20,69,1,26,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.37 (p.28),OK
+291,2025,39,2025-SE39,2025-09-21,2025-09-27,67,,,,,,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.37 (p.28),OK
+292,2025,40,2025-SE40,2025-09-28,2025-10-04,72,2,26,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.39 (p.30),OK
+293,2025,41,2025-SE41,2025-10-05,2025-10-11,72,,,,,,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.40 (p.27),OK
+294,2025,42,2025-SE42,2025-10-12,2025-10-18,55,1,28,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.42 (p.25),OK
+295,2025,43,2025-SE43,2025-10-19,2025-10-25,42,2,30,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.43 (p.26),OK
+296,2025,44,2025-SE44,2025-10-26,2025-11-01,45,,,,,,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.43 (p.26),OK
+297,2025,45,2025-SE45,2025-11-02,2025-11-08,20,1,21,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.44 (p.25),OK
+298,2025,46,2025-SE46,2025-11-09,2025-11-15,21,0,17,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.44 (p.25),OK
+299,2025,47,2025-SE47,2025-11-16,2025-11-22,34,0,16,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.45 (p.24),OK
+300,2025,48,2025-SE48,2025-11-23,2025-11-29,50,,,,,,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.47 (p.24),OK
+301,2025,49,2025-SE49,2025-11-30,2025-12-06,11,0,7,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.47 (p.24),OK
+302,2025,50,2025-SE50,2025-12-07,2025-12-13,16,0,3,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.49 (p.14),OK
+303,2025,51,2025-SE51,2025-12-14,2025-12-20,,,,,,,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2025 N.49 (p.16),OK
+304,2025,52,2025-SE52,2025-12-21,2025-12-27,112,,,,,,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.1 (p.23),OK
+305,2025,53,2025-SE53,2025-12-28,2026-01-03,269,0,5,,,promedio_semanal,0,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.1 (p.23),OK
+306,2026,1,2026-SE01,2026-01-04,2026-01-10,214,,,,,,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.2 (p.21),OK
+307,2026,2,2026-SE02,2026-01-11,2026-01-17,220,1,6,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.2 (p.21),"casos:REVISION_R5_MULTIPLES_CORTES([218, 220])"
+308,2026,3,2026-SE03,2026-01-18,2026-01-24,131,1,5,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.3 (p.23),OK
+309,2026,4,2026-SE04,2026-01-25,2026-01-31,77,,4,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.4 (p.23),OK
+310,2026,5,2026-SE05,2026-02-01,2026-02-07,42,0,2,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.5 (p.27),OK
+311,2026,6,2026-SE06,2026-02-08,2026-02-14,56,0,3,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.6 (p.25),OK
+312,2026,7,2026-SE07,2026-02-15,2026-02-21,41,0,3,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.7 (p.26),OK
+313,2026,8,2026-SE08,2026-02-22,2026-02-28,27,0,1,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.8 (p.25),OK
+314,2026,9,2026-SE09,2026-03-01,2026-03-07,37,0,1,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.9 (p.25),OK
+315,2026,10,2026-SE10,2026-03-08,2026-03-14,40,0,0,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.10 (p.26),OK
+316,2026,11,2026-SE11,2026-03-15,2026-03-21,9,0,0,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.11 (p.26),OK
+317,2026,12,2026-SE12,2026-03-22,2026-03-28,57,,,,,,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.12 (p.27),OK
+318,2026,13,2026-SE13,2026-03-29,2026-04-04,8,0,4,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.12 (p.27),OK
+319,2026,14,2026-SE14,2026-04-05,2026-04-11,58,1,4,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.14 (p.25),OK
+320,2026,15,2026-SE15,2026-04-12,2026-04-18,36,,,,,,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.15 (p.25),OK
+321,2026,16,2026-SE16,2026-04-19,2026-04-25,10,0,,,,,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.15 (p.25),OK
+322,2026,17,2026-SE17,2026-04-26,2026-05-02,21,0,1,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.16 (p.25),OK
+323,2026,18,2026-SE18,2026-05-03,2026-05-09,25,0,1,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.17 (p.25),OK
+324,2026,19,2026-SE19,2026-05-10,2026-05-16,27,0,1,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.18 (p.26),"fallec:REVISION_R5_MULTIPLES_CORTES([0, 1])"
+325,2026,20,2026-SE20,2026-05-17,2026-05-23,47,,3,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.20 (p.29),OK
+326,2026,21,2026-SE21,2026-05-24,2026-05-30,42,,,,,,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.21 (p.28),OK
+327,2026,22,2026-SE22,2026-05-31,2026-06-06,34,0,3,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.21 (p.28),OK
+328,2026,23,2026-SE23,2026-06-07,2026-06-13,60,0,6,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.22 (p.30),OK
+329,2026,24,2026-SE24,2026-06-14,2026-06-20,79,1,8,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.23 (p.29),OK
+330,2026,25,2026-SE25,2026-06-21,2026-06-27,95,,,,,,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.24 (p.30),OK
+331,2026,26,2026-SE26,2026-06-28,2026-07-04,,,,,,,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,NA_SIN_CORTE_R8,NA_HUECO_R8
+332,2026,27,2026-SE27,2026-07-05,2026-07-11,112,,,,,,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.26 (p.28),OK
+333,2026,28,2026-SE28,2026-07-12,2026-07-18,94,,23,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.26 (p.28),OK
+334,2026,29,2026-SE29,2026-07-19,2026-07-25,126,5,28,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.27 (p.28),"fallec:REVISION_R5_MULTIPLES_CORTES([3, 5])"
+335,2026,30,2026-SE30,2026-07-26,2026-08-01,111,4,34,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.28 (p.28),OK
+336,2026,31,2026-SE31,2026-08-02,2026-08-08,113,1,37,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.29 (p.31),OK
+337,2026,32,2026-SE32,2026-08-09,2026-08-15,138,2,41,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.30 (p.28),OK
+338,2026,33,2026-SE33,2026-08-16,2026-08-22,120,3,,,,,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.32 (p.29),OK
+339,2026,34,2026-SE34,2026-08-23,2026-08-29,106,,38,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.33 (p.29),OK
+340,2026,35,2026-SE35,2026-08-30,2026-09-05,92,2,34,,,promedio_semanal,,vigilancia_rutinaria_boletin_minsa,producto17_boletines_minsa,MINSA 2026 N.33 (p.29),OK
+341,2026,36,2026-SE36,2026-09-06,2026-09-12,85,,,,,,,vigilancia_rutinaria_minsa_v2026,producto17_boletines_minsa,MINSA 2026 N.35 (p.29),OK
+342,2026,37,2026-SE37,2026-09-13,2026-09-19,,,,,,,,vigilancia_rutinaria_minsa_v2026,producto17_boletines_minsa,NA_SIN_CORTE_R8,NA_HUECO_R8
+343,2026,38,2026-SE38,2026-09-20,2026-09-26,64,1,24,23,1,corte_puntual_ccss,,vigilancia_rutinaria_minsa_v2026,producto17_boletines_minsa,MINSA 2026 N.37 (p.30),OK
+344,2026,39,2026-SE39,2026-09-27,2026-10-03,,,,,,,,vigilancia_rutinaria_minsa_v2026,producto17_boletines_minsa,NA_SIN_CORTE_R8,NA_HUECO_R8
+345,2026,40,2026-SE40,2026-10-04,2026-10-10,91,3,19,16,3,corte_puntual_ccss,,vigilancia_rutinaria_minsa_v2026,producto17_boletines_minsa,MINSA 2026 N.38 (p.30),"fallec:REVISION_R5_MULTIPLES_CORTES([2, 3])"
+346,2026,41,2026-SE41,2026-10-11,2026-10-17,52,,12,12,0,corte_puntual_ccss,,vigilancia_rutinaria_minsa_v2026,producto17_boletines_minsa,MINSA 2026 N.39 (p.30),"hosp:REVISION_R5_MULTIPLES_CORTES([12, 15])"
+347,2026,42,2026-SE42,2026-10-18,2026-10-24,103,1,8,8,0,corte_puntual_ccss,,vigilancia_rutinaria_minsa_v2026,producto17_boletines_minsa,MINSA 2026 N.41 (p.30),OK
+348,2026,43,2026-SE43,2026-10-25,2026-10-31,92,,7,7,0,corte_puntual_ccss,,vigilancia_rutinaria_minsa_v2026,producto17_boletines_minsa,MINSA 2026 N.42 (p.29),"hosp:REVISION_R5_MULTIPLES_CORTES([6, 7])"
+349,2026,44,2026-SE44,2026-11-01,2026-11-07,,,7,7,0,corte_puntual_ccss,,vigilancia_rutinaria_minsa_v2026,producto17_boletines_minsa,MINSA 2026 N.44 (p.34),casos:NA_SIN_ETIQUETA_TEXTUAL_R8
+350,2026,45,2026-SE45,2026-11-08,2026-11-14,107,3,3,1,2,corte_puntual_ccss,,vigilancia_rutinaria_minsa_v2026,producto17_boletines_minsa,MINSA 2026 N.44 (p.33),"hosp:REVISION_R5_MULTIPLES_CORTES([3, 8])"
+351,2026,46,2026-SE46,2026-11-15,2026-11-21,78,,2,1,1,corte_puntual_ccss,,vigilancia_rutinaria_minsa_v2026,producto17_boletines_minsa,MINSA 2026 N.45 (p.30),"hosp:REVISION_R5_MULTIPLES_CORTES([2, 6])"
+352,2026,47,2026-SE47,2026-11-22,2026-11-28,,1,3,1,2,corte_puntual_ccss,,vigilancia_rutinaria_minsa_v2026,producto17_boletines_minsa,MINSA 2026 N.44 (p.34),casos:NA_SIN_ETIQUETA_TEXTUAL_R8
+353,2026,48,2026-SE48,2026-11-29,2026-12-05,,,2,1,1,corte_puntual_ccss,,vigilancia_rutinaria_minsa_v2026,producto17_boletines_minsa,MINSA 2026 N.45 (p.17),casos:NA_SIN_ETIQUETA_TEXTUAL_R8

@@ -6,16 +6,18 @@ message: >-
   del Proyecto UCR 748-C0-245 (2020–2024), utilice la referencia del equipo interdisciplinario
   incluida en la sección 'references'.
 title: "MEGAREPOSITORIO COVID-19 Costa Rica: Sistema de Curación, Pipeline Reproducible y Portal Web de Memoria Científica"
-version: "1.5.0-ghpages"
+version: "2.0.0-continuidad-2026"
 date-released: "2026-12-10"
 license: GPL-3.0-only
-repository-code: "https://github.com/agmelendez/portalcovid19ciodducr"
-url: "https://agmelendez.github.io/portalcovid19ciodducr/"
+repository-code: "https://github.com/CIOdD-UCR/PortalWebCOVID_CR"
+url: "https://odd.ucr.ac.cr/"
 abstract: >-
   Sistema de curación forense, pipeline ETL reproducible, anonimización auditable (Ley N.º 8968),
   catálogo DataCite 4.5 y portal web estático accesible WCAG 2.2 AA creado exclusivamente por
   Agustín Gómez Meléndez (afiliación institucional: CIOdD-UCR) para sistematizar, estandarizar y
-  preservar el acervo científico-epidemiológico de COVID-19 en Costa Rica (2020–2024).
+  preservar el acervo científico-epidemiológico de COVID-19 en Costa Rica (2020–2026),
+  incluyendo la continuidad semanal desde los Boletines Epidemiológicos oficiales del MINSA
+  (2023–2026), vigilancia respiratoria integrada (IRAS/ETI/IRAG/HNN) y vigilancia genómica.
   Desarrollado con el apoyo de una licencia especial de Google Antigravity para ingeniería,
   curación científica y desarrollo del portal.
 authors:

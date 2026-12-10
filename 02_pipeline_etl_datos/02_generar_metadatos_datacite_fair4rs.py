@@ -59,7 +59,7 @@ ingeniería, curación científica y desarrollo del portal.
 
 (WEB_DIR / "LICENSE-DATA-CC-BY-4.0.txt").write_text("""Creative Commons Attribution 4.0 International (CC BY 4.0)
 
-Todos los conjuntos de datos abiertos (producto01–producto16), informes epidemiológicos,
+Todos los conjuntos de datos abiertos (producto01–producto17), informes epidemiológicos,
 mapas cartográficos, encuestas anonimizadas (Ley N.º 8968), presentaciones y material
 audiovisual producidos en el marco del Proyecto UCR 748-C0-245 en el Centro de
 Investigación Observatorio del Desarrollo (CIOdD) de la Universidad de Costa Rica (UCR)
@@ -71,9 +71,9 @@ ESQUEMA DE DOBLE CITACIÓN RECOMENDADA:
 
 1. Para citar el Sistema, la arquitectura y el Portal Web MEGAREPOSITORIO (2026):
    Gómez Meléndez, A. (2026). MEGAREPOSITORIO COVID-19 Costa Rica: Sistema de Curación,
-   Pipeline Reproducible y Portal Web de Memoria Científica (PMV v1.4-local) [Software y
-   portal web]. Centro de Investigación Observatorio del Desarrollo (CIOdD), Universidad
-   de Costa Rica. Licencia: GNU GPL-3.0-only.
+   Pipeline Reproducible y Portal Web de Memoria Científica (v2.0 · Continuidad 2020–2026)
+   [Software y portal web]. Centro de Investigación Observatorio del Desarrollo (CIOdD),
+   Universidad de Costa Rica. Licencia: GNU GPL-3.0-only.
 
 2. Para citar los datos abiertos, informes, modelos e iniciativas del Proyecto 748-C0-245
    (formato dual estilo Our World in Data):
@@ -97,8 +97,8 @@ message: >-
   del Proyecto UCR 748-C0-245 (2020–2024), utilice la referencia del equipo interdisciplinario
   incluida en la sección 'references'.
 title: "MEGAREPOSITORIO COVID-19 Costa Rica: Sistema de Curación, Pipeline Reproducible y Portal Web de Memoria Científica"
-version: "1.4.0-fase4"
-date-released: "2026-12-03"
+version: "2.0.0-continuidad-2026"
+date-released: "2026-12-10"
 license: GPL-3.0-only
 repository-code: "https://github.com/CIOdD-UCR/PortalWebCOVID_CR"
 url: "https://odd.ucr.ac.cr/"
@@ -106,7 +106,9 @@ abstract: >-
   Sistema de curación forense, pipeline ETL reproducible, anonimización auditable (Ley N.º 8968),
   catálogo DataCite 4.5 y portal web estático accesible WCAG 2.2 AA creado exclusivamente por
   Agustín Gómez Meléndez (afiliación institucional: CIOdD-UCR) para sistematizar, estandarizar y
-  preservar el acervo científico-epidemiológico de COVID-19 en Costa Rica (2020–2024).
+  preservar el acervo científico-epidemiológico de COVID-19 en Costa Rica (2020–2026),
+  incluyendo la continuidad semanal desde los Boletines Epidemiológicos oficiales del MINSA
+  (2023–2026), vigilancia respiratoria integrada (IRAS/ETI/IRAG/HNN) y vigilancia genómica.
   Desarrollado con el apoyo de una licencia especial de Google Antigravity para ingeniería,
   curación científica y desarrollo del portal.
 authors:
@@ -153,9 +155,9 @@ codemeta = {
     "@type": "SoftwareSourceCode",
     "name": "MEGAREPOSITORIO COVID-19 Costa Rica: Sistema de Curación, Pipeline Reproducible y Portal Web",
     "description": "Sistema de curación forense, pipeline ETL reproducible, catálogo DataCite 4.5 y portal estático Quarto (ODI-UCR / WCAG 2.2 AA) creado exclusivamente por Agustín Gómez Meléndez (CIOdD-UCR) para la preservación y visualización del acervo COVID-19 de Costa Rica. Desarrollado con el apoyo de una licencia especial de Google Antigravity para ingeniería, curación científica y desarrollo del portal.",
-    "version": "1.4.0-fase4",
+    "version": "2.0.0-continuidad-2026",
     "dateCreated": "2026-01-01",
-    "dateModified": "2026-12-03",
+    "dateModified": "2026-12-10",
     "license": "https://spdx.org/licenses/GPL-3.0-only",
     "copyrightYear": 2026,
     "copyrightHolder": {
@@ -204,7 +206,7 @@ ALL_PRODUCTS = [
     ("producto01_serie_nacional_diaria", "Producto 01: Serie Nacional Diaria COVID-19 Costa Rica (2020–2022)", "Eje 1 · Vigilancia y Escenarios Epidemiológicos", "archived", "2020-03-06/2022-05-30", "nacional_diario.csv"),
     ("producto02_serie_cantonal_diaria", "Producto 02: Serie Cantonal Diaria y Resumen (82 Cantones)", "Eje 2 · Dinámica Espacial y Territorial", "archived", "2020-03-15/2022-05-30", "cantonal_resumen_ultimo_corte.csv"),
     ("producto03_serie_distrital_diaria", "Producto 03: Serie Distrital Diaria y Resumen (487+ Distritos)", "Eje 2 · Dinámica Espacial y Territorial", "archived", "2020-06-24/2022-05-30", "distrital_resumen_ultimo_corte.csv"),
-    ("producto04_serie_semanal_post_apagon", "Producto 04: Serie Semanal Epidemiológica y Continuidad Post-Apagón CCSS + HNN", "Eje 1 · Vigilancia y Escenarios Epidemiológicos", "post-apagon", "2020-03-06/2024-09-30", "semanal_covid19_cr.csv"),
+    ("producto04_serie_semanal_post_apagon", "Producto 04: Serie Semanal Epidemiológica y Continuidad Post-Apagón CCSS + HNN (Fechas 2024 Auditadas)", "Eje 1 · Vigilancia y Escenarios Epidemiológicos", "post-apagon", "2020-03-01/2024-08-30", "semanal_covid19_cr.csv"),
     ("producto05_olas_pandemicas", "Producto 05: Olas Pandémicas (Evento 0 a Quinta Ola) y Cronología de Lineamientos", "Eje 1 · Vigilancia y Escenarios Epidemiológicos", "archived", "2020-03-06/2022-05-30", "resumen_olas.csv"),
     ("producto06_tasa_reproduccion_rt", "Producto 06: Tasa de Reproducción Efectiva (Rt) Nacional, Cantonal y Hospitalaria", "Eje 1 · Vigilancia y Escenarios Epidemiológicos", "archived", "2020-03-13/2022-09-23", "rt_nacional_diario.csv"),
     ("producto07_vacunacion_covid", "Producto 07: Avance Semanal de Vacunación COVID-19 (1ra a 4ta Dosis por Edad)", "Eje 3 · Vacunación, Mortalidad y Respuesta Sanitaria", "archived", "2020-12-24/2022-09-12", "vacunacion_semanal_total.csv"),
@@ -217,6 +219,7 @@ ALL_PRODUCTS = [
     ("producto14_impacto_economico_meic_y_avpp", "Producto 14: Impacto Económico Sectorial (BCCR/MEIC) y AVPP Cantonal/Nacional", "Eje 4 · Impactos Socioeconómicos, Demográficos y Percepción", "archived", "2020-01-01/2021-12-31", "avpp_cantonal_2020_2021.csv"),
     ("producto15_cartografia_wgs84", "Producto 15: Cartografía Base Simplificada WGS84 (82 Cantones y 487 Distritos)", "Eje 2 · Dinámica Espacial y Territorial", "vigente", "2020-2022", "cantones_covid_resumen.geojson"),
     ("producto16_opinion_publica_redes_agregado", "Producto 16: Opinión Pública en Redes Sociales — Agregados No Nominales (Ley 8968)", "Eje 4 · Impactos Socioeconómicos, Demográficos y Percepción", "archived", "2020-03-01/2023-12-31", "redes_resumen_consolidado.csv"),
+    ("producto17_continuidad_boletines_minsa_2023_2026", "Producto 17: Continuidad Epidemiológica COVID-19, Respiratorias (IRAS/ETI/IRAG/HNN) y Variantes (Boletines MINSA 2023–2026)", "Eje 1 · Vigilancia y Escenarios Epidemiológicos", "vigente", "2020-03-01/2026-12-05", "semanal_covid19_cr_2020_2026_unificada.csv"),
 ]
 
 dp_resources = []
@@ -241,7 +244,15 @@ for idx, (folder, title, eje, estado, cov, main_file) in enumerate(ALL_PRODUCTS,
         "cobertura_temporal": cov,
         "eje_tematico": eje,
     })
-    etl_script = "05_etl_fase3_productos_09_14_y_16.R" if any(folder.startswith(p) for p in ("producto09", "producto10", "producto11", "producto12", "producto13", "producto14", "producto16")) else "01_etl_mvp_productos_01_08_y_15.R"
+    etl_script = (
+        "10_etl_continuidad_boletines_minsa_2023_2026.py"
+        if folder.startswith("producto17")
+        else (
+            "05_etl_fase3_productos_09_14_y_16.R"
+            if any(folder.startswith(p) for p in ("producto09", "producto10", "producto11", "producto12", "producto13", "producto14", "producto16"))
+            else "01_etl_mvp_productos_01_08_y_15.R"
+        )
+    )
     datacite_products.append({
         "id": f"CIODD-PROD-{idx:02d}",
         "identifier_type": "InternalID (pendiente Zenodo DOI v1.0.0)",
@@ -269,8 +280,8 @@ for idx, (folder, title, eje, estado, cov, main_file) in enumerate(ALL_PRODUCTS,
 datapackage = {
     "profile": "tabular-data-package",
     "name": "ciodd-ucr-covid19-costa-rica-completo",
-    "title": "MEGAREPOSITORIO COVID-19 Costa Rica — Paquete Completo de Datos Abiertos (Productos 01–16)",
-    "version": "1.3.0-fase3",
+    "title": "MEGAREPOSITORIO COVID-19 Costa Rica — Paquete Completo de Datos Abiertos (Productos 01–17)",
+    "version": "2.0.0-continuidad-2026",
     "created": datetime.now().isoformat(),
     "licenses": [{"name": "CC-BY-4.0", "title": "Creative Commons Attribution 4.0 International", "path": "https://creativecommons.org/licenses/by/4.0/"}],
     "sources": [

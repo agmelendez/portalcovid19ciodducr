@@ -3,11 +3,9 @@
   "@type": "SoftwareSourceCode",
   "name": "MEGAREPOSITORIO COVID-19 Costa Rica: Sistema de Curación, Pipeline Reproducible y Portal Web",
   "description": "Sistema de curación forense, pipeline ETL reproducible, catálogo DataCite 4.5 y portal estático Quarto (ODI-UCR / WCAG 2.2 AA) creado exclusivamente por Agustín Gómez Meléndez (CIOdD-UCR) para la preservación y visualización del acervo COVID-19 de Costa Rica. Desarrollado con el apoyo de una licencia especial de Google Antigravity para ingeniería, curación científica y desarrollo del portal.",
-  "version": "1.5.0-ghpages",
+  "version": "2.0.0-continuidad-2026",
   "dateCreated": "2026-01-01",
   "dateModified": "2026-12-10",
-  "codeRepository": "https://github.com/agmelendez/portalcovid19ciodducr",
-  "url": "https://agmelendez.github.io/portalcovid19ciodducr/",
   "license": "https://spdx.org/licenses/GPL-3.0-only",
   "copyrightYear": 2026,
   "copyrightHolder": {

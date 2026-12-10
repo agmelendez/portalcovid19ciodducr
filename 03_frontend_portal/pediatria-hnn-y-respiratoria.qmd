@@ -43,6 +43,10 @@ fecha_pico_hnn_uci <- hnn$fecha[which.max(hnn$hnn_uci)]
 max_pct_hnn <- max(hnn$pct_hnn_del_total, na.rm = TRUE)
 ```
 
+::: {.banner-historico}
+**Continuidad 2022–2026 disponible (`producto17`):** Este módulo preserva las series históricas de hospitalización pediátrica HNN (2020–may 2022) y vigilancia respiratoria pre-pandémica IRAG/ETIS (2015–2020). Para explorar la **continuidad 2022–2026 desde los Boletines Epidemiológicos MINSA** (**IRAS, ETI, IRAG nacional VE-01, Neumonía y cortes operativos HNN hasta diciembre 2026**, sin empalmar indebidamente con denominadores previos), visite [Continuidad Epidemiológica y Vigilancia Respiratoria 2022–2026](continuidad-2024-2026.html#respiratoria-2026).
+:::
+
 ## 1. Hospitalización pediátrica — Hospital Nacional de Niños (HNN) {#hnn}
 
 Serie diaria verificada de ocupación pediátrica COVID-19 en el **Hospital Nacional de Niños Dr. Carlos Sáenz Herrera (CCSS)** entre junio de 2020 y mayo de 2022 (`producto04_serie_semanal_post_apagon`), diferenciando camas en **Salón pediátrico** y **Unidad de Cuidados Intensivos (UCI)**.

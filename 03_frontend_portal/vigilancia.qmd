@@ -10,7 +10,7 @@ library(jsonlite)
 library(htmltools)
 
 nac  <- read_csv("data/nacional_diario.csv", show_col_types = FALSE) %>% mutate(fecha = as.character(as.Date(fecha)))
-se   <- read_csv("data/semanal_covid19_cr.csv", show_col_types = FALSE) %>% filter(!is.na(fecha_inicio) & !is.na(casos_semanales)) %>% mutate(fecha_inicio = as.character(as.Date(fecha_inicio)))
+se   <- read_csv("data/semanal_covid19_cr_2020_2026_unificada.csv", show_col_types = FALSE) %>% mutate(fecha_inicio = as.character(as.Date(fecha_inicio)))
 olas <- read_csv("data/resumen_olas.csv", show_col_types = FALSE) %>% mutate(fecha_inicio = as.character(as.Date(fecha_inicio)), fecha_fin = as.character(as.Date(fecha_fin)))
 rt   <- read_csv("data/rt_nacional_diario.csv", show_col_types = FALSE) %>% filter(!is.na(rt_media) & rt_media < 5) %>% mutate(fecha = as.character(as.Date(fecha)))
 vac  <- read_csv("data/vacunacion_semanal_total.csv", show_col_types = FALSE) %>% mutate(fecha_informe = as.character(as.Date(fecha_informe)))
@@ -26,7 +26,7 @@ safe_json <- function(obj) {
 ```
 
 ::: {.banner-alerta-corte}
-**Lectura responsable de las series:** Los gráficos 1, 3, 4 y 5 muestran series históricas verificadas (`archived`) previas al quiebre operativo del ciberataque a la CCSS. El **Gráfico 2** documenta la transición hacia la vigilancia por **Semana Epidemiológica (`post-apagón`, 2020–2024)** señalando explícitamente la línea de ruptura del **31 de mayo de 2022**.
+**Lectura responsable de las series:** Los gráficos 1, 3, 4 y 5 muestran series históricas diarias verificadas (`archived`) previas al quiebre operativo del ciberataque a la CCSS. El **Gráfico 2** documenta la **tendencia semanal completa 2020–2026 (`353` SE)** enlazando el régimen `post-apagón` (`producto04`, fechas 2024 auditadas) con la **continuidad oficial desde los Boletines Epidemiológicos MINSA (`producto17`, hasta SE 46–48 de 2026)**. Para análisis en escala logarítmica, <i>R</i><sub>t</sub> semanal 2020–2026, escenarios SEIRS y vigilancia respiratoria/genómica (PJ.2.1), visite el módulo [Continuidad 2023–2026 y Laboratorio SEIRS](continuidad-2024-2026.html).
 :::
 
 ## 1. Casos diarios confirmados, promedio móvil de 7 días y olas pandémicas (2020–2022)
@@ -67,51 +67,62 @@ cat('</tr></thead><tbody>', paste(rows, collapse = "\n"), '</tbody></table></div
 
 :::
 
-## 2. Continuidad semanal y quiebre Post-Apagón CCSS (2020–2024)
+## 2. Tendencia semanal completa y regímenes de vigilancia (2020–2026)
 
 ::: {.panel-tabset}
 
-### Gráfico interactivo
+### Gráfico interactivo (2020–2026)
 
 ```{=html}
 <div id="chart-semanal-apagon"></div>
 ```
 
-### Tabla de datos (Resumen por año)
+::: {.citacion-box}
+**Nota de escala y modelado:** Dada la diferencia de órdenes de magnitud entre el pico pandémico Ómicron (2022) y la circulación endémica (2024–2026), puede explorar esta misma serie en **escala logarítmica (`log10`)**, estimar el **<i>R</i><sub>t</sub> semanal 2020–2026** y correr **escenarios SEIRS (RK4)** en el [Laboratorio de Continuidad 2020–2026](continuidad-2024-2026.html#laboratorio-continuidad).
+:::
+
+### Tabla de datos (Resumen por año epidemiológico 2020–2026)
 
 ```{r tab-semanal-anio, results='asis'}
+reg_map <- c(
+  pre_apagon_ccss_semanal = "Pre-Apagón CCSS",
+  post_apagon_ccss_semanal = "Post-Apagón CCSS (p04 auditado)",
+  vigilancia_rutinaria_boletin_minsa = "Boletines MINSA (p17)",
+  vigilancia_rutinaria_minsa_v2026 = "Boletines MINSA nueva plantilla (p17)"
+)
 se_yr <- se %>%
-  mutate(anio = substr(fecha_inicio, 1, 4)) %>%
-  group_by(anio, periodo_serie) %>%
+  group_by(anio_epi, regimen_vigilancia) %>%
   summarise(
-    semanas = n(),
+    semanas = sum(!is.na(casos_semanales)),
     casos_totales = sum(casos_semanales, na.rm = TRUE),
     fallecidos_tot = sum(fallecidos_semana, na.rm = TRUE),
-    pico_semanal = max(casos_semanales, na.rm = TRUE),
+    pico_semanal = ifelse(any(!is.na(casos_semanales)), max(casos_semanales, na.rm = TRUE), NA_real_),
     .groups = "drop"
   )
 rows <- apply(se_yr, 1, function(r) {
-  per <- ifelse(r[["periodo_serie"]] == "pre_apagon_ccss_semanal", "Pre-Apagón CCSS", "Post-Apagón CCSS")
+  per <- unname(reg_map[r[["regimen_vigilancia"]]])
+  if (is.na(per)) per <- r[["regimen_vigilancia"]]
   sprintf("<tr><td><strong>%s</strong></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>",
-          h(r[["anio"]]), h(per), h(r[["semanas"]]),
+          h(r[["anio_epi"]]), h(per), h(r[["semanas"]]),
           h(fmt_int(r[["casos_totales"]])), h(fmt_int(r[["fallecidos_tot"]])), h(fmt_int(r[["pico_semanal"]])))
 })
 cat('\n```{=html}\n<div class="table-scroll"><table class="tabla-ucr"><thead><tr>')
-cat('<th scope="col">Año</th><th scope="col">Régimen de vigilancia</th><th scope="col">Semanas (SE)</th><th scope="col">Casos reportados</th><th scope="col">Fallecimientos</th><th scope="col">Pico semanal</th>')
+cat('<th scope="col">Año epi.</th><th scope="col">Régimen de vigilancia</th><th scope="col">SE con casos</th><th scope="col">Casos reportados</th><th scope="col">Fallecimientos</th><th scope="col">Pico semanal</th>')
 cat('</tr></thead><tbody>', paste(rows, collapse = "\n"), '</tbody></table></div>\n```\n')
 ```
 
 ### Fuentes y metodología
 
 ::: {.citacion-box}
-- **Fuente primaria original:** Ministerio de Salud de Costa Rica y CCSS (boletines semanales epidemiológicos 2020–2024).
-- **Estandarización:** CIOdD-UCR (`producto04_serie_semanal_post_apagon`).
-- **Estado:** <span class="badge-estado badge-postapagon">post-apagón</span> (235 Semanas Epidemiológicas) · **Licencia:** CC BY 4.0.
+- **Fuente primaria original:** Ministerio de Salud de Costa Rica (DVS) y CCSS (series semanales 2020–2024 + Boletines Epidemiológicos canónicos N.° 1–45 hasta diciembre 2026).
+- **Estandarización y auditoría:** CIOdD-UCR (`producto04_serie_semanal_post_apagon` con 30 fechas de 2024 corregidas + `producto17_continuidad_boletines_minsa_2023_2026` con concordancia exacta del 86.7% en casos y 94.3% en fallecidos sobre el traslape 2023–2024).
+- **Estado:** <span class="badge-estado badge-vigente">vigente · 2020–2026</span> (353 Semanas Epidemiológicas calendario · 338 con casos explícitos, huecos en `NA` según regla R8) · **Licencia:** CC BY 4.0.
 :::
 
 ### Descargar CSV
 
-- [Descargar serie semanal completa 2020–2024 (`semanal_covid19_cr.csv`, 235 SE)](data/semanal_covid19_cr.csv)
+- [Descargar serie semanal unificada completa 2020–2026 (`semanal_covid19_cr_2020_2026_unificada.csv`, 353 SE)](data/semanal_covid19_cr_2020_2026_unificada.csv)
+- [Descargar serie histórica Post-Apagón 2020–2024 auditada (`semanal_covid19_cr.csv`, 235 SE)](data/semanal_covid19_cr.csv)
 
 :::
 
@@ -184,7 +195,7 @@ cat('</tr></thead><tbody>', paste(rows, collapse = "\n"), '</tbody></table></div
 
 ::: {.citacion-box}
 - **Fuente primaria original:** Caja Costarricense de Seguro Social (CCSS — informes semanales de vacunación COVID-19).
-- **Consolidación:** CIOdD-UCR (`producto07_vacunacion_covid`). Incluye desagregación 5–11 años y &ge;12 años.
+- **Consolidación:** CIOdD-UCR (`producto07_vacunacion_covid`). Incluye desagregación 5–11 años y &ge;12 años. Para los cortes actualizados de cobertura **1.ª a 5.ª dosis** reportados en los boletines MINSA 2024 (90.1%, 84.7%, 57.9%, 24.0% y 6.6%), consulte [Continuidad 2023–2026](continuidad-2024-2026.html#genomica-pj21).
 - **Estado:** <span class="badge-estado badge-archived">archived</span> (90 cortes semanales hasta septiembre 2022) · **Licencia:** CC BY 4.0.
 :::
 
@@ -266,13 +277,18 @@ payload <- list(
   semanal = list(
     dates = se$fecha_inicio,
     yTitle = "Casos confirmados por semana",
-    ariaLabel = "Serie semanal epidemiológica pre y post ciberataque a la CCSS 2020-2024",
-    vLine = list(date = "2022-05-31", color = "#9E3447", label = "Ciberataque CCSS (31 may 2022)"),
+    ariaLabel = "Serie semanal epidemiológica completa 2020-2026 con quiebre CCSS y continuidad Boletines MINSA",
+    vLines = list(
+      list(date = "2022-05-31", color = "#9E3447", label = "Ciberataque CCSS (31 may 2022)"),
+      list(date = "2024-09-01", color = "#146C4B", label = "Continuidad Boletines MINSA (Set 2024–Dic 2026)")
+    ),
     series = list(
       list(name = "Pre-Apagón CCSS (2020–May 2022)", type = "line", color = "#004488", width = 2.6,
-           values = ifelse(se$periodo_serie == "pre_apagon_ccss_semanal", se$casos_semanales, NA_real_), decimals = 0),
+           values = ifelse(se$regimen_vigilancia == "pre_apagon_ccss_semanal", se$casos_semanales, NA_real_), decimals = 0),
       list(name = "Post-Apagón CCSS (Jun 2022–Ago 2024)", type = "line", color = "#B34700", width = 2.6, dash = "6,4",
-           values = ifelse(se$periodo_serie == "post_apagon_ccss_semanal", se$casos_semanales, NA_real_), decimals = 0)
+           values = ifelse(se$regimen_vigilancia == "post_apagon_ccss_semanal", se$casos_semanales, NA_real_), decimals = 0),
+      list(name = "Continuidad Boletines MINSA (Set 2024–Dic 2026)", type = "line", color = "#146C4B", width = 2.8,
+           values = ifelse(se$fuente_serie == "producto17_boletines_minsa", se$casos_semanales, NA_real_), decimals = 0)
     )
   ),
   rt = list(

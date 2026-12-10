@@ -1,6 +1,6 @@
 Creative Commons Attribution 4.0 International (CC BY 4.0)
 
-Todos los conjuntos de datos abiertos (producto01–producto16), informes epidemiológicos,
+Todos los conjuntos de datos abiertos (producto01–producto17), informes epidemiológicos,
 mapas cartográficos, encuestas anonimizadas (Ley N.º 8968), presentaciones y material
 audiovisual producidos en el marco del Proyecto UCR 748-C0-245 en el Centro de
 Investigación Observatorio del Desarrollo (CIOdD) de la Universidad de Costa Rica (UCR)
@@ -12,9 +12,9 @@ ESQUEMA DE DOBLE CITACIÓN RECOMENDADA:
 
 1. Para citar el Sistema, la arquitectura y el Portal Web MEGAREPOSITORIO (2026):
    Gómez Meléndez, A. (2026). MEGAREPOSITORIO COVID-19 Costa Rica: Sistema de Curación,
-   Pipeline Reproducible y Portal Web de Memoria Científica (PMV v1.4-local) [Software y
-   portal web]. Centro de Investigación Observatorio del Desarrollo (CIOdD), Universidad
-   de Costa Rica. Licencia: GNU GPL-3.0-only.
+   Pipeline Reproducible y Portal Web de Memoria Científica (v2.0 · Continuidad 2020–2026)
+   [Software y portal web]. Centro de Investigación Observatorio del Desarrollo (CIOdD),
+   Universidad de Costa Rica. Licencia: GNU GPL-3.0-only.
 
 2. Para citar los datos abiertos, informes, modelos e iniciativas del Proyecto 748-C0-245
    (formato dual estilo Our World in Data):

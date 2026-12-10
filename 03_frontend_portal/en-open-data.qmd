@@ -1,5 +1,5 @@
 ---
-title: "Open Data Products Catalog (Products 01–16)"
+title: "Open Data Products Catalog (Products 01–17)"
 subtitle: "Standardized reproducible datasets (Frictionless DataPackage · DataCite 4.5 · FAIR4RS) · CC BY 4.0 License"
 lang: en
 toc: true
@@ -15,7 +15,7 @@ h <- function(x) htmlEscape(as.character(x), attribute = TRUE)
 ```
 
 ::: {.banner-historico}
-**Reproducible Open Data Architecture (16/16 Products Verified):** All **16 numbered data products** are deterministically generated via open R ETL pipelines (`01_etl_mvp_productos_01_08_y_15.R` and `05_etl_fase3_productos_09_14_y_16.R`, licensed under **GNU GPL-3.0-only**), using UTF-8 encoding, standardized `snake_case` columns, automated integrity tests, CSV formula-injection sanitization, and **Frictionless DataPackage + DataCite 4.5** metadata. Data products are released under **CC BY 4.0 International**.
+**Reproducible Open Data Architecture (17/17 Products Verified):** All **17 numbered data products** are deterministically generated via open R and Python ETL pipelines (`01_etl_mvp_productos_01_08_y_15.R`, `05_etl_fase3_productos_09_14_y_16.R`, and `10_etl_continuidad_boletines_minsa_2023_2026.py`, licensed under **GNU GPL-3.0-only**), using UTF-8 encoding, standardized `snake_case` columns, automated integrity tests, CSV formula-injection sanitization, and **Frictionless DataPackage + DataCite 4.5** metadata. Data products are released under **CC BY 4.0 International**.
 :::
 
 <div class="manual-breadcrumb">
@@ -24,7 +24,7 @@ h <- function(x) htmlEscape(as.character(x), attribute = TRUE)
   <a class="btn-ucr" href="data/datapackage.json" download>Download Frictionless datapackage.json</a>
 </div>
 
-## 1. Complete 16 Open Data Products (`producto01`–`producto16`)
+## 1. Complete 17 Open Data Products (`producto01`–`producto17`)
 
 ```{r render-productos-en, results='asis'}
 badge_cls <- function(st) {
@@ -49,7 +49,8 @@ dl_map <- list(
   producto13_encuestas_nacionales_covid_2022         = "data/encuestas_resumen_interactivo.json",
   producto14_impacto_economico_meic_y_avpp           = "data/avpp_cantonal_2020_2021.csv",
   producto15_cartografia_wgs84                       = "data/cantones_covid_resumen.geojson",
-  producto16_opinion_publica_redes_agregado          = "data/redes_resumen_consolidado.csv"
+  producto16_opinion_publica_redes_agregado          = "data/redes_resumen_consolidado.csv",
+  producto17_continuidad_boletines_minsa_2023_2026   = "data/semanal_covid19_cr_2020_2026_unificada.csv"
 )
 
 en_titles <- list(
@@ -68,7 +69,8 @@ en_titles <- list(
   producto13_encuestas_nacionales_covid_2022         = "Product 13 · 4 Anonymized National Surveys (5,883 Records · Long COVID)",
   producto14_impacto_economico_meic_y_avpp           = "Product 14 · Years of Potential Life Lost (YPLL) & MEIC/CIIU Economic Impact",
   producto15_cartografia_wgs84                       = "Product 15 · Official WGS84 Vector Cartography (82 Cantons & 487 Districts)",
-  producto16_opinion_publica_redes_agregado          = "Product 16 · Non-Nominal Aggregated Social Media Public Opinion (0 PII)"
+  producto16_opinion_publica_redes_agregado          = "Product 16 · Non-Nominal Aggregated Social Media Public Opinion (0 PII)",
+  producto17_continuidad_boletines_minsa_2023_2026   = "Product 17 · COVID-19 Continuity, Integrated Respiratory (ARI/ILI/SARI/HNN) & Genomic Variants (MINSA Bulletins 2023–2026)"
 )
 
 cards <- vapply(dp$resources, function(res) {

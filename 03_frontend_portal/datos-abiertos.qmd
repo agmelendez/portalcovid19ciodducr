@@ -1,5 +1,5 @@
 ---
-title: "Productos de Datos Abiertos (Productos 01–16)"
+title: "Productos de Datos Abiertos (Productos 01–17)"
 subtitle: "Catálogo completo estandarizado (MinCiencia / Frictionless DataPackage · DataCite 4.5) · Licencia CC BY 4.0"
 ---
 
@@ -13,12 +13,20 @@ h <- function(x) htmlEscape(as.character(x), attribute = TRUE)
 ```
 
 ::: {.banner-historico}
-**Arquitectura de datos abiertos reproducibles (Fase 2 + Fase 3 completadas):** Los **16 productos numerados** se generan de forma determinista mediante los pipelines abiertos en R (`01_etl_mvp_productos_01_08_y_15.R` y `05_etl_fase3_productos_09_14_y_16.R`, licencia **GNU GPL-3.0**), con codificación UTF-8, nombres de columna estandarizados en `snake_case`, pruebas automatizadas de integridad, saneamiento anti-inyección CSV y metadatos **Frictionless DataPackage** + **DataCite 4.5**.
+**Arquitectura de datos abiertos reproducibles (Fases 2, 3 y Continuidad 2026 completadas):** Los **17 productos numerados** se generan de forma determinista mediante los pipelines abiertos en R y Python (`01_etl_mvp_productos_01_08_y_15.R`, `05_etl_fase3_productos_09_14_y_16.R` y `10_etl_continuidad_boletines_minsa_2023_2026.py`, licencia **GNU GPL-3.0**), con codificación UTF-8, nombres de columna estandarizados en `snake_case`, pruebas automatizadas de integridad, saneamiento anti-inyección CSV y metadatos **Frictionless DataPackage** + **DataCite 4.5**.
 :::
 
-## Exploradores interactivos destacados (Fase 3)
+## Exploradores interactivos destacados
 
 <div class="cards-grid" style="margin-bottom: 1.5rem;">
+<div class="portal-card">
+<div>
+<span class="badge-estado badge-vigente">Nuevo · Continuidad 2026</span>
+<h3>Continuidad COVID-19, Respiratorias y Variantes (2020–2026)</h3>
+<p>Serie unificada de 353 SE (Boletines MINSA hasta dic 2026), Laboratorio de Tendencias/Rt/SEIRS, IRAS/ETI/IRAG/HNN y variante PJ.2.1 (`producto17`).</p>
+</div>
+<a class="btn-ucr" href="continuidad-2024-2026.html">Abrir módulo de continuidad 2026</a>
+</div>
 <div class="portal-card">
 <div>
 <span class="badge-estado badge-kanon">Nuevo · Fase 3</span>
@@ -45,7 +53,7 @@ h <- function(x) htmlEscape(as.character(x), attribute = TRUE)
 </div>
 </div>
 
-## 1. Catálogo completo de 16 productos numerados (`producto01`–`producto16`)
+## 1. Catálogo completo de 17 productos numerados (`producto01`–`producto17`)
 
 ```{r render-productos, results='asis'}
 badge_cls <- function(st) {
@@ -70,7 +78,8 @@ dl_map <- list(
   producto13_encuestas_nacionales_covid_2022         = "data/encuestas_resumen_interactivo.json",
   producto14_impacto_economico_meic_y_avpp           = "data/avpp_cantonal_2020_2021.csv",
   producto15_cartografia_wgs84                       = "data/cantones_covid_resumen.geojson",
-  producto16_opinion_publica_redes_agregado          = "data/redes_resumen_consolidado.csv"
+  producto16_opinion_publica_redes_agregado          = "data/redes_resumen_consolidado.csv",
+  producto17_continuidad_boletines_minsa_2023_2026   = "data/semanal_covid19_cr_2020_2026_unificada.csv"
 )
 
 cards <- vapply(dp$resources, function(res) {

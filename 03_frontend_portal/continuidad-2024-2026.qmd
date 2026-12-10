@@ -1,0 +1,388 @@
+---
+title: "Continuidad Epidemiológica COVID-19, Vigilancia Respiratoria y Variantes (2023–2026)"
+subtitle: "Producto 17 · Serie longitudinal unificada 2020–2026 (353 SE), Laboratorio de Tendencias/Rt/SEIRS, IRAS/ETI/IRAG/HNN, Genómica PJ.2.1 y Auditoría MINSA"
+toc: true
+---
+
+```{r setup-cont}
+library(readr)
+library(dplyr)
+library(tidyr)
+library(jsonlite)
+library(htmltools)
+
+uni   <- read_csv("data/semanal_covid19_cr_2020_2026_unificada.csv", show_col_types = FALSE)
+minsa <- read_csv("data/covid19_semanal_boletines_minsa_2023_2026.csv", show_col_types = FALSE)
+audit <- read_csv("data/covid19_auditoria_cruce_2023_2024.csv", show_col_types = FALSE)
+resp  <- read_csv("data/respiratorias_minsa_2022_2026.csv", show_col_types = FALSE)
+hnn_m <- read_csv("data/hnn_respiratorio_boletines_2022_2026.csv", show_col_types = FALSE)
+vacv  <- read_csv("data/covid19_vacunacion_y_variantes_minsa_2024_2026.csv", show_col_types = FALSE)
+resm  <- fromJSON("data/resumen_continuidad_minsa_2023_2026.json")
+
+fmt_int <- function(x) ifelse(is.na(x) | x == "", "—", format(round(as.numeric(x)), big.mark = ",", scientific = FALSE))
+fmt_dec <- function(x, d = 1) ifelse(is.na(x) | x == "", "—", format(round(as.numeric(x), d), nsmall = d, big.mark = ",", scientific = FALSE))
+h <- function(x) htmlEscape(as.character(x), attribute = TRUE)
+safe_json <- function(obj) {
+  s <- toJSON(obj, auto_unbox = TRUE, na = "null")
+  s <- gsub("<", "\\u003c", s, fixed = TRUE)
+  s <- gsub(">", "\\u003e", s, fixed = TRUE)
+  gsub("&", "\\u0026", s, fixed = TRUE)
+}
+
+reg_labels <- c(
+  pre_apagon_ccss_semanal = "Pre-Apagón CCSS (2020–May 2022)",
+  post_apagon_ccss_semanal = "Post-Apagón CCSS (Jun 2022–Ago 2024)",
+  vigilancia_rutinaria_boletin_minsa = "Boletín MINSA (Set 2024–SE 35 2026)",
+  vigilancia_rutinaria_minsa_v2026 = "Boletín MINSA nueva plantilla (SE 36–48 2026)"
+)
+
+lab_series <- lapply(seq_len(nrow(uni)), function(i) {
+  r <- uni[i, ]
+  reg <- as.character(r$regimen_vigilancia)
+  list(
+    clave_se = as.character(r$clave_se),
+    anio_epi = as.integer(r$anio_epi),
+    semana_epidem = as.integer(r$semana_epidem),
+    fecha_inicio = as.character(r$fecha_inicio),
+    casos = if (is.na(r$casos_semanales)) NULL else as.numeric(r$casos_semanales),
+    fallecidos = if (is.na(r$fallecidos_semana)) NULL else as.numeric(r$fallecidos_semana),
+    regimen_vigilancia = reg,
+    regimen_lbl = unname(reg_labels[reg]),
+    fuente_serie = as.character(r$fuente_serie)
+  )
+})
+```
+
+::: {.banner-alerta-corte}
+**Lectura metodológica obligatoria (Protocolo MINSA CIOdD-UCR v1.3 · Reglas R1–R13):**
+Este módulo integra los **386 boletines epidemiológicos canónicos** de la Dirección de Vigilancia de la Salud (DVS-MINSA, hasta el **Boletín N.° 45 de 2026**, cortes al 2 de diciembre de 2026) para dar continuidad a la serie COVID-19 desde 2020 hasta hoy. **Reglas críticas:** (1) Casos nacionales, hospitalización CCSS y fallecimientos utilizan **cortes de semana propios**, por lo que **no permiten calcular tasas cruzadas de hospitalización ni letalidad**; (2) Las semanas sin cifra textual explícita (p. ej. gráficos sin etiqueta numérica) se conservan como **`NA` sin imputación (R8)**; (3) Desde el Boletín N.° 35 de 2026 cambia la métrica hospitalaria de *promedio semanal* a *corte puntual Salón/UCI de la CCSS*.
+:::
+
+## Indicadores clave del corte más reciente (`r resm$protocolo_minsa`)
+
+<div class="kpi-grid" role="region" aria-label="Indicadores de continuidad epidemiológica COVID-19 Costa Rica 2020-2026">
+<div class="kpi-card">
+<div class="kpi-label">Serie longitudinal unificada</div>
+<div class="kpi-value">`r fmt_int(resm$estadisticas_auditoria$serie_unificada_total_semanas)` SE</div>
+<div class="kpi-meta">`r resm$estadisticas_auditoria$serie_unificada_inicio` al `r resm$estadisticas_auditoria$serie_unificada_fin` (`r fmt_int(resm$estadisticas_auditoria$serie_unificada_con_casos)` SE con casos)</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label">Casos nacionales (SE `r resm$ultimo_corte_casos$se` / `r resm$ultimo_corte_casos$anio_epi`)</div>
+<div class="kpi-value">`r fmt_int(resm$ultimo_corte_casos$casos)`</div>
+<div class="kpi-meta">Boletín MINSA `r resm$ultimo_corte_casos$boletin` · Vigilancia público-privada</div>
+</div>
+<div class="kpi-card kpi-alerta">
+<div class="kpi-label">Hospitalización CCSS (`r resm$ultimo_corte_hosp$fecha_corte_ccss`)</div>
+<div class="kpi-value">`r fmt_int(resm$ultimo_corte_hosp$salon)` Salón / `r fmt_int(resm$ultimo_corte_hosp$uci)` UCI</div>
+<div class="kpi-meta">Corte puntual SE `r resm$ultimo_corte_hosp$se` · Fallecidos SE `r resm$ultimo_corte_fallecidos$se`: `r fmt_int(resm$ultimo_corte_fallecidos$fallecidos)` (egreso CCSS)</div>
+</div>
+<div class="kpi-card kpi-verde">
+<div class="kpi-label">Auditoría de empalme (2023–2024)</div>
+<div class="kpi-value">`r fmt_dec(resm$estadisticas_auditoria$traslape_2023_2024_pct_exacta_casos, 1)`%</div>
+<div class="kpi-meta">`r resm$estadisticas_auditoria$traslape_2023_2024_concordancia_exacta_casos`/`r resm$estadisticas_auditoria$traslape_2023_2024_semanas_comparables_casos` SE casos exactos · `r resm$estadisticas_auditoria$traslape_2023_2024_concordancia_exacta_fallecidos`/`r resm$estadisticas_auditoria$traslape_2023_2024_semanas_comparables_fallecidos` fallecidos · `r resm$estadisticas_auditoria$p04_fechas_corregidas` fechas saneadas</div>
+</div>
+</div>
+
+## 1. Tendencia completa 2020–2026 y Laboratorio de Series de Tiempo, <i>R</i><sub>t</sub> y SEIRS {#laboratorio-continuidad}
+
+Explore la **serie epidemiológica semanal completa de Costa Rica (2020–2026)** con conmutador de **escala logarítmica/lineal** (indispensable para comparar la escala pandémica 2020–2022 con la circulación endémica 2024–2026), promedio móvil configurable, estimación exploratoria de **<i>R</i><sub>t</sub> semanal** y **simulador compartimental SEIRS (RK4)** anclado al último corte nacional para evaluar escenarios de re-emergencia o escape inmune (p. ej. variante **PJ.2.1**).
+
+<div id="ucr-continuidad-lab">Cargando laboratorio interactivo de serie completa 2020–2026 y SEIRS...</div>
+
+```{r embed-cont-lab, results='asis'}
+cat('\n```{=html}\n<script id="continuidad-lab-data" type="application/json">',
+    safe_json(list(series = lab_series)),
+    '</script>\n<script src="assets/ucr-continuidad-modelos.js"></script>\n',
+    '<script>UCRContinuidadModelos.initLab("continuidad-lab-data","ucr-continuidad-lab");</script>\n```\n', sep = "")
+```
+
+## 2. COVID-19 en los Boletines Epidemiológicos MINSA (2023–2026) {#covid-boletines}
+
+::: {.panel-tabset}
+
+### Casos semanales (2023–2026)
+
+```{=html}
+<div id="chart-minsa-casos"></div>
+```
+
+### Hospitalización y fallecidos (2023–2026)
+
+```{=html}
+<div id="chart-minsa-hosp"></div>
+```
+
+::: {.citacion-box}
+**Cambio de definición hospitalaria (2026 N.° 35+):** La serie azul continua (`2023–2026 SE 35`) corresponde al **promedio semanal de hospitalizados** en Salón y UCI reportado por CCSS/MINSA. La serie naranja discontinua (`2026 SE 36–48`) corresponde al **corte puntual operativo CCSS** (pacientes positivos presentes en fecha de corte). Ambas se grafican con trazos diferenciados para evitar lecturas erróneas.
+:::
+
+### Resumen anual y trazabilidad
+
+```{r tab-minsa-anual, results='asis'}
+m_yr <- minsa %>%
+  group_by(anio_epi) %>%
+  summarise(
+    semanas_reg = n(),
+    semanas_casos = sum(!is.na(casos_semanales)),
+    casos_sum = sum(casos_semanales, na.rm = TRUE),
+    pico_casos = max(casos_semanales, na.rm = TRUE),
+    fallec_sum = sum(fallecidos_semana, na.rm = TRUE),
+    pico_hosp = max(hospitalizados_valor, na.rm = TRUE),
+    .groups = "drop"
+  )
+rows <- apply(m_yr, 1, function(r) {
+  sprintf("<tr><td><strong>%s</strong></td><td>%s</td><td>%s</td><td><strong>%s</strong></td><td>%s</td><td>%s</td><td>%s</td></tr>",
+          h(r[["anio_epi"]]), h(r[["semanas_reg"]]), h(r[["semanas_casos"]]),
+          h(fmt_int(r[["casos_sum"]])), h(fmt_int(r[["pico_casos"]])),
+          h(fmt_int(r[["pico_hosp"]])), h(fmt_int(r[["fallec_sum"]])))
+})
+cat('\n```{=html}\n<div class="table-scroll"><table class="tabla-ucr"><thead><tr>')
+cat('<th scope="col">Año epi.</th><th scope="col">Semanas con corte</th><th scope="col">SE con casos</th><th scope="col">Suma casos reportados</th><th scope="col">Pico semanal</th><th scope="col">Máx. hospitalizados</th><th scope="col">Fallecidos reportados</th>')
+cat('</tr></thead><tbody>', paste(rows, collapse = "\n"), '</tbody></table></div>\n```\n')
+```
+
+### Descargar CSV (Producto 17)
+
+- [Descargar serie semanal unificada 2020–2026 (`semanal_covid19_cr_2020_2026_unificada.csv`, 353 SE)](data/semanal_covid19_cr_2020_2026_unificada.csv)
+- [Descargar extracción trazable de boletines MINSA 2023–2026 con SHA-256 y página PDF (`covid19_semanal_boletines_minsa_2023_2026.csv`)](data/covid19_semanal_boletines_minsa_2023_2026.csv)
+
+:::
+
+## 3. Vigilancia Respiratoria Integrada (2022–2026): IRAS, ETI, IRAG (VE-01), Neumonía y HNN {#respiratoria-2026}
+
+Desde 2024 el Ministerio de Salud integró la vigilancia rutinaria de COVID-19 dentro del bloque respiratorio nacional. Las siguientes curvas incorporan las series con control de calidad (QC) del corpus MINSA (`475` cortes limpios) y los cortes operativos del **Hospital Nacional de Niños (HNN)**.
+
+::: {.banner-historico}
+**Reglas de lectura respiratoria (Protocolo CIOdD-UCR):** (a) Las comparaciones interanuales se realizan **únicamente a igual Semana Epidemiológica (R7)**; (b) **No se calculan tasas interanuales** debido al cambio de denominador poblacional DVS (≈5.34 M en 2025 vs. ≈5.22 M en 2026); (c) La serie nacional **IRAG VE-01 (2024–2026)** no se empalma con el canal endémico del HNN (2022–2023) ni con la serie pre-pandémica 2018–2020 del [módulo histórico HNN e IRAG/ETIS](pediatria-hnn-y-respiratoria.html).
+:::
+
+::: {.panel-tabset}
+
+### Acumulado interanual IRAS y ETI (2022–2026)
+
+```{=html}
+<div id="chart-resp-iras"></div>
+```
+
+### IRAG nacional VE-01 (2024–2026) y Neumonía (2026)
+
+```{=html}
+<div id="chart-resp-irag"></div>
+```
+
+### Ocupación respiratoria HNN (2022–2026)
+
+```{=html}
+<div id="chart-hnn-minsa"></div>
+```
+
+### Cuadro comparativo a igual SE y descargas
+
+```{r tab-resp-comp, results='asis'}
+r_sum <- resp %>%
+  group_by(evento, anio_epi) %>%
+  summarise(
+    cortes = n(),
+    se_min = min(semana_epidem),
+    se_max = max(semana_epidem),
+    acum_max = max(casos_acumulados, na.rm = TRUE),
+    prom_semanal = round(max(casos_acumulados, na.rm = TRUE) / max(semana_epidem), 1),
+    .groups = "drop"
+  )
+rows <- apply(r_sum, 1, function(r) {
+  sprintf("<tr><td><strong>%s</strong></td><td>%s</td><td>%s</td><td>SE %s–%s</td><td><strong>%s</strong></td><td>%s</td></tr>",
+          h(r[["evento"]]), h(r[["anio_epi"]]), h(r[["cortes"]]),
+          h(r[["se_min"]]), h(r[["se_max"]]), h(fmt_int(r[["acum_max"]])), h(fmt_dec(r[["prom_semanal"]], 1)))
+})
+cat('\n```{=html}\n<div class="table-scroll"><table class="tabla-ucr"><thead><tr>')
+cat('<th scope="col">Evento respiratorio</th><th scope="col">Año epi.</th><th scope="col">Cortes QC</th><th scope="col">Rango SE</th><th scope="col">Acumulado máx.</th><th scope="col">Promedio semanal</th>')
+cat('</tr></thead><tbody>', paste(rows, collapse = "\n"), '</tbody></table></div>\n```\n')
+```
+
+- [Descargar series respiratorias limpias 2022–2026 (`respiratorias_minsa_2022_2026.csv`)](data/respiratorias_minsa_2022_2026.csv)
+- [Descargar cortes de ocupación respiratoria HNN 2022–2026 (`hnn_respiratorio_boletines_2022_2026.csv`)](data/hnn_respiratorio_boletines_2022_2026.csv)
+
+:::
+
+## 4. Vigilancia Genómica (INCIENSA/OMS · Variante PJ.2.1) y Cobertura de Vacunación {#genomica-pj21}
+
+```{=html}
+<div class="cards-grid">
+  <div class="portal-card">
+    <div>
+      <span class="badge-estado badge-postapagon">VUM OMS · 19 nov 2026</span>
+      <h3>Sublinaje PJ.2.1 (Ómicron / JN.1) en Costa Rica</h3>
+      <p>La OMS clasificó <strong>PJ.2.1</strong> como <em>Variante Bajo Monitoreo (VUM)</em> el 19 de noviembre de 2026 (riesgo adicional global calificado como <strong>bajo</strong> con confianza baja; 722 secuencias en 18 países al 8 nov → 1,241 en 21 países al 23 nov según OPS/GISAID). En Costa Rica, <strong>INCIENSA</strong> documentó presencia del linaje en el entorno de Desamparados, San José; las notificaciones nacionales y registros hospitalarios CCSS de SE 45–48 no desagregan casos por linaje.</p>
+    </div>
+    <a class="btn-ucr" href="assets/boletines/Boletin_Especial_CIOdD_COVID19_PJ21_SE45_48_2026.pdf" target="_blank" rel="noopener noreferrer">Abrir Boletín Especial PJ.2.1 (PDF)</a>
+  </div>
+  <div class="portal-card">
+    <div>
+      <span class="badge-estado badge-vigente">Vacunación 1.ª–5.ª dosis</span>
+      <h3>Coberturas acumuladas reportadas en boletines MINSA (2024)</h3>
+      <p>Actualizando la serie histórica 2020–2022 (<code>producto07</code>), los reportes consolidados de la CCSS incluidos en los boletines semanales de 2024 documentan coberturas de <strong>90.1% en 1.ª dosis</strong>, <strong>84.7% en 2.ª dosis</strong>, <strong>57.9% en 3.ª dosis</strong>, <strong>24.0% en 4.ª dosis</strong> y <strong>6.6% en 5.ª dosis</strong> (más de 61,900 dosis aplicadas durante 2024 al corte del 26 de agosto).</p>
+    </div>
+    <a class="btn-ucr-sec" href="data/covid19_vacunacion_y_variantes_minsa_2024_2026.csv" download>Descargar registros vacunación y genómica (CSV)</a>
+  </div>
+</div>
+```
+
+### Boletines analíticos recientes del CIOdD-UCR (2025–2026)
+
+```{=html}
+<div class="cards-grid">
+  <div class="portal-card">
+    <div>
+      <span class="badge-estado badge-postapagon">8 dic 2026</span>
+      <h3>Boletín Especial: COVID-19 y PJ.2.1 (SE 45–48 de 2026)</h3>
+      <p>Síntesis de casos nacionales (107 en SE 45 → 78 en SE 46), hospitalización CCSS al 2 dic, fallecidos y evaluación de riesgo OMS/OPS de PJ.2.1.</p>
+    </div>
+    <a class="btn-ucr-sec" href="assets/boletines/Boletin_Especial_CIOdD_COVID19_PJ21_SE45_48_2026.pdf" target="_blank" rel="noopener noreferrer">Abrir PDF (0.19 MB)</a>
+  </div>
+  <div class="portal-card">
+    <div>
+      <span class="badge-estado badge-vigente">7 dic 2026</span>
+      <h3>Patrones Epidemiológicos en Costa Rica (SE 40–46 de 2026)</h3>
+      <p>Corte comparativo 2024–2026 a igual SE para COVID-19, IRA, dengue, EDA, ITS y miasis a partir de los boletines canónicos N.° 40–45 de 2026.</p>
+    </div>
+    <a class="btn-ucr-sec" href="assets/boletines/Boletin_CIOdD_Patrones_Epidemiologicos_SE40_46_2026.pdf" target="_blank" rel="noopener noreferrer">Abrir PDF (0.41 MB)</a>
+  </div>
+  <div class="portal-card">
+    <div>
+      <span class="badge-estado badge-archived">28 oct 2026</span>
+      <h3>Infecciones Respiratorias Agudas en Costa Rica (2022–2026)</h3>
+      <p>Evolución 2022–2026 y estacionalidad trimestral de IRAS, ETI, IRAG (VE-01) y neumonía con control de calidad automatizado.</p>
+    </div>
+    <a class="btn-ucr-sec" href="assets/boletines/Boletin_CIOdD_IRA_Costa_Rica_2022_2026.pdf" target="_blank" rel="noopener noreferrer">Abrir PDF (0.49 MB)</a>
+  </div>
+  <div class="portal-card">
+    <div>
+      <span class="badge-estado badge-kanon">28 oct 2026 · v2</span>
+      <h3>Tendencias Epidemiológicas 2025–2026 (Versión Verificada)</h3>
+      <p>Informe de referencia auditado contra el corpus MINSA con comparaciones interanuales recalculadas a igual semana epidemiológica (regla R7).</p>
+    </div>
+    <a class="btn-ucr-sec" href="assets/boletines/Boletin_CIOdD_Tendencias_Epidemiologicas_2025_2026_CIOdD_v2_corregido.pdf" target="_blank" rel="noopener noreferrer">Abrir PDF (0.59 MB)</a>
+  </div>
+</div>
+```
+
+## 5. Auditoría de Empalme y Corrección de Fechas en `producto04` (2023–2024) {#auditoria-empalme}
+
+El cruce entre la serie histórica semanal del portal (`producto04_serie_semanal_post_apagon`) y los boletines semanales oficiales del MINSA confirmó que **ambas fuentes corresponden a la misma serie estadística canónica**, y permitió ejecutar dos mejoras auditables:
+
+1. **Saneamiento de 30 fechas anómalas en `semanal_covid19_cr.csv` (`etiqueta_se` 204, 206 y 208–235):** El archivo original arrastraba errores de digitación en `fecha_inicio` (p. ej. año `2023` en semanas de `2024` y `2024-04-03` en SE 6), lo que distorsionaba los resúmenes anuales de 2023/2024. Todas fueron corregidas contra `fecha_fin − 6 días` tanto en el pipeline en R (`01_etl_mvp_productos_01_08_y_15.R`) como en los CSV publicados.
+2. **Validación cruzada 2023–2024:** En las **60 semanas comparables de casos**, **52 (86.7%)** coinciden exactamente al caso único (incluyendo **24/24 semanas consecutivas** entre SE 12 y SE 35 de 2024), mientras que las 8 diferencias de inicios de 2024 corresponden al **rezago de notificación / revisión retrospectiva (R5)** entre la publicación semanal preliminar y el cierre consolidado posterior. En fallecimientos, **50 de 53 semanas (94.3%)** muestran concordancia exacta.
+
+```{r tab-audit-sample, results='asis'}
+aud_show <- audit %>%
+  filter(estado_concordancia != "sin_boletin_comparable" | fecha_inicio_corregida_flag == "SI") %>%
+  tail(20)
+rows <- apply(aud_show, 1, function(r) {
+  sprintf("<tr><td><strong>%s-SE%02d</strong></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>",
+          h(r[["anio_epi"]]), as.integer(r[["semana_epidem"]]),
+          h(r[["fecha_inicio_corregida"]]), h(r[["fecha_inicio_corregida_flag"]]),
+          h(fmt_int(r[["casos_p04"]])), h(fmt_int(r[["casos_boletin_minsa"]])),
+          h(r[["estado_concordancia"]]), h(r[["boletin_minsa_ref"]]))
+})
+cat('\n```{=html}\n<div class="table-scroll"><table class="tabla-ucr"><thead><tr>')
+cat('<th scope="col">Año-SE</th><th scope="col">Fecha inicio (saneada)</th><th scope="col">Fecha corregida</th><th scope="col">Casos p04</th><th scope="col">Casos MINSA</th><th scope="col">Estado cruce</th><th scope="col">Referencia boletín</th>')
+cat('</tr></thead><tbody>', paste(rows, collapse = "\n"), '</tbody></table></div>\n```\n')
+```
+
+- [Descargar tabla completa de auditoría de empalme 2023–2024 (`covid19_auditoria_cruce_2023_2024.csv`)](data/covid19_auditoria_cruce_2023_2024.csv)
+
+```{r embed-cont-charts, results='asis'}
+# Build payloads for Section 2 & 3 static SVG charts via UCRCharts
+m_ord <- minsa %>% arrange(anio_epi, semana_epidem)
+m_dates <- as.character(m_ord$fecha_inicio)
+
+# Respiratory IRAS pivot by SE (1..53) across 2023..2026
+se_grid <- tibble(semana_epidem = 1:53)
+iras_p <- resp %>% filter(evento == "IRAS" & anio_epi >= 2023) %>%
+  select(anio_epi, semana_epidem, casos_acumulados) %>%
+  pivot_wider(names_from = anio_epi, values_from = casos_acumulados) %>%
+  right_join(se_grid, by = "semana_epidem") %>% arrange(semana_epidem)
+
+irag_p <- resp %>% filter(evento == "IRAG" & anio_epi >= 2024) %>%
+  select(anio_epi, semana_epidem, casos_acumulados) %>%
+  pivot_wider(names_from = anio_epi, values_from = casos_acumulados) %>%
+  right_join(se_grid, by = "semana_epidem") %>% arrange(semana_epidem)
+
+hnn_ord <- hnn_m %>% arrange(anio_epi, semana_epidem)
+
+charts_payload <- list(
+  minsa_casos = list(
+    dates = m_dates,
+    yTitle = "Casos confirmados por semana",
+    ariaLabel = "Casos semanales de COVID-19 extraídos de los boletines epidemiológicos MINSA 2023-2026",
+    vLines = list(
+      list(date = "2024-09-01", color = "#146C4B", label = "Empalme post-producto04 (SE 36 2024)"),
+      list(date = "2026-09-06", color = "#882255", label = "Nueva plantilla MINSA (2026 N.35+)")
+    ),
+    series = list(
+      list(name = "Casos semanales (Boletines MINSA)", type = "bar", color = "rgba(0, 114, 178, 0.40)",
+           values = ifelse(is.na(m_ord$casos_semanales), NA_real_, as.numeric(m_ord$casos_semanales)), decimals = 0),
+      list(name = "Fallecidos semanales (×10 para referencia visual)", type = "line", color = "#9E3447", width = 2.2,
+           values = ifelse(is.na(m_ord$fallecidos_semana), NA_real_, as.numeric(m_ord$fallecidos_semana) * 10), decimals = 0)
+    )
+  ),
+  minsa_hosp = list(
+    dates = m_dates,
+    yTitle = "Personas hospitalizadas / fallecidos",
+    ariaLabel = "Hospitalización COVID-19 y fallecimientos semanales en boletines MINSA 2023-2026",
+    vLines = list(
+      list(date = "2026-09-06", color = "#B34700", label = "Cambio métrica: Promedio SE → Corte puntual CCSS")
+    ),
+    series = list(
+      list(name = "Hospitalizados (Promedio semanal 2023–SE 35 2026)", type = "line", color = "#004488", width = 2.6,
+           values = ifelse(m_ord$tipo_medicion_hosp == "promedio_semanal", as.numeric(m_ord$hospitalizados_valor), NA_real_), decimals = 0),
+      list(name = "Hospitalizados (Corte puntual CCSS SE 36–48 2026)", type = "line", color = "#B34700", width = 2.8, dash = "5,3",
+           values = ifelse(m_ord$tipo_medicion_hosp == "corte_puntual_ccss", as.numeric(m_ord$hospitalizados_valor), NA_real_), decimals = 0),
+      list(name = "Fallecidos semanales COVID-19", type = "bar", color = "rgba(136, 34, 85, 0.55)",
+           values = ifelse(is.na(m_ord$fallecidos_semana), NA_real_, as.numeric(m_ord$fallecidos_semana)), decimals = 0)
+    )
+  ),
+  resp_iras = list(
+    dates = sprintf("SE %02d", iras_p$semana_epidem),
+    yTitle = "Casos acumulados de IRAS",
+    ariaLabel = "Comparación interanual de casos acumulados de IRAS por semana epidemiológica 2023-2026",
+    series = list(
+      list(name = "IRAS 2023", type = "line", color = "#888888", width = 2.0, dash = "3,3", values = iras_p[["2023"]], decimals = 0),
+      list(name = "IRAS 2024", type = "line", color = "#0072B2", width = 2.3, values = iras_p[["2024"]], decimals = 0),
+      list(name = "IRAS 2025", type = "line", color = "#B34700", width = 2.5, values = iras_p[["2025"]], decimals = 0),
+      list(name = "IRAS 2026 (hasta SE 46)", type = "line", color = "#146C4B", width = 3.0, values = iras_p[["2026"]], decimals = 0)
+    )
+  ),
+  resp_irag = list(
+    dates = sprintf("SE %02d", irag_p$semana_epidem),
+    yTitle = "Casos acumulados de IRAG (VE-01)",
+    ariaLabel = "Comparación interanual de casos acumulados de IRAG nacional VE-01 2024-2026",
+    series = list(
+      list(name = "IRAG 2024 (VE-01 nacional)", type = "line", color = "#0072B2", width = 2.4, values = irag_p[["2024"]], decimals = 0),
+      list(name = "IRAG 2025 (VE-01 nacional)", type = "line", color = "#B34700", width = 2.6, values = irag_p[["2025"]], decimals = 0),
+      list(name = "IRAG 2026 (hasta SE 46)", type = "line", color = "#882255", width = 3.0, values = irag_p[["2026"]], decimals = 0)
+    )
+  ),
+  hnn_minsa = list(
+    dates = as.character(hnn_ord$fecha_inicio),
+    yTitle = "Pacientes / % ocupación HNN",
+    ariaLabel = "Pacientes respiratorios hospitalizados y porcentaje de ocupación en el Hospital Nacional de Niños 2022-2026",
+    hLine = list(value = 100, color = "#9E3447", label = "Umbral 100% de ocupación de camas respiratorias HNN"),
+    series = list(
+      list(name = "Ocupación respiratoria HNN (%)", type = "line", color = "#B34700", width = 2.5,
+           values = as.numeric(hnn_ord$ocupacion_pct_hnn), decimals = 1),
+      list(name = "Pacientes respiratorios hospitalizados (HNN)", type = "bar", color = "rgba(0, 68, 136, 0.35)",
+           values = as.numeric(hnn_ord$pacientes_respiratorios_hnn), decimals = 0)
+    )
+  )
+)
+
+cat('\n```{=html}\n<script id="cont-charts-data" type="application/json">', safe_json(charts_payload), '</script>\n',
+    '<script src="assets/ucr-charts.js"></script>\n',
+    '<script>(function(){const d=JSON.parse(document.getElementById("cont-charts-data").textContent);',
+    'UCRCharts.renderTimeChart("chart-minsa-casos",d.minsa_casos);',
+    'UCRCharts.renderTimeChart("chart-minsa-hosp",d.minsa_hosp);',
+    'UCRCharts.renderTimeChart("chart-resp-iras",d.resp_iras);',
+    'UCRCharts.renderTimeChart("chart-resp-irag",d.resp_irag);',
+    'UCRCharts.renderTimeChart("chart-hnn-minsa",d.hnn_minsa);})();</script>\n```\n', sep = "")
+```

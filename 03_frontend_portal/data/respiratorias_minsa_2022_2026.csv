@@ -1,0 +1,476 @@
+anio_epi,semana_epidem,trimestre_epi,fecha_inicio,fecha_fin,evento,casos_acumulados,anio_pub,boletin_n,documento,nota_metodologica
+2022,37,T3,2022-09-11,2022-09-17,ETI,7096,2022,38,boletin_2022_S38,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2022,38,T3,2022-09-18,2022-09-24,ETI,7234,2022,39,boletin_2022_S39,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2022,39,T3,2022-09-25,2022-10-01,ETI,7446,2022,40,boletin_2022_S40,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2022,40,T4,2022-10-02,2022-10-08,ETI,8172,2022,41,boletin_2022_S41,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2022,41,T4,2022-10-09,2022-10-15,ETI,8435,2022,42,boletin_2022_S42,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2022,42,T4,2022-10-16,2022-10-22,ETI,8731,2022,44,boletin_2022_S44,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2022,44,T4,2022-10-30,2022-11-05,ETI,8981,2022,45,boletin_2022_S45,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2022,47,T4,2022-11-20,2022-11-26,ETI,9467,2022,48,boletin_2022_S48,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2022,48,T4,2022-11-27,2022-12-03,ETI,9937,2022,49,boletin_2022_S49,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2022,49,T4,2022-12-04,2022-12-10,ETI,10075,2022,50,boletin_2022_S50,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2022,51,T4,2022-12-18,2022-12-24,ETI,12284,2023,2,boletin_2023_S02,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,1,T1,2023-01-01,2023-01-07,ETI,18,2023,3,boletin_2023_S03,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,2,T1,2023-01-08,2023-01-14,ETI,76,2023,4,boletin_2023_S04,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,3,T1,2023-01-15,2023-01-21,ETI,197,2023,5,boletin_2023_S05,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,4,T1,2023-01-22,2023-01-28,ETI,496,2023,6,boletin_2023_S06,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,5,T1,2023-01-29,2023-02-04,ETI,810,2023,7,boletin_2023_S07,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,6,T1,2023-02-05,2023-02-11,ETI,930,2023,8,boletin_2023_S08,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,7,T1,2023-02-12,2023-02-18,ETI,1245,2023,9,boletin_2023_S09,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,8,T1,2023-02-19,2023-02-25,ETI,1554,2023,10,boletin_2023_S10,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,9,T1,2023-02-26,2023-03-04,ETI,1804,2023,11,boletin_2023_S11,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,10,T1,2023-03-05,2023-03-11,ETI,2088,2023,12,boletin_2023_S12,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,11,T1,2023-03-12,2023-03-18,ETI,2319,2023,13,boletin_2023_S13,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,13,T1,2023-03-26,2023-04-01,ETI,2773,2023,14,boletin_2023_S14,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,14,T2,2023-04-02,2023-04-08,ETI,3073,2023,15,boletin_2023_S15,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,15,T2,2023-04-09,2023-04-15,ETI,3489,2023,16,boletin_2023_S16,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,16,T2,2023-04-16,2023-04-22,ETI,3694,2023,17,boletin_2023_S17,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,17,T2,2023-04-23,2023-04-29,ETI,3937,2023,18,boletin_2023_S18,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,18,T2,2023-04-30,2023-05-06,ETI,4280,2023,19,boletin_2023_S19,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,19,T2,2023-05-07,2023-05-13,ETI,4486,2023,20,boletin_2023_S20,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,20,T2,2023-05-14,2023-05-20,ETI,4917,2023,21,boletin_2023_S21,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,21,T2,2023-05-21,2023-05-27,ETI,5305,2023,22,boletin_2023_S22,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,22,T2,2023-05-28,2023-06-03,ETI,6041,2023,24,boletin_2023_S24,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,24,T2,2023-06-11,2023-06-17,ETI,6524,2023,25,boletin_2023_S25,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,25,T2,2023-06-18,2023-06-24,ETI,7879,2023,27,boletin_2023_S27,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,27,T3,2023-07-02,2023-07-08,ETI,8659,2023,28,boletin_2023_S28,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,29,T3,2023-07-16,2023-07-22,ETI,9326,2023,30,boletin_2023_S30,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,30,T3,2023-07-23,2023-07-29,ETI,10070,2023,31,boletin_2023_S31,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,31,T3,2023-07-30,2023-08-05,ETI,10545,2023,33,boletin_2023_S33,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,33,T3,2023-08-13,2023-08-19,ETI,11929,2023,34,boletin_2023_S34,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,34,T3,2023-08-20,2023-08-26,ETI,12343,2023,35,boletin_2023_S35,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,35,T3,2023-08-27,2023-09-02,ETI,13085,2023,36,boletin_2023_S36,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,36,T3,2023-09-03,2023-09-09,ETI,13665,2023,37,boletin_2023_S37,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,37,T3,2023-09-10,2023-09-16,ETI,13968,2023,38,boletin_2023_S38,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,38,T3,2023-09-17,2023-09-23,ETI,14786,2023,39,boletin_2023_S39,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,39,T3,2023-09-24,2023-09-30,ETI,15426,2023,40,boletin_2023_S40,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,40,T4,2023-10-01,2023-10-07,ETI,16222,2023,41,boletin_2023_S41,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,41,T4,2023-10-08,2023-10-14,ETI,17207,2023,42,boletin_2023_S42,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,42,T4,2023-10-15,2023-10-21,ETI,18404,2023,43,boletin_2023_S43,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,43,T4,2023-10-22,2023-10-28,ETI,18843,2023,44,boletin_2023_S44,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,44,T4,2023-10-29,2023-11-04,ETI,19710,2023,45,boletin_2023_S45,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,51,T4,2023-12-17,2023-12-23,ETI,20975,2024,1,boletin_2024_S01,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,1,T1,2023-12-31,2024-01-06,ETI,38,2024,3,boletin_2024_S03,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,2,T1,2024-01-07,2024-01-13,ETI,200,2024,4,boletin_2024_S04,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,3,T1,2024-01-14,2024-01-20,ETI,328,2024,5,boletin_2024_S05,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,4,T1,2024-01-21,2024-01-27,ETI,613,2024,6,boletin_2024_S06,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,6,T1,2024-02-04,2024-02-10,ETI,1925,2024,7,boletin_2024_S07,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,7,T1,2024-02-11,2024-02-17,ETI,2902,2024,9,boletin_2024_S09,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,9,T1,2024-02-25,2024-03-02,ETI,3506,2024,10,boletin_2024_S10,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,10,T1,2024-03-03,2024-03-09,ETI,4253,2024,12,boletin_2024_S12,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,13,T1,2024-03-24,2024-03-30,ETI,4774,2024,13,boletin_2024_S13,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,14,T2,2024-03-31,2024-04-06,ETI,5037,2024,14,boletin_2024_S14,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,15,T2,2024-04-07,2024-04-13,ETI,5906,2024,16,boletin_2024_S16,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,17,T2,2024-04-21,2024-04-27,ETI,6160,2024,17,boletin_2024_S17,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,18,T2,2024-04-28,2024-05-04,ETI,6679,2024,18,boletin_2024_S18,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,19,T2,2024-05-05,2024-05-11,ETI,7103,2024,19,boletin_2024_S19,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,20,T2,2024-05-12,2024-05-18,ETI,7187,2024,20,boletin_2024_S20,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,21,T2,2024-05-19,2024-05-25,ETI,8311,2024,21,boletin_2024_S21,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,22,T2,2024-05-26,2024-06-01,ETI,8818,2024,22,boletin_2024_S22,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,23,T2,2024-06-02,2024-06-08,ETI,9313,2024,23,boletin_2024_S23,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,24,T2,2024-06-09,2024-06-15,ETI,10166,2024,24,boletin_2024_S24,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,25,T2,2024-06-16,2024-06-22,ETI,11184,2024,25,boletin_2024_S25,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,26,T2,2024-06-23,2024-06-29,ETI,12010,2024,26,boletin_2024_S26,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,27,T3,2024-06-30,2024-07-06,ETI,13187,2024,27,boletin_2024_S27,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,28,T3,2024-07-07,2024-07-13,ETI,14063,2024,28,boletin_2024_S28,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,29,T3,2024-07-14,2024-07-20,ETI,14676,2024,29,boletin_2024_S29,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,31,T3,2024-07-28,2024-08-03,ETI,15027,2024,31,boletin_2024_S31,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,32,T3,2024-08-04,2024-08-10,ETI,15601,2024,32,boletin_2024_S32,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,33,T3,2024-08-11,2024-08-17,ETI,15657,2024,33,boletin_2024_S33,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,34,T3,2024-08-18,2024-08-24,ETI,15921,2024,35,boletin_2024_S35,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,37,T3,2024-09-08,2024-09-14,ETI,16648,2024,37,boletin_2024_S37,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,38,T3,2024-09-15,2024-09-21,ETI,17067,2024,38,boletin_2024_S38,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,39,T3,2024-09-22,2024-09-28,ETI,17373,2024,39,boletin_2024_S39,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,41,T4,2024-10-06,2024-10-12,ETI,18563,2024,41,boletin_2024_S41,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,42,T4,2024-10-13,2024-10-19,ETI,18796,2024,42,boletin_2024_S42,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,44,T4,2024-10-27,2024-11-02,ETI,19402,2024,44,boletin_2024_S44,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,45,T4,2024-11-03,2024-11-09,ETI,19938,2024,45,boletin_2024_S45,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,46,T4,2024-11-10,2024-11-16,ETI,20594,2024,46,boletin_2024_S46,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,47,T4,2024-11-17,2024-11-23,ETI,21018,2024,47,boletin_2024_S47,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,48,T4,2024-11-24,2024-11-30,ETI,21349,2024,48,boletin_2024_S48,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,49,T4,2024-12-01,2024-12-07,ETI,21606,2024,49,boletin_2024_S49,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,52,T4,2024-12-22,2024-12-28,ETI,22241,2025,1,boletin_2025_S01,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,2,T1,2025-01-05,2025-01-11,ETI,251,2025,2,boletin_2025_S02,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,5,T1,2025-01-26,2025-02-01,ETI,1904,2025,5,boletin_2025_S05,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,7,T1,2025-02-09,2025-02-15,ETI,2701,2025,7,boletin_2025_S07,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,8,T1,2025-02-16,2025-02-22,ETI,3196,2025,8,boletin_2025_S08,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,9,T1,2025-02-23,2025-03-01,ETI,3443,2025,9,boletin_2025_S09,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,10,T1,2025-03-02,2025-03-08,ETI,4068,2025,10,boletin_2025_S10,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,11,T1,2025-03-09,2025-03-15,ETI,4592,2025,11,boletin_2025_S11,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,13,T1,2025-03-23,2025-03-29,ETI,5525,2025,13,boletin_2025_S13,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,14,T2,2025-03-30,2025-04-05,ETI,5923,2025,14,boletin_2025_S14,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,16,T2,2025-04-13,2025-04-19,ETI,6549,2025,15,boletin_2025_S15,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,17,T2,2025-04-20,2025-04-26,ETI,6949,2025,16,boletin_2025_S16,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,18,T2,2025-04-27,2025-05-03,ETI,7366,2025,18,boletin_2025_S18,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,20,T2,2025-05-11,2025-05-17,ETI,8399,2025,19,boletin_2025_S19,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,21,T2,2025-05-18,2025-05-24,ETI,8952,2025,20,boletin_2025_S20,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,22,T2,2025-05-25,2025-05-31,ETI,9506,2025,21,boletin_2025_S21,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,23,T2,2025-06-01,2025-06-07,ETI,10165,2025,22,boletin_2025_S22,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,24,T2,2025-06-08,2025-06-14,ETI,10609,2025,23,boletin_2025_S23,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,25,T2,2025-06-15,2025-06-21,ETI,11120,2025,24,boletin_2025_S24,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,26,T2,2025-06-22,2025-06-28,ETI,11529,2025,25,boletin_2025_S25,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,27,T3,2025-06-29,2025-07-05,ETI,11996,2025,27,boletin_2025_S27,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,28,T3,2025-07-06,2025-07-12,ETI,12441,2025,28,boletin_2025_S28,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,30,T3,2025-07-20,2025-07-26,ETI,13253,2025,29,boletin_2025_S29,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,31,T3,2025-07-27,2025-08-02,ETI,13890,2025,30,boletin_2025_S30,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,32,T3,2025-08-03,2025-08-09,ETI,14190,2025,31,boletin_2025_S31,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,33,T3,2025-08-10,2025-08-16,ETI,14500,2025,32,boletin_2025_S32,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,34,T3,2025-08-17,2025-08-23,ETI,14922,2025,33,boletin_2025_S33,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,35,T3,2025-08-24,2025-08-30,ETI,15250,2025,34,boletin_2025_S34,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,36,T3,2025-08-31,2025-09-06,ETI,15688,2025,35,boletin_2025_S35,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,38,T3,2025-09-14,2025-09-20,ETI,16465,2025,37,boletin_2025_S37,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,39,T3,2025-09-21,2025-09-27,ETI,16799,2025,38,boletin_2025_S38,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,40,T4,2025-09-28,2025-10-04,ETI,17004,2025,39,boletin_2025_S39,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,41,T4,2025-10-05,2025-10-11,ETI,17806,2025,40,boletin_2025_S40,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,42,T4,2025-10-12,2025-10-18,ETI,17844,2025,41,boletin_2025_S41,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,43,T4,2025-10-19,2025-10-25,ETI,18662,2025,43,boletin_2025_S43,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,46,T4,2025-11-09,2025-11-15,ETI,19450,2025,45,boletin_2025_S45,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,48,T4,2025-11-23,2025-11-29,ETI,19908,2025,47,boletin_2025_S47,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,49,T4,2025-11-30,2025-12-06,ETI,20177,2025,48,boletin_2025_S48,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,50,T4,2025-12-07,2025-12-13,ETI,20532,2025,49,boletin_2025_S49,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,53,T4,2025-12-28,2026-01-03,ETI,21847,2026,1,boletin_2026_S01,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,1,T1,2026-01-04,2026-01-10,ETI,272,2026,2,boletin_2026_S02,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,2,T1,2026-01-11,2026-01-17,ETI,599,2026,3,boletin_2026_S03,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,3,T1,2026-01-18,2026-01-24,ETI,875,2026,4,boletin_2026_S04,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,4,T1,2026-01-25,2026-01-31,ETI,1541,2026,5,boletin_2026_S05,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,5,T1,2026-02-01,2026-02-07,ETI,1961,2026,6,boletin_2026_S06,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,6,T1,2026-02-08,2026-02-14,ETI,2251,2026,7,boletin_2026_S07,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,7,T1,2026-02-15,2026-02-21,ETI,2817,2026,9,boletin_2026_S09,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,9,T1,2026-03-01,2026-03-07,ETI,3242,2026,10,boletin_2026_S10,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,10,T1,2026-03-08,2026-03-14,ETI,3860,2026,12,boletin_2026_S12,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,13,T1,2026-03-29,2026-04-04,ETI,4331,2026,13,boletin_2026_S13,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,14,T2,2026-04-05,2026-04-11,ETI,4514,2026,14,boletin_2026_S14,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,15,T2,2026-04-12,2026-04-18,ETI,4685,2026,15,boletin_2026_S15,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,16,T2,2026-04-19,2026-04-25,ETI,4903,2026,16,boletin_2026_S16,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,17,T2,2026-04-26,2026-05-02,ETI,5404,2026,17,boletin_2026_S17,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,18,T2,2026-05-03,2026-05-09,ETI,5643,2026,18,boletin_2026_S18,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,19,T2,2026-05-10,2026-05-16,ETI,5917,2026,19,boletin_2026_S19,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,20,T2,2026-05-17,2026-05-23,ETI,6115,2026,20,boletin_2026_S20,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,21,T2,2026-05-24,2026-05-30,ETI,6354,2026,21,boletin_2026_S21,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,22,T2,2026-05-31,2026-06-06,ETI,6596,2026,22,boletin_2026_S22,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,23,T2,2026-06-07,2026-06-13,ETI,6906,2026,23,boletin_2026_S23,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,24,T2,2026-06-14,2026-06-20,ETI,7212,2026,24,boletin_2026_S24,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,27,T3,2026-07-05,2026-07-11,ETI,7965,2026,26,boletin_2026_S26,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,28,T3,2026-07-12,2026-07-18,ETI,8153,2026,27,boletin_2026_S27,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,29,T3,2026-07-19,2026-07-25,ETI,8398,2026,28,boletin_2026_S28,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,30,T3,2026-07-26,2026-08-01,ETI,8616,2026,29,boletin_2026_S29,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,31,T3,2026-08-02,2026-08-08,ETI,8844,2026,30,boletin_2026_S30,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,32,T3,2026-08-09,2026-08-15,ETI,9074,2026,31,boletin_2026_S31,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,33,T3,2026-08-16,2026-08-22,ETI,9359,2026,32,boletin_2026_S32,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,34,T3,2026-08-23,2026-08-29,ETI,9586,2026,33,boletin_2026_S33,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,36,T3,2026-09-06,2026-09-12,ETI,10046,2026,35,boletin_2026_S35,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,38,T3,2026-09-20,2026-09-26,ETI,10690,2026,37,boletin_2026_S37,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,39,T3,2026-09-27,2026-10-03,ETI,11292,2026,38,boletin_2026_S38,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,40,T4,2026-10-04,2026-10-10,ETI,11621,2026,39,boletin_2026_S39,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,42,T4,2026-10-18,2026-10-24,ETI,12460,2026,41,boletin_2026_S41,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,43,T4,2026-10-25,2026-10-31,ETI,12795,2026,43,boletin_2026_S43,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,45,T4,2026-11-08,2026-11-14,ETI,13401,2026,44,boletin_2026_S44,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,46,T4,2026-11-15,2026-11-21,ETI,13729,2026,45,boletin_2026_S45,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,4,T1,2024-01-21,2024-01-27,IRAG,198,2024,5,boletin_2024_S05,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,5,T1,2024-01-28,2024-02-03,IRAG,356,2024,6,boletin_2024_S06,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,6,T1,2024-02-04,2024-02-10,IRAG,393,2024,7,boletin_2024_S07,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,7,T1,2024-02-11,2024-02-17,IRAG,1056,2024,9,boletin_2024_S09,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,9,T1,2024-02-25,2024-03-02,IRAG,1427,2024,11,boletin_2024_S11,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,11,T1,2024-03-10,2024-03-16,IRAG,1565,2024,12,boletin_2024_S12,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,13,T1,2024-03-24,2024-03-30,IRAG,1847,2024,13,boletin_2024_S13,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,14,T2,2024-03-31,2024-04-06,IRAG,1909,2024,15,boletin_2024_S15,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,16,T2,2024-04-14,2024-04-20,IRAG,2390,2024,17,boletin_2024_S17,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,18,T2,2024-04-28,2024-05-04,IRAG,2650,2024,18,boletin_2024_S18,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,19,T2,2024-05-05,2024-05-11,IRAG,2858,2024,19,boletin_2024_S19,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,20,T2,2024-05-12,2024-05-18,IRAG,3195,2024,20,boletin_2024_S20,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,21,T2,2024-05-19,2024-05-25,IRAG,3532,2024,21,boletin_2024_S21,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,22,T2,2024-05-26,2024-06-01,IRAG,3863,2024,22,boletin_2024_S22,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,23,T2,2024-06-02,2024-06-08,IRAG,4335,2024,23,boletin_2024_S23,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,24,T2,2024-06-09,2024-06-15,IRAG,4776,2024,24,boletin_2024_S24,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,25,T2,2024-06-16,2024-06-22,IRAG,4942,2024,25,boletin_2024_S25,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,26,T2,2024-06-23,2024-06-29,IRAG,5553,2024,26,boletin_2024_S26,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,27,T3,2024-06-30,2024-07-06,IRAG,5858,2024,27,boletin_2024_S27,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,28,T3,2024-07-07,2024-07-13,IRAG,6001,2024,28,boletin_2024_S28,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,29,T3,2024-07-14,2024-07-20,IRAG,6389,2024,29,boletin_2024_S29,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,30,T3,2024-07-21,2024-07-27,IRAG,6557,2024,30,boletin_2024_S30,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,31,T3,2024-07-28,2024-08-03,IRAG,6572,2024,31,boletin_2024_S31,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,32,T3,2024-08-04,2024-08-10,IRAG,6663,2024,32,boletin_2024_S32,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,33,T3,2024-08-11,2024-08-17,IRAG,7112,2024,33,boletin_2024_S33,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,34,T3,2024-08-18,2024-08-24,IRAG,7262,2024,34,boletin_2024_S34,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,35,T3,2024-08-25,2024-08-31,IRAG,7508,2024,35,boletin_2024_S35,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,36,T3,2024-09-01,2024-09-07,IRAG,7729,2024,36,boletin_2024_S36,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,37,T3,2024-09-08,2024-09-14,IRAG,8001,2024,37,boletin_2024_S37,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,38,T3,2024-09-15,2024-09-21,IRAG,8308,2024,38,boletin_2024_S38,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,39,T3,2024-09-22,2024-09-28,IRAG,8384,2024,39,boletin_2024_S39,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,40,T4,2024-09-29,2024-10-05,IRAG,8371,2024,40,boletin_2024_S40,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,41,T4,2024-10-06,2024-10-12,IRAG,8973,2024,41,boletin_2024_S41,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,42,T4,2024-10-13,2024-10-19,IRAG,9382,2024,42,boletin_2024_S42,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,43,T4,2024-10-20,2024-10-26,IRAG,9688,2024,43,boletin_2024_S43,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,44,T4,2024-10-27,2024-11-02,IRAG,9978,2024,44,boletin_2024_S44,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,45,T4,2024-11-03,2024-11-09,IRAG,10043,2024,45,boletin_2024_S45,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,46,T4,2024-11-10,2024-11-16,IRAG,10234,2024,46,boletin_2024_S46,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,47,T4,2024-11-17,2024-11-23,IRAG,10707,2024,47,boletin_2024_S47,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,48,T4,2024-11-24,2024-11-30,IRAG,11096,2024,48,boletin_2024_S48,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,49,T4,2024-12-01,2024-12-07,IRAG,11337,2024,49,boletin_2024_S49,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2024,52,T4,2024-12-22,2024-12-28,IRAG,11749,2025,1,boletin_2025_S01,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,2,T1,2025-01-05,2025-01-11,IRAG,61,2025,2,boletin_2025_S02,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,5,T1,2025-01-26,2025-02-01,IRAG,1011,2025,5,boletin_2025_S05,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,6,T1,2025-02-02,2025-02-08,IRAG,1242,2025,6,boletin_2025_S06,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,7,T1,2025-02-09,2025-02-15,IRAG,1526,2025,7,boletin_2025_S07,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,8,T1,2025-02-16,2025-02-22,IRAG,1770,2025,8,boletin_2025_S08,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,9,T1,2025-02-23,2025-03-01,IRAG,1916,2025,9,boletin_2025_S09,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,10,T1,2025-03-02,2025-03-08,IRAG,2508,2025,10,boletin_2025_S10,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,11,T1,2025-03-09,2025-03-15,IRAG,2588,2025,11,boletin_2025_S11,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,13,T1,2025-03-23,2025-03-29,IRAG,3245,2025,13,boletin_2025_S13,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,15,T2,2025-04-06,2025-04-12,IRAG,3732,2025,14,boletin_2025_S14,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,16,T2,2025-04-13,2025-04-19,IRAG,4676,2025,15,boletin_2025_S15,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,17,T2,2025-04-20,2025-04-26,IRAG,4822,2025,16,boletin_2025_S16,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,18,T2,2025-04-27,2025-05-03,IRAG,5349,2025,17,boletin_2025_S17,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,19,T2,2025-05-04,2025-05-10,IRAG,5511,2025,18,boletin_2025_S18,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,20,T2,2025-05-11,2025-05-17,IRAG,6161,2025,19,boletin_2025_S19,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,21,T2,2025-05-18,2025-05-24,IRAG,6360,2025,20,boletin_2025_S20,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,22,T2,2025-05-25,2025-05-31,IRAG,7007,2025,21,boletin_2025_S21,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,23,T2,2025-06-01,2025-06-07,IRAG,7220,2025,22,boletin_2025_S22,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,24,T2,2025-06-08,2025-06-14,IRAG,7627,2025,23,boletin_2025_S23,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,25,T2,2025-06-15,2025-06-21,IRAG,8140,2025,24,boletin_2025_S24,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,26,T2,2025-06-22,2025-06-28,IRAG,8242,2025,25,boletin_2025_S25,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,27,T3,2025-06-29,2025-07-05,IRAG,8795,2025,27,boletin_2025_S27,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,29,T3,2025-07-13,2025-07-19,IRAG,9105,2025,28,boletin_2025_S28,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,30,T3,2025-07-20,2025-07-26,IRAG,9470,2025,29,boletin_2025_S29,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,31,T3,2025-07-27,2025-08-02,IRAG,9539,2025,30,boletin_2025_S30,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,32,T3,2025-08-03,2025-08-09,IRAG,9774,2025,31,boletin_2025_S31,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,33,T3,2025-08-10,2025-08-16,IRAG,10105,2025,32,boletin_2025_S32,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,34,T3,2025-08-17,2025-08-23,IRAG,10155,2025,33,boletin_2025_S33,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,35,T3,2025-08-24,2025-08-30,IRAG,10449,2025,34,boletin_2025_S34,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,36,T3,2025-08-31,2025-09-06,IRAG,10648,2025,35,boletin_2025_S35,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,37,T3,2025-09-07,2025-09-13,IRAG,10833,2025,36,boletin_2025_S36,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,38,T3,2025-09-14,2025-09-20,IRAG,11426,2025,38,boletin_2025_S38,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,40,T4,2025-09-28,2025-10-04,IRAG,11639,2025,39,boletin_2025_S39,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,41,T4,2025-10-05,2025-10-11,IRAG,11715,2025,40,boletin_2025_S40,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,42,T4,2025-10-12,2025-10-18,IRAG,12136,2025,41,boletin_2025_S41,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,43,T4,2025-10-19,2025-10-25,IRAG,12426,2025,42,boletin_2025_S42,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,44,T4,2025-10-26,2025-11-01,IRAG,12667,2025,43,boletin_2025_S43,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,45,T4,2025-11-02,2025-11-08,IRAG,12719,2025,44,boletin_2025_S44,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,46,T4,2025-11-09,2025-11-15,IRAG,13201,2025,45,boletin_2025_S45,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,48,T4,2025-11-23,2025-11-29,IRAG,13674,2025,47,boletin_2025_S47,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,49,T4,2025-11-30,2025-12-06,IRAG,13907,2025,48,boletin_2025_S48,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,50,T4,2025-12-07,2025-12-13,IRAG,13979,2025,49,boletin_2025_S49,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2025,53,T4,2025-12-28,2026-01-03,IRAG,14550,2026,1,boletin_2026_S01,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,1,T1,2026-01-04,2026-01-10,IRAG,17,2026,2,boletin_2026_S02,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,2,T1,2026-01-11,2026-01-17,IRAG,71,2026,3,boletin_2026_S03,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,3,T1,2026-01-18,2026-01-24,IRAG,71,2026,4,boletin_2026_S04,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,4,T1,2026-01-25,2026-01-31,IRAG,581,2026,5,boletin_2026_S05,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,5,T1,2026-02-01,2026-02-07,IRAG,891,2026,6,boletin_2026_S06,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,6,T1,2026-02-08,2026-02-14,IRAG,1103,2026,7,boletin_2026_S07,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,7,T1,2026-02-15,2026-02-21,IRAG,1229,2026,8,boletin_2026_S08,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,8,T1,2026-02-22,2026-02-28,IRAG,1311,2026,9,boletin_2026_S09,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,9,T1,2026-03-01,2026-03-07,IRAG,1679,2026,10,boletin_2026_S10,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,10,T1,2026-03-08,2026-03-14,IRAG,1745,2026,11,boletin_2026_S11,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,12,T1,2026-03-22,2026-03-28,IRAG,2328,2026,12,boletin_2026_S12,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,13,T1,2026-03-29,2026-04-04,IRAG,2633,2026,13,boletin_2026_S13,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,14,T2,2026-04-05,2026-04-11,IRAG,2690,2026,14,boletin_2026_S14,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,15,T2,2026-04-12,2026-04-18,IRAG,3016,2026,15,boletin_2026_S15,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,16,T2,2026-04-19,2026-04-25,IRAG,3079,2026,16,boletin_2026_S16,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,17,T2,2026-04-26,2026-05-02,IRAG,3446,2026,17,boletin_2026_S17,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,19,T2,2026-05-10,2026-05-16,IRAG,3882,2026,19,boletin_2026_S19,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,20,T2,2026-05-17,2026-05-23,IRAG,4005,2026,20,boletin_2026_S20,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,21,T2,2026-05-24,2026-05-30,IRAG,4231,2026,21,boletin_2026_S21,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,22,T2,2026-05-31,2026-06-06,IRAG,4409,2026,22,boletin_2026_S22,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,23,T2,2026-06-07,2026-06-13,IRAG,4614,2026,23,boletin_2026_S23,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,24,T2,2026-06-14,2026-06-20,IRAG,4600,2026,24,boletin_2026_S24,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,27,T3,2026-07-05,2026-07-11,IRAG,5192,2026,26,boletin_2026_S26,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,28,T3,2026-07-12,2026-07-18,IRAG,5559,2026,28,boletin_2026_S28,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,30,T3,2026-07-26,2026-08-01,IRAG,5719,2026,29,boletin_2026_S29,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,31,T3,2026-08-02,2026-08-08,IRAG,5872,2026,30,boletin_2026_S30,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,32,T3,2026-08-09,2026-08-15,IRAG,6042,2026,31,boletin_2026_S31,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,33,T3,2026-08-16,2026-08-22,IRAG,6101,2026,32,boletin_2026_S32,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,34,T3,2026-08-23,2026-08-29,IRAG,6252,2026,33,boletin_2026_S33,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,36,T3,2026-09-06,2026-09-12,IRAG,6574,2026,35,boletin_2026_S35,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,38,T3,2026-09-20,2026-09-26,IRAG,7100,2026,37,boletin_2026_S37,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,39,T3,2026-09-27,2026-10-03,IRAG,7196,2026,39,boletin_2026_S39,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,42,T4,2026-10-18,2026-10-24,IRAG,7811,2026,41,boletin_2026_S41,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,43,T4,2026-10-25,2026-10-31,IRAG,8131,2026,43,boletin_2026_S43,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,45,T4,2026-11-08,2026-11-14,IRAG,8566,2026,44,boletin_2026_S44,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2026,46,T4,2026-11-15,2026-11-21,IRAG,8990,2026,45,boletin_2026_S45,Serie nacional VE-01 (no empalmar con HNN 2022-2023)
+2022,36,T3,2022-09-04,2022-09-10,IRAS,323306,2022,37,boletin_2022_S37,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2022,37,T3,2022-09-11,2022-09-17,IRAS,331357,2022,38,boletin_2022_S38,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2022,38,T3,2022-09-18,2022-09-24,IRAS,337156,2022,39,boletin_2022_S39,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2022,39,T3,2022-09-25,2022-10-01,IRAS,337239,2022,40,boletin_2022_S40,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2022,40,T4,2022-10-02,2022-10-08,IRAS,396212,2022,41,boletin_2022_S41,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2022,41,T4,2022-10-09,2022-10-15,IRAS,415380,2022,42,boletin_2022_S42,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2022,42,T4,2022-10-16,2022-10-22,IRAS,426945,2022,43,boletin_2022_S43,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2022,43,T4,2022-10-23,2022-10-29,IRAS,430346,2022,44,boletin_2022_S44,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2022,44,T4,2022-10-30,2022-11-05,IRAS,443356,2022,45,boletin_2022_S45,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2022,45,T4,2022-11-06,2022-11-12,IRAS,456006,2022,46,boletin_2022_S46,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2022,46,T4,2022-11-13,2022-11-19,IRAS,473991,2022,47,boletin_2022_S47,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2022,48,T4,2022-11-27,2022-12-03,IRAS,500295,2022,49,boletin_2022_S49,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2022,49,T4,2022-12-04,2022-12-10,IRAS,507105,2022,50,boletin_2022_S50,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2022,51,T4,2022-12-18,2022-12-24,IRAS,532858,2023,2,boletin_2023_S02,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,1,T1,2023-01-01,2023-01-07,IRAS,5228,2023,4,boletin_2023_S04,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,3,T1,2023-01-15,2023-01-21,IRAS,15866,2023,5,boletin_2023_S05,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,4,T1,2023-01-22,2023-01-28,IRAS,33742,2023,6,boletin_2023_S06,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,5,T1,2023-01-29,2023-02-04,IRAS,53068,2023,7,boletin_2023_S07,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,6,T1,2023-02-05,2023-02-11,IRAS,61372,2023,8,boletin_2023_S08,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,7,T1,2023-02-12,2023-02-18,IRAS,74599,2023,9,boletin_2023_S09,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,8,T1,2023-02-19,2023-02-25,IRAS,98326,2023,10,boletin_2023_S10,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,9,T1,2023-02-26,2023-03-04,IRAS,113334,2023,11,boletin_2023_S11,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,10,T1,2023-03-05,2023-03-11,IRAS,135508,2023,12,boletin_2023_S12,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,11,T1,2023-03-12,2023-03-18,IRAS,152648,2023,13,boletin_2023_S13,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,13,T1,2023-03-26,2023-04-01,IRAS,182835,2023,14,boletin_2023_S14,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,14,T2,2023-04-02,2023-04-08,IRAS,199427,2023,15,boletin_2023_S15,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,15,T2,2023-04-09,2023-04-15,IRAS,224996,2023,16,boletin_2023_S16,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,16,T2,2023-04-16,2023-04-22,IRAS,225321,2023,17,boletin_2023_S17,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,17,T2,2023-04-23,2023-04-29,IRAS,258610,2023,18,boletin_2023_S18,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,18,T2,2023-04-30,2023-05-06,IRAS,282196,2023,19,boletin_2023_S19,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,19,T2,2023-05-07,2023-05-13,IRAS,297811,2023,20,boletin_2023_S20,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,20,T2,2023-05-14,2023-05-20,IRAS,326683,2023,21,boletin_2023_S21,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,21,T2,2023-05-21,2023-05-27,IRAS,344224,2023,22,boletin_2023_S22,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,22,T2,2023-05-28,2023-06-03,IRAS,368156,2023,23,boletin_2023_S23,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,23,T2,2023-06-04,2023-06-10,IRAS,397096,2023,24,boletin_2023_S24,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,24,T2,2023-06-11,2023-06-17,IRAS,427788,2023,25,boletin_2023_S25,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,25,T2,2023-06-18,2023-06-24,IRAS,485281,2023,27,boletin_2023_S27,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,27,T3,2023-07-02,2023-07-08,IRAS,546886,2023,29,boletin_2023_S29,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,29,T3,2023-07-16,2023-07-22,IRAS,559947,2023,30,boletin_2023_S30,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,30,T3,2023-07-23,2023-07-29,IRAS,593820,2023,31,boletin_2023_S31,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,31,T3,2023-07-30,2023-08-05,IRAS,618097,2023,33,boletin_2023_S33,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,33,T3,2023-08-13,2023-08-19,IRAS,663283,2023,34,boletin_2023_S34,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,34,T3,2023-08-20,2023-08-26,IRAS,687069,2023,35,boletin_2023_S35,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,35,T3,2023-08-27,2023-09-02,IRAS,721595,2023,36,boletin_2023_S36,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,36,T3,2023-09-03,2023-09-09,IRAS,742506,2023,37,boletin_2023_S37,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,37,T3,2023-09-10,2023-09-16,IRAS,764716,2023,38,boletin_2023_S38,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,38,T3,2023-09-17,2023-09-23,IRAS,800691,2023,39,boletin_2023_S39,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,39,T3,2023-09-24,2023-09-30,IRAS,829331,2023,40,boletin_2023_S40,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,40,T4,2023-10-01,2023-10-07,IRAS,867139,2023,41,boletin_2023_S41,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,41,T4,2023-10-08,2023-10-14,IRAS,909731,2023,43,boletin_2023_S43,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,43,T4,2023-10-22,2023-10-28,IRAS,937309,2023,44,boletin_2023_S44,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,44,T4,2023-10-29,2023-11-04,IRAS,994207,2023,46,boletin_2023_S46,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,46,T4,2023-11-12,2023-11-18,IRAS,1007145,2023,47,boletin_2023_S47,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,47,T4,2023-11-19,2023-11-25,IRAS,1034692,2023,48,boletin_2023_S48,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2023,51,T4,2023-12-17,2023-12-23,IRAS,1126410,2024,1,boletin_2024_S01,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,1,T1,2023-12-31,2024-01-06,IRAS,2567,2024,3,boletin_2024_S03,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,2,T1,2024-01-07,2024-01-13,IRAS,8255,2024,4,boletin_2024_S04,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,3,T1,2024-01-14,2024-01-20,IRAS,14112,2024,5,boletin_2024_S05,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,4,T1,2024-01-21,2024-01-27,IRAS,48117,2024,6,boletin_2024_S06,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,6,T1,2024-02-04,2024-02-10,IRAS,102499,2024,7,boletin_2024_S07,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,7,T1,2024-02-11,2024-02-17,IRAS,119604,2024,8,boletin_2024_S08,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,8,T1,2024-02-18,2024-02-24,IRAS,148786,2024,9,boletin_2024_S09,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,9,T1,2024-02-25,2024-03-02,IRAS,175192,2024,10,boletin_2024_S10,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,10,T1,2024-03-03,2024-03-09,IRAS,193319,2024,11,boletin_2024_S11,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,11,T1,2024-03-10,2024-03-16,IRAS,214914,2024,12,boletin_2024_S12,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,13,T1,2024-03-24,2024-03-30,IRAS,250889,2024,13,boletin_2024_S13,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,14,T2,2024-03-31,2024-04-06,IRAS,271751,2024,14,boletin_2024_S14,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,15,T2,2024-04-07,2024-04-13,IRAS,325214,2024,16,boletin_2024_S16,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,17,T2,2024-04-21,2024-04-27,IRAS,343398,2024,17,boletin_2024_S17,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,18,T2,2024-04-28,2024-05-04,IRAS,376099,2024,18,boletin_2024_S18,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,19,T2,2024-05-05,2024-05-11,IRAS,400910,2024,19,boletin_2024_S19,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,20,T2,2024-05-12,2024-05-18,IRAS,436258,2024,20,boletin_2024_S20,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,21,T2,2024-05-19,2024-05-25,IRAS,470538,2024,21,boletin_2024_S21,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,22,T2,2024-05-26,2024-06-01,IRAS,507215,2024,22,boletin_2024_S22,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,23,T2,2024-06-02,2024-06-08,IRAS,545203,2024,23,boletin_2024_S23,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,24,T2,2024-06-09,2024-06-15,IRAS,624597,2024,25,boletin_2024_S25,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,26,T2,2024-06-23,2024-06-29,IRAS,659602,2024,26,boletin_2024_S26,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,27,T3,2024-06-30,2024-07-06,IRAS,704349,2024,27,boletin_2024_S27,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,28,T3,2024-07-07,2024-07-13,IRAS,735412,2024,28,boletin_2024_S28,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,29,T3,2024-07-14,2024-07-20,IRAS,752212,2024,29,boletin_2024_S29,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,30,T3,2024-07-21,2024-07-27,IRAS,769985,2024,30,boletin_2024_S30,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,31,T3,2024-07-28,2024-08-03,IRAS,799487,2024,31,boletin_2024_S31,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,32,T3,2024-08-04,2024-08-10,IRAS,815705,2024,32,boletin_2024_S32,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,33,T3,2024-08-11,2024-08-17,IRAS,845586,2024,33,boletin_2024_S33,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,34,T3,2024-08-18,2024-08-24,IRAS,870376,2024,34,boletin_2024_S34,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,35,T3,2024-08-25,2024-08-31,IRAS,899812,2024,35,boletin_2024_S35,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,37,T3,2024-09-08,2024-09-14,IRAS,945427,2024,37,boletin_2024_S37,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,38,T3,2024-09-15,2024-09-21,IRAS,975963,2024,38,boletin_2024_S38,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,39,T3,2024-09-22,2024-09-28,IRAS,1005205,2024,39,boletin_2024_S39,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,41,T4,2024-10-06,2024-10-12,IRAS,1067192,2024,41,boletin_2024_S41,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,42,T4,2024-10-13,2024-10-19,IRAS,1096622,2024,42,boletin_2024_S42,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,44,T4,2024-10-27,2024-11-02,IRAS,1161064,2024,44,boletin_2024_S44,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,45,T4,2024-11-03,2024-11-09,IRAS,1194409,2024,45,boletin_2024_S45,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,46,T4,2024-11-10,2024-11-16,IRAS,1226062,2024,46,boletin_2024_S46,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,47,T4,2024-11-17,2024-11-23,IRAS,1255930,2024,47,boletin_2024_S47,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,48,T4,2024-11-24,2024-11-30,IRAS,1285847,2024,48,boletin_2024_S48,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,49,T4,2024-12-01,2024-12-07,IRAS,1307878,2024,49,boletin_2024_S49,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2024,52,T4,2024-12-22,2024-12-28,IRAS,1382004,2025,1,boletin_2025_S01,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,2,T1,2025-01-05,2025-01-11,IRAS,8225,2025,2,boletin_2025_S02,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,5,T1,2025-01-26,2025-02-01,IRAS,128053,2025,5,boletin_2025_S05,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,6,T1,2025-02-02,2025-02-08,IRAS,163503,2025,6,boletin_2025_S06,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,7,T1,2025-02-09,2025-02-15,IRAS,185560,2025,7,boletin_2025_S07,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,8,T1,2025-02-16,2025-02-22,IRAS,216521,2025,8,boletin_2025_S08,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,9,T1,2025-02-23,2025-03-01,IRAS,249713,2025,9,boletin_2025_S09,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,10,T1,2025-03-02,2025-03-08,IRAS,290544,2025,10,boletin_2025_S10,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,11,T1,2025-03-09,2025-03-15,IRAS,327566,2025,11,boletin_2025_S11,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,13,T1,2025-03-23,2025-03-29,IRAS,398730,2025,13,boletin_2025_S13,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,14,T2,2025-03-30,2025-04-05,IRAS,433608,2025,14,boletin_2025_S14,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,16,T2,2025-04-13,2025-04-19,IRAS,485265,2025,15,boletin_2025_S15,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,17,T2,2025-04-20,2025-04-26,IRAS,509883,2025,16,boletin_2025_S16,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,18,T2,2025-04-27,2025-05-03,IRAS,541793,2025,18,boletin_2025_S18,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,20,T2,2025-05-11,2025-05-17,IRAS,603260,2025,19,boletin_2025_S19,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,21,T2,2025-05-18,2025-05-24,IRAS,637913,2025,20,boletin_2025_S20,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,22,T2,2025-05-25,2025-05-31,IRAS,668963,2025,21,boletin_2025_S21,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,23,T2,2025-06-01,2025-06-07,IRAS,721615,2025,22,boletin_2025_S22,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,24,T2,2025-06-08,2025-06-14,IRAS,750863,2025,23,boletin_2025_S23,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,25,T2,2025-06-15,2025-06-21,IRAS,786641,2025,24,boletin_2025_S24,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,26,T2,2025-06-22,2025-06-28,IRAS,821480,2025,25,boletin_2025_S25,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,27,T3,2025-06-29,2025-07-05,IRAS,849464,2025,27,boletin_2025_S27,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,28,T3,2025-07-06,2025-07-12,IRAS,888173,2025,28,boletin_2025_S28,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,30,T3,2025-07-20,2025-07-26,IRAS,939064,2025,29,boletin_2025_S29,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,31,T3,2025-07-27,2025-08-02,IRAS,965347,2025,30,boletin_2025_S30,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,32,T3,2025-08-03,2025-08-09,IRAS,996167,2025,31,boletin_2025_S31,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,33,T3,2025-08-10,2025-08-16,IRAS,1016756,2025,32,boletin_2025_S32,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,34,T3,2025-08-17,2025-08-23,IRAS,1046391,2025,33,boletin_2025_S33,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,35,T3,2025-08-24,2025-08-30,IRAS,1073259,2025,34,boletin_2025_S34,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,36,T3,2025-08-31,2025-09-06,IRAS,1102476,2025,35,boletin_2025_S35,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,37,T3,2025-09-07,2025-09-13,IRAS,1114816,2025,36,boletin_2025_S36,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,38,T3,2025-09-14,2025-09-20,IRAS,1166959,2025,37,boletin_2025_S37,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,39,T3,2025-09-21,2025-09-27,IRAS,1201627,2025,38,boletin_2025_S38,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,40,T4,2025-09-28,2025-10-04,IRAS,1228061,2025,39,boletin_2025_S39,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,41,T4,2025-10-05,2025-10-11,IRAS,1261606,2025,40,boletin_2025_S40,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,42,T4,2025-10-12,2025-10-18,IRAS,1306022,2025,41,boletin_2025_S41,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,43,T4,2025-10-19,2025-10-25,IRAS,1339541,2025,42,boletin_2025_S42,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,44,T4,2025-10-26,2025-11-01,IRAS,1371599,2025,43,boletin_2025_S43,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,45,T4,2025-11-02,2025-11-08,IRAS,1385287,2025,44,boletin_2025_S44,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,46,T4,2025-11-09,2025-11-15,IRAS,1456180,2025,45,boletin_2025_S45,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,48,T4,2025-11-23,2025-11-29,IRAS,1511345,2025,47,boletin_2025_S47,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,49,T4,2025-11-30,2025-12-06,IRAS,1544166,2025,48,boletin_2025_S48,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,50,T4,2025-12-07,2025-12-13,IRAS,1578933,2025,49,boletin_2025_S49,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2025,53,T4,2025-12-28,2026-01-03,IRAS,1671926,2026,1,boletin_2026_S01,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,1,T1,2026-01-04,2026-01-10,IRAS,4307,2026,2,boletin_2026_S02,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,2,T1,2026-01-11,2026-01-17,IRAS,14977,2026,3,boletin_2026_S03,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,3,T1,2026-01-18,2026-01-24,IRAS,29709,2026,4,boletin_2026_S04,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,4,T1,2026-01-25,2026-01-31,IRAS,90760,2026,5,boletin_2026_S05,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,5,T1,2026-02-01,2026-02-07,IRAS,132597,2026,6,boletin_2026_S06,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,6,T1,2026-02-08,2026-02-14,IRAS,154625,2026,7,boletin_2026_S07,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,7,T1,2026-02-15,2026-02-21,IRAS,176336,2026,8,boletin_2026_S08,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,8,T1,2026-02-22,2026-02-28,IRAS,197216,2026,9,boletin_2026_S09,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,9,T1,2026-03-01,2026-03-07,IRAS,229067,2026,10,boletin_2026_S10,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,10,T1,2026-03-08,2026-03-14,IRAS,256910,2026,11,boletin_2026_S11,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,11,T1,2026-03-15,2026-03-21,IRAS,291314,2026,12,boletin_2026_S12,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,13,T1,2026-03-29,2026-04-04,IRAS,344574,2026,13,boletin_2026_S13,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,14,T2,2026-04-05,2026-04-11,IRAS,370713,2026,14,boletin_2026_S14,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,15,T2,2026-04-12,2026-04-18,IRAS,393598,2026,15,boletin_2026_S15,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,16,T2,2026-04-19,2026-04-25,IRAS,416171,2026,16,boletin_2026_S16,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,17,T2,2026-04-26,2026-05-02,IRAS,447041,2026,17,boletin_2026_S17,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,18,T2,2026-05-03,2026-05-09,IRAS,472023,2026,18,boletin_2026_S18,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,19,T2,2026-05-10,2026-05-16,IRAS,500543,2026,19,boletin_2026_S19,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,20,T2,2026-05-17,2026-05-23,IRAS,525508,2026,20,boletin_2026_S20,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,21,T2,2026-05-24,2026-05-30,IRAS,555692,2026,21,boletin_2026_S21,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,22,T2,2026-05-31,2026-06-06,IRAS,586853,2026,22,boletin_2026_S22,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,23,T2,2026-06-07,2026-06-13,IRAS,617123,2026,23,boletin_2026_S23,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,24,T2,2026-06-14,2026-06-20,IRAS,649865,2026,24,boletin_2026_S24,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,27,T3,2026-07-05,2026-07-11,IRAS,737595,2026,26,boletin_2026_S26,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,28,T3,2026-07-12,2026-07-18,IRAS,757857,2026,27,boletin_2026_S27,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,29,T3,2026-07-19,2026-07-25,IRAS,782769,2026,28,boletin_2026_S28,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,30,T3,2026-07-26,2026-08-01,IRAS,809252,2026,29,boletin_2026_S29,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,31,T3,2026-08-02,2026-08-08,IRAS,831659,2026,30,boletin_2026_S30,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,32,T3,2026-08-09,2026-08-15,IRAS,843151,2026,31,boletin_2026_S31,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,33,T3,2026-08-16,2026-08-22,IRAS,887563,2026,32,boletin_2026_S32,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,34,T3,2026-08-23,2026-08-29,IRAS,910357,2026,33,boletin_2026_S33,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,36,T3,2026-09-06,2026-09-12,IRAS,963554,2026,35,boletin_2026_S35,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,38,T3,2026-09-20,2026-09-26,IRAS,1023605,2026,37,boletin_2026_S37,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,39,T3,2026-09-27,2026-10-03,IRAS,1054359,2026,38,boletin_2026_S38,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,40,T4,2026-10-04,2026-10-10,IRAS,1084740,2026,39,boletin_2026_S39,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,42,T4,2026-10-18,2026-10-24,IRAS,1144696,2026,41,boletin_2026_S41,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,43,T4,2026-10-25,2026-10-31,IRAS,1175127,2026,43,boletin_2026_S43,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,45,T4,2026-11-08,2026-11-14,IRAS,1261264,2026,44,boletin_2026_S44,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,46,T4,2026-11-15,2026-11-21,IRAS,1294132,2026,45,boletin_2026_S45,Sin tasas interanuales por cambio de denominador DVS 2025 vs 2026
+2026,36,T3,2026-09-06,2026-09-12,NEUMONIA,5417,2026,35,boletin_2026_S35,Incorporado desde 2026 N.35
+2026,38,T3,2026-09-20,2026-09-26,NEUMONIA,5829,2026,37,boletin_2026_S37,Incorporado desde 2026 N.35
+2026,39,T3,2026-09-27,2026-10-03,NEUMONIA,5943,2026,39,boletin_2026_S39,Incorporado desde 2026 N.35
+2026,42,T4,2026-10-18,2026-10-24,NEUMONIA,6532,2026,41,boletin_2026_S41,Incorporado desde 2026 N.35
+2026,43,T4,2026-10-25,2026-10-31,NEUMONIA,6772,2026,43,boletin_2026_S43,Incorporado desde 2026 N.35
+2026,45,T4,2026-11-08,2026-11-14,NEUMONIA,7362,2026,44,boletin_2026_S44,Incorporado desde 2026 N.35
+2026,46,T4,2026-11-15,2026-11-21,NEUMONIA,7561,2026,45,boletin_2026_S45,Incorporado desde 2026 N.35

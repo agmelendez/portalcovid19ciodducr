@@ -300,6 +300,12 @@ se_clean <- tibble(
 ) %>%
   filter(!is.na(fecha_inicio) | !is.na(casos_semanales)) %>%
   mutate(
+    # Corrección auditada (Fase 5): 30 filas de 2024 con typo de año/mes en fecha_inicio (fecha_fin verificado)
+    fecha_inicio = if_else(
+      !is.na(fecha_inicio) & !is.na(fecha_fin) & (as.integer(fecha_fin - fecha_inicio) < 5L | as.integer(fecha_fin - fecha_inicio) > 7L),
+      fecha_fin - 6L,
+      fecha_inicio
+    ),
     periodo_serie = ifelse(!is.na(fecha_inicio) & fecha_inicio > CORTE_APAGON, "post_apagon_ccss_semanal", "pre_apagon_ccss_semanal")
   )
 

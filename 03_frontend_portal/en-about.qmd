@@ -7,7 +7,7 @@ toc: true
 
 <div class="manual-breadcrumb">
   <a class="btn-ucr-sec" href="en-index.html">&larr; Back to English Portal</a>
-  <a class="btn-ucr-sec" href="en-open-data.html">Open Data Catalog (16 Products)</a>
+  <a class="btn-ucr-sec" href="en-open-data.html">Open Data Catalog (17 Products)</a>
   <a class="btn-ucr-sec" href="proyecto-historia.html">Ver Historia y Red en Español (ES)</a>
 </div>
 
@@ -28,7 +28,8 @@ The **COVID-19 Costa Rica MEGAREPOSITORY** preserves the scientific, statistical
 Following the ransomware cyberattack against CCSS institutional systems on **May 30–31, 2022**, Costa Rica's continuous daily epidemiological time series was interrupted. To maintain full scientific integrity, this portal explicitly separates:
 
 1. **Continuous Daily Series (`archived` · 816 consecutive days):** March 6, 2020 through May 30, 2022 (904,934 cumulative cases and 8,525 deaths verified identically across national, cantonal, and district products).
-2. **Extended Weekly Post-Cyberattack Series (`post-apagón` · 235 Epidemiological Weeks):** March 2020 through August 2024 (`producto04_serie_semanal_post_apagon`), plus 707 daily pediatric hospitalization records from the National Children's Hospital (HNN).
+2. **Extended Weekly Post-Cyberattack Series (`post-apagón` · 235 Epidemiological Weeks):** March 2020 through August 2024 (`producto04_serie_semanal_post_apagon`, 30 anomalous 2024 start dates audited and repaired), plus 707 daily pediatric hospitalization records from the National Children's Hospital (HNN).
+3. **Ongoing Routine Surveillance via Official MINSA Bulletins (`vigente` · 2023–2026):** Extends the longitudinal series to **353 Epidemiological Weeks (through EW 46–48 of 2026)** in `producto17_continuidad_boletines_minsa_2023_2026`, integrating ARI/ILI/SARI/HNN respiratory surveillance and INCIENSA/WHO genomic monitoring (including **PJ.2.1** VUM).
 
 ### Personal Data Protection (Costa Rica Law No. 8968)
 - **Zero PII in public products:** All 4 national survey datasets (5,883 respondents) were stripped of direct identifiers (names, phone numbers, national IDs) and verified programmatically (`00_protocolo_anonimizacion_ley8968.R`).

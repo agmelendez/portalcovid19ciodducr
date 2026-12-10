@@ -97,6 +97,10 @@
     }
 
     // pdf / resource
+    const webAsset = item && typeof item === "object" ? String(item.web || "").trim() : "";
+    if (webAsset) {
+      return { href: webAsset, label: kind === "pdf" ? "Abrir PDF" : "Abrir recurso", mode: "web" };
+    }
     if (extUrl && /^https?:\/\//i.test(extUrl)) {
       return { href: extUrl, label: kind === "pdf" ? "Abrir PDF" : "Abrir recurso", mode: "external" };
     }

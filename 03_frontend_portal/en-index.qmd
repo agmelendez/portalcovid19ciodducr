@@ -1,6 +1,6 @@
 ---
 title: "COVID-19 Costa Rica MEGAREPOSITORY"
-subtitle: "Open Science Memory Portal, Open Data, District-Level GIS & Epidemiological Modeling (2020–2024) · CIOdD-UCR"
+subtitle: "Open Science Memory Portal, Open Data, District-Level GIS & Continuous Epidemiological Surveillance (2020–2026) · CIOdD-UCR"
 lang: en
 toc: false
 ---
@@ -26,10 +26,11 @@ h <- function(x) htmlEscape(as.character(x), attribute = TRUE)
 <section class="ucr-hero" aria-label="COVID-19 Costa Rica MEGAREPOSITORY Overview">
   <div class="ucr-hero-inner">
 <span class="ucr-hero-eyebrow">UCR Project 748-C0-245 · Open Science &amp; Scientific Memory · English Edition</span>
-<h2 class="ucr-hero-title">Four years of epidemiological surveillance, mathematical modeling, and open data for Costa Rica</h2>
+<h2 class="ucr-hero-title">Six years of epidemiological surveillance, mathematical modeling, and open data for Costa Rica (2020–2026)</h2>
 <p>This portal preserves, validates, and openly shares the complete curated archive of epidemiological time series, R/MATLAB/Power BI models, cartography down to <strong>487 districts</strong>, technical reports, presentations, and audiovisual memory produced by the <strong>Development Observatory Research Center (CIOdD, University of Costa Rica)</strong> together with <strong>8 UCR academic units</strong> and Costa Rica's national public institutions.</p>
 <div class="ucr-hero-actions">
-<a class="btn-hero-primary" href="en-open-data.html">Explore 16 Open Data Products (EN)</a>
+<a class="btn-hero-primary" href="en-open-data.html">Explore 17 Open Data Products (EN)</a>
+<a class="btn-hero-secondary" href="continuidad-2024-2026.html">2020–2026 Continuity &amp; SEIRS Lab</a>
 <a class="btn-hero-secondary" href="mapa-cantonal.html">Open 82-Canton / 487-District GIS</a>
 <a class="btn-hero-secondary" href="vigilancia.html">Surveillance, Waves &amp; Rt</a>
 <a class="btn-hero-secondary" href="index.html">Versión en Español (ES)</a>
@@ -39,7 +40,7 @@ h <- function(x) htmlEscape(as.character(x), attribute = TRUE)
 
 ::: {.banner-alerta-corte}
 **Time-Series Continuity Notice (CCSS Institutional Cyberattack — May/June 2022):**
-The continuous daily national, cantonal, and district series (`archived`) spans **816 consecutive days** from **`r kpi$corte_diario_inicio`** through **`r kpi$corte_diario_fin`** (the eve of the ransomware attack on CCSS EDUS systems, totaling **904,934 confirmed cases** consistent across all three territorial scales). Subsequent surveillance through August 2024 is published separately at **Epidemiological Week (`post-apagón`)** resolution in `producto04_serie_semanal_post_apagon`.
+The continuous daily national, cantonal, and district series (`archived`) spans **816 consecutive days** from **`r kpi$corte_diario_inicio`** through **`r kpi$corte_diario_fin`** (the eve of the ransomware attack on CCSS EDUS systems, totaling **904,934 confirmed cases** consistent across all three territorial scales). Subsequent weekly surveillance is published across **353 Epidemiological Weeks (2020–2026)** linking `producto04` (`post-apagón`, audited 2024 dates) with official **MINSA Epidemiological Bulletins (`producto17`, through EW 46–48 of 2026)**.
 :::
 
 ## Key verified archive indicators
@@ -76,8 +77,12 @@ The continuous daily national, cantonal, and district series (`archived`) spans 
 
 <nav class="quick-nav-grid" aria-label="Direct links to MEGAREPOSITORY modules">
   <a class="quick-nav-tile" href="en-open-data.html">
-<span class="qnt-title">Open Data Catalog (16 Products · EN)</span>
-<span class="qnt-sub">Products 01–16 in UTF-8 CSV/GeoJSON/JSON (CC BY 4.0) + DataCite 4.5</span>
+<span class="qnt-title">Open Data Catalog (17 Products · EN)</span>
+<span class="qnt-sub">Products 01–17 in UTF-8 CSV/GeoJSON/JSON (CC BY 4.0) + DataCite 4.5</span>
+  </a>
+  <a class="quick-nav-tile" href="continuidad-2024-2026.html">
+<span class="qnt-title">Continuity 2023–2026 &amp; SEIRS Lab</span>
+<span class="qnt-sub">Full 353-EW series (2020–2026), weekly Rt, SEIRS scenarios, ARI/SARI/HNN &amp; PJ.2.1</span>
   </a>
   <a class="quick-nav-tile" href="en-about.html">
 <span class="qnt-title">Project, Privacy &amp; Accessibility (EN)</span>
@@ -89,7 +94,7 @@ The continuous daily national, cantonal, and district series (`archived`) spans 
   </a>
   <a class="quick-nav-tile" href="vigilancia.html">
 <span class="qnt-title">Surveillance, Waves &amp; Rt</span>
-<span class="qnt-sub">5 interactive local SVG dashboards (2020–2024) with accessible tables &amp; CSV</span>
+<span class="qnt-sub">5 interactive local SVG dashboards (2020–2026) with accessible tables &amp; CSV</span>
   </a>
   <a class="quick-nav-tile" href="pediatria-hnn-y-respiratoria.html">
 <span class="qnt-title">Pediatric HNN, SARI/ILI &amp; Sectoral</span>

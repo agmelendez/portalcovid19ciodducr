@@ -1,9 +1,9 @@
 {
   "profile": "tabular-data-package",
   "name": "ciodd-ucr-covid19-costa-rica-completo",
-  "title": "MEGAREPOSITORIO COVID-19 Costa Rica — Paquete Completo de Datos Abiertos (Productos 01–16)",
-  "version": "1.3.0-fase3",
-  "created": "2026-12-02T14:31:09.729935",
+  "title": "MEGAREPOSITORIO COVID-19 Costa Rica — Paquete Completo de Datos Abiertos (Productos 01–17)",
+  "version": "2.0.0-continuidad-2026",
+  "created": "2026-12-10T11:28:01.879142",
   "licenses": [
     {
       "name": "CC-BY-4.0",
@@ -77,19 +77,20 @@
     },
     {
       "name": "producto04_serie_semanal_post_apagon",
-      "title": "Producto 04: Serie Semanal Epidemiológica y Continuidad Post-Apagón CCSS + HNN",
+      "title": "Producto 04: Serie Semanal Epidemiológica y Continuidad Post-Apagón CCSS + HNN (Fechas 2024 Auditadas)",
       "path": "producto04_serie_semanal_post_apagon/semanal_covid19_cr.csv",
       "files": [
+        "auditoria_correccion_fechas_2024.json",
         "hospitalizacion_pediatrica_hnn.csv",
         "semanal_covid19_cr.csv"
       ],
-      "size_kb": 55.3,
+      "size_kb": 61.5,
       "format": "csv",
       "encoding": "utf-8",
       "mediatype": "text/csv",
       "license": "CC-BY-4.0",
       "estado_serie": "post-apagon",
-      "cobertura_temporal": "2020-03-06/2024-09-30",
+      "cobertura_temporal": "2020-03-01/2024-08-30",
       "eje_tematico": "Eje 1 · Vigilancia y Escenarios Epidemiológicos"
     },
     {
@@ -318,6 +319,28 @@
       "estado_serie": "archived",
       "cobertura_temporal": "2020-03-01/2023-12-31",
       "eje_tematico": "Eje 4 · Impactos Socioeconómicos, Demográficos y Percepción"
+    },
+    {
+      "name": "producto17_continuidad_boletines_minsa_2023_2026",
+      "title": "Producto 17: Continuidad Epidemiológica COVID-19, Respiratorias (IRAS/ETI/IRAG/HNN) y Variantes (Boletines MINSA 2023–2026)",
+      "path": "producto17_continuidad_boletines_minsa_2023_2026/semanal_covid19_cr_2020_2026_unificada.csv",
+      "files": [
+        "covid19_auditoria_cruce_2023_2024.csv",
+        "covid19_semanal_boletines_minsa_2023_2026.csv",
+        "covid19_vacunacion_y_variantes_minsa_2024_2026.csv",
+        "hnn_respiratorio_boletines_2022_2026.csv",
+        "respiratorias_minsa_2022_2026.csv",
+        "resumen_continuidad_minsa_2023_2026.json",
+        "semanal_covid19_cr_2020_2026_unificada.csv"
+      ],
+      "size_kb": 274.4,
+      "format": "csv",
+      "encoding": "utf-8",
+      "mediatype": "text/csv",
+      "license": "CC-BY-4.0",
+      "estado_serie": "vigente",
+      "cobertura_temporal": "2020-03-01/2026-12-05",
+      "eje_tematico": "Eje 1 · Vigilancia y Escenarios Epidemiológicos"
     }
   ]
 }

@@ -73,6 +73,12 @@
       "ext": "MD"
     },
     {
+      "file": "auditoria_correccion_fechas_2024.json",
+      "href": "data/productos/producto04_serie_semanal_post_apagon/auditoria_correccion_fechas_2024.json",
+      "kb": 6.0,
+      "ext": "JSON"
+    },
+    {
       "file": "hospitalizacion_pediatrica_hnn.csv",
       "href": "data/hospitalizacion_pediatrica_hnn.csv",
       "kb": 38.5,
@@ -81,7 +87,7 @@
     {
       "file": "semanal_covid19_cr.csv",
       "href": "data/semanal_covid19_cr.csv",
-      "kb": 23.6,
+      "kb": 23.8,
       "ext": "CSV"
     }
   ],
@@ -460,6 +466,56 @@
       "file": "redes_twitter_agregado_diario.csv",
       "href": "data/productos/producto16_opinion_publica_redes_agregado/redes_twitter_agregado_diario.csv",
       "kb": 0.3,
+      "ext": "CSV"
+    }
+  ],
+  "producto17_continuidad_boletines_minsa_2023_2026": [
+    {
+      "file": "README.md",
+      "href": "data/productos/producto17_continuidad_boletines_minsa_2023_2026/README.md",
+      "kb": 2.7,
+      "ext": "MD"
+    },
+    {
+      "file": "covid19_auditoria_cruce_2023_2024.csv",
+      "href": "data/covid19_auditoria_cruce_2023_2024.csv",
+      "kb": 8.0,
+      "ext": "CSV"
+    },
+    {
+      "file": "covid19_semanal_boletines_minsa_2023_2026.csv",
+      "href": "data/covid19_semanal_boletines_minsa_2023_2026.csv",
+      "kb": 57.6,
+      "ext": "CSV"
+    },
+    {
+      "file": "covid19_vacunacion_y_variantes_minsa_2024_2026.csv",
+      "href": "data/covid19_vacunacion_y_variantes_minsa_2024_2026.csv",
+      "kb": 61.9,
+      "ext": "CSV"
+    },
+    {
+      "file": "hnn_respiratorio_boletines_2022_2026.csv",
+      "href": "data/hnn_respiratorio_boletines_2022_2026.csv",
+      "kb": 33.5,
+      "ext": "CSV"
+    },
+    {
+      "file": "respiratorias_minsa_2022_2026.csv",
+      "href": "data/respiratorias_minsa_2022_2026.csv",
+      "kb": 61.1,
+      "ext": "CSV"
+    },
+    {
+      "file": "resumen_continuidad_minsa_2023_2026.json",
+      "href": "data/resumen_continuidad_minsa_2023_2026.json",
+      "kb": 3.0,
+      "ext": "JSON"
+    },
+    {
+      "file": "semanal_covid19_cr_2020_2026_unificada.csv",
+      "href": "data/semanal_covid19_cr_2020_2026_unificada.csv",
+      "kb": 49.4,
       "ext": "CSV"
     }
   ]

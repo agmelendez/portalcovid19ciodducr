@@ -22,7 +22,7 @@ website:
   title: "MEGAREPOSITORIO COVID-19 Costa Rica · CIOdD-UCR"
   site-url: "https://agmelendez.github.io/portalcovid19ciodducr"
   favicon: "assets/identidad-ucr/favicon.png"
-  description: "Portal de Memoria Científica, Datos Abiertos y Vigilancia Retrospectiva de la Pandemia COVID-19 en Costa Rica (2020–2024). Centro de Investigación Observatorio del Desarrollo, Universidad de Costa Rica."
+  description: "Portal de Memoria Científica, Datos Abiertos y Vigilancia Epidemiológica Continua de la Pandemia COVID-19 en Costa Rica (2020–2026). Centro de Investigación Observatorio del Desarrollo, Universidad de Costa Rica."
   search:
     location: navbar
     type: overlay
@@ -38,8 +38,10 @@ website:
         href: proyecto-historia.qmd
       - text: "Vigilancia"
         menu:
-          - text: "Vigilancia Epidemiológica, Olas, Rt y Vacunación"
+          - text: "Vigilancia Epidemiológica, Olas, Rt y Vacunación (2020–2026)"
             href: vigilancia.qmd
+          - text: "Continuidad COVID-19, Respiratorias y Variantes (2023–2026)"
+            href: continuidad-2024-2026.qmd
           - text: "Pediatría HNN, IRAG/ETIS, Movilidad y Sectoriales"
             href: pediatria-hnn-y-respiratoria.qmd
       - text: "SIG Territorial"
@@ -52,7 +54,7 @@ website:
             href: galeria-mapas.qmd
           - text: "Presentaciones y Recursos (PPTX / Rmd / PBIX)"
             href: biblioteca-recursos.qmd
-          - text: "Hemeroteca de Informes PDF (543)"
+          - text: "Hemeroteca de Informes PDF (547)"
             href: hemeroteca-informes.qmd
           - text: "Videoteca de Eventos y Congresos (46)"
             href: videoteca-eventos.qmd
@@ -60,7 +62,7 @@ website:
             href: catalogo-buscador.qmd
       - text: "Datos Abiertos"
         menu:
-          - text: "Catálogo de 16 Productos de Datos (01–16)"
+          - text: "Catálogo de 17 Productos de Datos (01–17)"
             href: datos-abiertos.qmd
           - text: "Explorador de 4 Encuestas y Tablas MINSA (k ≥ 5)"
             href: encuestas-y-minsa.qmd

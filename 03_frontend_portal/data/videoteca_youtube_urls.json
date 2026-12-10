@@ -1,6 +1,6 @@
 {
   "_instrucciones": "Pegue la URL pública de YouTube en el campo 'youtube_url' para cada evento que ya esté publicado en YouTube (ej. https://www.youtube.com/watch?v=...). Luego vuelva a ejecutar 08_curar_videoteca_y_activos_web.py y re-compile Quarto. Los videos con URL mostrarán el botón 'Ver en YouTube' tanto en local como en GitHub Pages.",
-  "actualizado": "2026-12-08",
+  "actualizado": "2026-12-10",
   "total_curados": 46,
   "total_con_youtube": 0,
   "videos": [

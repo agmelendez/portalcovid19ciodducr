@@ -1,0 +1,133 @@
+{
+  "generado_en": "2026-12-10T11:27:17",
+  "version_producto17": "2.0.0",
+  "protocolo_minsa": "v1.3 (2026-12-07 · hasta Boletín N.° 45 de 2026)",
+  "estadisticas_extraccion": {
+    "boletines_semanales_escaneados_2022_2026": 240,
+    "semanas_covid_minsa_extraidas": 171,
+    "semanas_con_casos_minsa": 163,
+    "semanas_con_hosp_minsa": 149,
+    "semanas_con_fallec_minsa": 138,
+    "semanas_hnn_minsa": 101,
+    "cortes_vacunacion_y_variantes": 150
+  },
+  "estadisticas_auditoria": {
+    "p04_fechas_corregidas": 30,
+    "traslape_2023_2024_semanas_comparables_casos": 60,
+    "traslape_2023_2024_concordancia_exacta_casos": 52,
+    "traslape_2023_2024_pct_exacta_casos": 86.67,
+    "traslape_2023_2024_semanas_comparables_fallecidos": 53,
+    "traslape_2023_2024_concordancia_exacta_fallecidos": 50,
+    "serie_unificada_total_semanas": 353,
+    "serie_unificada_con_casos": 338,
+    "serie_unificada_inicio": "2020-03-01",
+    "serie_unificada_fin": "2026-12-05"
+  },
+  "ultimo_corte_casos": {
+    "anio_epi": 2026,
+    "se": 46,
+    "casos": 78,
+    "boletin": "2026 N.45"
+  },
+  "ultimo_corte_hosp": {
+    "anio_epi": 2026,
+    "se": 48,
+    "total": 2,
+    "salon": 1,
+    "uci": 1,
+    "fecha_corte_ccss": "02/12/2026",
+    "tipo_medicion": "corte_puntual_ccss"
+  },
+  "ultimo_corte_fallecidos": {
+    "anio_epi": 2026,
+    "se": 47,
+    "fallecidos": 1,
+    "tipo_medicion": "egreso_hospitalario_ccss"
+  },
+  "resumen_respiratorias": {
+    "ETI_2022": {
+      "cortes": 11,
+      "se_min": 37,
+      "se_max": 51,
+      "acumulado_max": 12284
+    },
+    "ETI_2023": {
+      "cortes": 40,
+      "se_min": 1,
+      "se_max": 51,
+      "acumulado_max": 20975
+    },
+    "ETI_2024": {
+      "cortes": 40,
+      "se_min": 1,
+      "se_max": 52,
+      "acumulado_max": 22241
+    },
+    "ETI_2025": {
+      "cortes": 39,
+      "se_min": 2,
+      "se_max": 53,
+      "acumulado_max": 21847
+    },
+    "ETI_2026": {
+      "cortes": 37,
+      "se_min": 1,
+      "se_max": 46,
+      "acumulado_max": 13729
+    },
+    "IRAG_2024": {
+      "cortes": 42,
+      "se_min": 4,
+      "se_max": 52,
+      "acumulado_max": 11749
+    },
+    "IRAG_2025": {
+      "cortes": 43,
+      "se_min": 2,
+      "se_max": 53,
+      "acumulado_max": 14550
+    },
+    "IRAG_2026": {
+      "cortes": 36,
+      "se_min": 1,
+      "se_max": 46,
+      "acumulado_max": 8990
+    },
+    "IRAS_2022": {
+      "cortes": 14,
+      "se_min": 36,
+      "se_max": 51,
+      "acumulado_max": 532858
+    },
+    "IRAS_2023": {
+      "cortes": 41,
+      "se_min": 1,
+      "se_max": 51,
+      "acumulado_max": 1126410
+    },
+    "IRAS_2024": {
+      "cortes": 43,
+      "se_min": 1,
+      "se_max": 52,
+      "acumulado_max": 1382004
+    },
+    "IRAS_2025": {
+      "cortes": 43,
+      "se_min": 2,
+      "se_max": 53,
+      "acumulado_max": 1671926
+    },
+    "IRAS_2026": {
+      "cortes": 39,
+      "se_min": 1,
+      "se_max": 46,
+      "acumulado_max": 1294132
+    },
+    "NEUMONIA_2026": {
+      "cortes": 7,
+      "se_min": 36,
+      "se_max": 46,
+      "acumulado_max": 7561
+    }
+  }
+}
