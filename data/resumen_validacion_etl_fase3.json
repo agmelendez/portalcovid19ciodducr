@@ -1,0 +1,54 @@
+{
+  "fecha_ejecucion": "2026-12-02 14:31:09",
+  "fase": "Fase 3 (Productos 09-14, 16 + HNN + MINSA k>=5 + Galeria)",
+  "total_pruebas": 9,
+  "pruebas_aprobadas": 9,
+  "todas_aprobadas": true,
+  "detalle": [
+    {
+      "test": "P09_IRAG_ETIS",
+      "passed": true,
+      "detail": "IRAG nac=157 SE (28781 casos), ETIS/IRAS nac=563 filas, CCSS 2019=101 servicios"
+    },
+    {
+      "test": "P10_MEDIDAS_MOVILIDAD",
+      "passed": true,
+      "detail": "Medidas=547 hitos, GoogleMov=122 días, FBMov=581 días, Escenarios=218 días"
+    },
+    {
+      "test": "P11_CORTES_MINSA",
+      "passed": true,
+      "detail": "Libros auditados=686 en 4 colecciones (1842.8 MB)"
+    },
+    {
+      "test": "P12_CLIMA_MEP",
+      "passed": true,
+      "detail": "IMN=10248 registros (28 estaciones), MEP=27 DREs (550 agregados cantonales)"
+    },
+    {
+      "test": "P13_ENCUESTAS_4",
+      "passed": true,
+      "detail": "4 encuestas procesadas (5883 registros totales, 40 preguntas interactivas)"
+    },
+    {
+      "test": "P14_ECONOMIA_AVPP",
+      "passed": true,
+      "detail": "AVPP cantonal=246 filas (3 nacionales), CIIU=10313 filas, Macro=65 filas"
+    },
+    {
+      "test": "P16_REDES_AGREGADO",
+      "passed": true,
+      "detail": "TW=8 días (180 pubs), FB=6 categorías temáticas sobre 1914 comentarios (0 PII)"
+    },
+    {
+      "test": "MINSA_K5_FRONT",
+      "passed": true,
+      "detail": "4 tablas MINSA k>=5 sincronizadas (55/73/7143/7496 filas)"
+    },
+    {
+      "test": "GALERIA_MAPAS_INFOGRAFIAS",
+      "passed": true,
+      "detail": "Galería curada con 206 mapas, cortes de corredores e infografías históricas"
+    }
+  ]
+}

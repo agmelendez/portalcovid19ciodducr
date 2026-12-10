@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Documentación Modelo SEAIHR (Versión Ampliada) – MEGAREPOSITORIO COVID-19 Costa Rica · CIOdD-UCR</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./assets/identidad-ucr/favicon.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-cbee861aece1cb524ac9671d11ba8926.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "Sin resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar en el portal"
+  }
+}</script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">COVID-19 CR</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar en el portal"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./proyecto-historia.html"> 
+<span class="menu-text">Red y Premios</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-vigilancia" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Vigilancia</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-vigilancia">    
+        <li>
+    <a class="dropdown-item" href="./vigilancia.html">
+ <span class="dropdown-text">Vigilancia Epidemiológica, Olas, Rt y Vacunación</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./pediatria-hnn-y-respiratoria.html">
+ <span class="dropdown-text">Pediatría HNN, IRAG/ETIS, Movilidad y Sectoriales</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./mapa-cantonal.html"> 
+<span class="menu-text">SIG Territorial</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./modelos-y-sistema-r.html"> 
+<span class="menu-text">Sistema R y Modelos</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-biblioteca" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Biblioteca</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-biblioteca">    
+        <li>
+    <a class="dropdown-item" href="./galeria-mapas.html">
+ <span class="dropdown-text">Galería de Mapas e Infografías Históricas (206)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./biblioteca-recursos.html">
+ <span class="dropdown-text">Presentaciones y Recursos (PPTX / Rmd / PBIX)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./hemeroteca-informes.html">
+ <span class="dropdown-text">Hemeroteca de Informes PDF (543)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./videoteca-eventos.html">
+ <span class="dropdown-text">Videoteca de Eventos y Congresos (46)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./catalogo-buscador.html">
+ <span class="dropdown-text">Catálogo Maestro DataCite (4,901)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-datos-abiertos" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Datos Abiertos</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-datos-abiertos">    
+        <li>
+    <a class="dropdown-item" href="./datos-abiertos.html">
+ <span class="dropdown-text">Catálogo de 16 Productos de Datos (01–16)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./encuestas-y-minsa.html">
+ <span class="dropdown-text">Explorador de 4 Encuestas y Tablas MINSA (k ≥ 5)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-glosario" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Glosario</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-glosario">    
+        <li>
+    <a class="dropdown-item" href="./glosario.html">
+ <span class="dropdown-text">Glosario, Privacidad y Ciberseguridad</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./accesibilidad.html">
+ <span class="dropdown-text">Declaración de Accesibilidad (WCAG 2.2 AA)</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#librerías-y-bases" id="toc-librerías-y-bases" class="nav-link active" data-scroll-target="#librerías-y-bases"><strong>1. Librerías y bases</strong></a></li>
+  <li><a href="#análisis-previo" id="toc-análisis-previo" class="nav-link" data-scroll-target="#análisis-previo"><strong>2. Análisis Previo</strong></a>
+  <ul class="collapse">
+  <li><a href="#casos-acumulados" id="toc-casos-acumulados" class="nav-link" data-scroll-target="#casos-acumulados"><strong>Casos acumulados</strong></a></li>
+  </ul></li>
+  <li><a href="#planteamiento-del-modelo" id="toc-planteamiento-del-modelo" class="nav-link" data-scroll-target="#planteamiento-del-modelo"><strong>3. Planteamiento del modelo</strong></a>
+  <ul class="collapse">
+  <li><a href="#ecuaciones" id="toc-ecuaciones" class="nav-link" data-scroll-target="#ecuaciones"><strong>Ecuaciones</strong></a></li>
+  </ul></li>
+  <li><a href="#función-utilizada-para-la-estimación" id="toc-función-utilizada-para-la-estimación" class="nav-link" data-scroll-target="#función-utilizada-para-la-estimación"><strong>4. Función utilizada para la estimación</strong></a>
+  <ul class="collapse">
+  <li><a href="#todos-los-datos" id="toc-todos-los-datos" class="nav-link" data-scroll-target="#todos-los-datos"><strong>Todos los datos</strong></a></li>
+  </ul></li>
+  <li><a href="#estimación-de-los-datos" id="toc-estimación-de-los-datos" class="nav-link" data-scroll-target="#estimación-de-los-datos"><strong>5. Estimación de los datos</strong></a>
+  <ul class="collapse">
+  <li><a href="#tiempo" id="toc-tiempo" class="nav-link" data-scroll-target="#tiempo"><strong>Tiempo</strong></a></li>
+  </ul></li>
+  <li><a href="#graficación-de-los-datos" id="toc-graficación-de-los-datos" class="nav-link" data-scroll-target="#graficación-de-los-datos"><strong>6. Graficación de los datos</strong></a>
+  <ul class="collapse">
+  <li><a href="#estimación-de-casos-suceptibles" id="toc-estimación-de-casos-suceptibles" class="nav-link" data-scroll-target="#estimación-de-casos-suceptibles"><strong>Estimación de Casos Suceptibles</strong></a></li>
+  </ul></li>
+  <li><a href="#exportación-los-datos" id="toc-exportación-los-datos" class="nav-link" data-scroll-target="#exportación-los-datos"><strong>7. Exportación los datos</strong></a></li>
+  <li><a href="#nota-aclaratoria" id="toc-nota-aclaratoria" class="nav-link" data-scroll-target="#nota-aclaratoria"><strong>NOTA ACLARATORIA</strong></a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content">
+<div class="skip-links">
+  <a class="skip-link" href="#quarto-document-content">Saltar al contenido principal</a>
+  <a class="skip-link" id="skip-to-a11y" href="#ucr-a11y-fab">Abrir opciones de accesibilidad</a>
+</div>
+
+<header class="cintillo-ucr" role="banner" aria-label="Cintillo institucional oficial Universidad de Costa Rica">
+  <img class="cintillo-supergrafico" src="assets/identidad-ucr/supergrafico-blanco.png" alt="" aria-hidden="true">
+  <div class="cintillo-ucr-inner">
+    <a class="ucr-firma-link" href="https://www.ucr.ac.cr/" target="_blank" rel="noopener noreferrer" aria-label="Universidad de Costa Rica — Portal institucional (abre en nueva ventana)">
+      <img class="ucr-firma-desktop" src="assets/identidad-ucr/firma-horizontal-una-linea-reverso.svg" alt="Universidad de Costa Rica">
+      <img class="ucr-firma-mobile" src="assets/identidad-ucr/firma-horizontal-dos-lineas-reverso.svg" alt="Universidad de Costa Rica">
+    </a>
+    <div class="ucr-identificador-compuesto" aria-label="Unidad académica responsable: Centro de Investigación Observatorio del Desarrollo">
+      <span class="ucr-id-acronimo">CIOdD</span>
+      <span class="ucr-id-nombre">
+        <span class="ucr-id-generica">Centro de Investigación</span>
+        <span class="ucr-id-resalte">Observatorio del Desarrollo</span>
+      </span>
+    </div>
+  </div>
+</header>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DataCatalog",
+  "name": "MEGAREPOSITORIO COVID-19 Costa Rica (CIOdD-UCR)",
+  "description": "Portal de Memoria Científica, Datos Abiertos y Vigilancia Retrospectiva de la pandemia de COVID-19 en Costa Rica (2020-2024), producido por el Centro de Investigación Observatorio del Desarrollo de la Universidad de Costa Rica.",
+  "inLanguage": "es-CR",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Centro de Investigación Observatorio del Desarrollo (CIOdD), Universidad de Costa Rica",
+    "url": "https://odd.ucr.ac.cr/"
+  },
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Costa Rica"
+  },
+  "temporalCoverage": "2020-03-06/2024-08-30",
+  "keywords": ["COVID-19", "Costa Rica", "Epidemiología", "Datos Abiertos", "Rt", "Vacunación", "UCR", "CIOdD"]
+}
+</script>
+<script src="assets/ucr-urls.js"></script>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Documentación Modelo SEAIHR (Versión Ampliada)</h1>
+<p class="subtitle lead">Modelos Compartimentales (SEAIHR) · Manual técnico reproducible (Documentación SEAIHR (1).Rmd · 32 bloques de código R)</p>
+</div>
+
+
+
+<div class="quarto-title-meta column-page-left">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="manual-breadcrumb">
+<p><a class="btn-ucr-sec" href="modelos-y-sistema-r.html">← Volver a Sistema en R y Laboratorio de Modelos</a> <a class="btn-ucr" href="../../../02_CODIGO_Y_MODELOS/03_manuales_codigo_rmd_qmd/Documentación SEAIHR (1).Rmd" data-repo-rel="02_CODIGO_Y_MODELOS/03_manuales_codigo_rmd_qmd/Documentación SEAIHR (1).Rmd" data-asset-kind="code" target="_blank" rel="noopener noreferrer">Abrir archivo fuente original (Documentación SEAIHR (1).Rmd)</a></p>
+</div>
+<div class="banner-historico">
+<p><strong>Manual histórico curado del CIOdD-UCR (GPL-3.0-only):</strong> Sistema de 6 compartimentos (S-E-A-I-H-R) con deSolve y optimización L-BFGS-B.<br> <strong>Autoría registrada:</strong> MSI. Agustín Gómez Meléndez, Dr.&nbsp;Guaner Rojas Rojas &amp; María Jesús Mora Vásquez · <strong>Bloques de código:</strong> 32 · <strong>Nota técnica:</strong> Este documento se renderiza en HTML de solo lectura preservando íntegramente el código R original (con rutas personales locales sustituidas por <code>&lt;RUTA_LOCAL&gt;</code> en cumplimiento de la auditoría de ciberseguridad SEC-07).</p>
+</div>
+<p>El fin de este documento es explicar el código utilizado para generar un modelo matemático que permita estimar el comportamiento de cada uno de las olas de las pandemia por Covid-19 en Costa Rica. Este modelo llamado SEHAIR por sus siglas en inglés (Susceptible Exposed–Asymptomatic-Infectious–Recovered-Hospitalized) usa el tiempo promedio de incubación del virus, el tiempo antes de que aparezca cualquier síntoma y el período de tiempo entre la infección y el tiempo de recuperación, así como la tasa de reproducción <span class="math inline"><em>R</em><sub>0</sub></span> para ajustar el intensidad de la infección de una generación a otra. Además, el número de infectados y de reproducción se comparan bajo la influencia de las políticas de intervención. Los resultados pretenden mostrar la importancia de las restricciones para prevenir la propagación del virus a nivel nacional.</p>
+<section id="librerías-y-bases" class="level2">
+<h2 class="anchored" data-anchor-id="librerías-y-bases"><strong>1. Librerías y bases</strong></h2>
+<p>Es necesario cargar algunas librerias con el fin de poder generar las funcionalidades del código. Estas liberías son necesarias para que las funciones que contienen se puedan utilizar en el código. A continuación se presenta el código para cargar todas las liberías utilizadas:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(deSolve)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lubridate)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Después de cargar laas librerias es necesario cargar los archivos de excel que contiene los datos a utilizar. Para ello se utiliza el siguiente código:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">excel_sheets</span>(<span class="st">"DataFull.xlsx"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">excel_sheets</span>(<span class="st">"DataFullFechasSi.xlsx"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Además, se deben ajustar los archivos de excel para que cada evento epidemiológico tome los datos correctos de la base. Se utiliza el siguiente código:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>Datos <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"DataFullFechasSi.xlsx"</span>, <span class="at">sheet =</span> <span class="st">"Datos"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>Evento0 <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"DataFullFechasSi.xlsx"</span>, <span class="at">sheet =</span> <span class="st">"Evento0"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>Primer<span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"DataFullFechasSi.xlsx"</span>, <span class="at">sheet =</span> <span class="st">"Primer"</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>Segunda<span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"DataFullFechasSi.xlsx"</span>, <span class="at">sheet =</span> <span class="st">"Segundo"</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>Tercera<span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"DataFullFechasSi.xlsx"</span>, <span class="at">sheet =</span> <span class="st">"Tercera"</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>Cuarta<span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"DataFullFechasSi.xlsx"</span>, <span class="at">sheet =</span> <span class="st">"Cuarta"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Con el fin de hacer más fácil la programación más adelante, se generan los casos diarios que se van a necesitar más adelante para ajustar el modelo. Para ello se utiliza el siguiente código:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>diarios <span class="ot">&lt;-</span> Datos<span class="sc">$</span><span class="st">`</span><span class="at">Casos por Día</span><span class="st">`</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>diarios0 <span class="ot">&lt;-</span> Evento0<span class="sc">$</span><span class="st">`</span><span class="at">Casos por Día</span><span class="st">`</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>diarios1 <span class="ot">&lt;-</span> Primer<span class="sc">$</span><span class="st">`</span><span class="at">Casos por Día</span><span class="st">`</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>diarios2<span class="ot">&lt;-</span> Segunda<span class="sc">$</span><span class="st">`</span><span class="at">Casos por Día</span><span class="st">`</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>diarios3 <span class="ot">&lt;-</span> Tercera<span class="sc">$</span><span class="st">`</span><span class="at">Casos por Día</span><span class="st">`</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>diarios4 <span class="ot">&lt;-</span> Cuarta<span class="sc">$</span><span class="st">`</span><span class="at">Casos por Día</span><span class="st">`</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>acumulados <span class="ot">&lt;-</span> Datos<span class="sc">$</span><span class="st">`</span><span class="at">Casos Acumulados</span><span class="st">`</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>acumulados0 <span class="ot">&lt;-</span> Evento0<span class="sc">$</span><span class="st">`</span><span class="at">Casos Acumulados</span><span class="st">`</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>acumulados1 <span class="ot">&lt;-</span> Primer<span class="sc">$</span><span class="st">`</span><span class="at">Casos Acumulados</span><span class="st">`</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>acumulados2<span class="ot">&lt;-</span> Segunda<span class="sc">$</span><span class="st">`</span><span class="at">Casos Acumulados</span><span class="st">`</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>acumulados3 <span class="ot">&lt;-</span> Tercera<span class="sc">$</span><span class="st">`</span><span class="at">Casos Acumulados</span><span class="st">`</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>acumulados4 <span class="ot">&lt;-</span> Cuarta<span class="sc">$</span><span class="st">`</span><span class="at">Casos Acumulados</span><span class="st">`</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Adicionalmente se hace un reajuste de los casos diarios para correr el modelo (planteado más adelante) dependiendo de la ola de mi interés de la siguiente forma. <strong>Nota:</strong> Es importante correr unicamente la variable correspondiente al momento que se quiere analizar. Es decir, si me interesa la Primera Ola Pandemica corro unicamente el “diarios”, “acumulados” y “Activecases” asociados a este evento <em>(Primer$<code>Casos por Día</code>)</em>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>diarios <span class="ot">&lt;-</span> Datos<span class="sc">$</span><span class="st">`</span><span class="at">Casos por Día</span><span class="st">`</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>diarios <span class="ot">&lt;-</span> Evento0<span class="sc">$</span><span class="st">`</span><span class="at">Casos por Día</span><span class="st">`</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>diarios <span class="ot">&lt;-</span> Primer<span class="sc">$</span><span class="st">`</span><span class="at">Casos por Día</span><span class="st">`</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>diarios<span class="ot">&lt;-</span> Segunda<span class="sc">$</span><span class="st">`</span><span class="at">Casos por Día</span><span class="st">`</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>diarios <span class="ot">&lt;-</span> Tercera<span class="sc">$</span><span class="st">`</span><span class="at">Casos por Día</span><span class="st">`</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>diarios <span class="ot">&lt;-</span> Cuarta<span class="sc">$</span><span class="st">`</span><span class="at">Casos por Día</span><span class="st">`</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>acumulados <span class="ot">&lt;-</span> Datos<span class="sc">$</span><span class="st">`</span><span class="at">Casos Acumulados</span><span class="st">`</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>acumulados <span class="ot">&lt;-</span> Evento0<span class="sc">$</span><span class="st">`</span><span class="at">Casos Acumulados</span><span class="st">`</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>acumulados <span class="ot">&lt;-</span> Primer<span class="sc">$</span><span class="st">`</span><span class="at">Casos Acumulados</span><span class="st">`</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>acumulados<span class="ot">&lt;-</span> Segunda<span class="sc">$</span><span class="st">`</span><span class="at">Casos Acumulados</span><span class="st">`</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>acumulados <span class="ot">&lt;-</span> Tercera<span class="sc">$</span><span class="st">`</span><span class="at">Casos Acumulados</span><span class="st">`</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>acumulados <span class="ot">&lt;-</span> Cuarta<span class="sc">$</span><span class="st">`</span><span class="at">Casos Acumulados</span><span class="st">`</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>Activecases <span class="ot">&lt;-</span> Datos<span class="sc">$</span><span class="st">`</span><span class="at">Activecases</span><span class="st">`</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>Activecases <span class="ot">&lt;-</span> Evento0<span class="sc">$</span><span class="st">`</span><span class="at">Activecases</span><span class="st">`</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>Activecases <span class="ot">&lt;-</span> Primer<span class="sc">$</span><span class="st">`</span><span class="at">Activecases</span><span class="st">`</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>Activecases<span class="ot">&lt;-</span> Segunda<span class="sc">$</span><span class="st">`</span><span class="at">Activecases</span><span class="st">`</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>Activecases <span class="ot">&lt;-</span> Tercera<span class="sc">$</span><span class="st">`</span><span class="at">Activecases</span><span class="st">`</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>Activecases <span class="ot">&lt;-</span> Cuarta<span class="sc">$</span><span class="st">`</span><span class="at">Activecases</span><span class="st">`</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="análisis-previo" class="level2">
+<h2 class="anchored" data-anchor-id="análisis-previo"><strong>2. Análisis Previo</strong></h2>
+<p>En esta parte podemos generar algunos gráficos preliminares que ayudan a visualizar el comportamiento de los casos acumulados, casos por día y casos activos, en los diferentes momentos epidemiológicos. Estos se realizan de la siguiente forma:</p>
+<section id="casos-acumulados" class="level3">
+<h3 class="anchored" data-anchor-id="casos-acumulados"><strong>Casos acumulados</strong></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(Datos<span class="sc">$</span><span class="st">`</span><span class="at">Casos Acumulados</span><span class="st">`</span>,<span class="at">type=</span><span class="st">"l"</span>,<span class="at">lwd=</span><span class="st">"2"</span>,<span class="at">las=</span><span class="dv">1</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(Evento0<span class="sc">$</span><span class="st">`</span><span class="at">Casos Acumulados</span><span class="st">`</span>,<span class="at">type=</span><span class="st">"l"</span>,<span class="at">lwd=</span><span class="st">"2"</span>,<span class="at">las=</span><span class="dv">1</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(Primer<span class="sc">$</span><span class="st">`</span><span class="at">Casos Acumulados</span><span class="st">`</span>,<span class="at">type=</span><span class="st">"l"</span>,<span class="at">lwd=</span><span class="st">"2"</span>,<span class="at">las=</span><span class="dv">1</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(Segunda<span class="sc">$</span><span class="st">`</span><span class="at">Casos Acumulados</span><span class="st">`</span>,<span class="at">type=</span><span class="st">"l"</span>,<span class="at">lwd=</span><span class="st">"2"</span>,<span class="at">las=</span><span class="dv">1</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(Tercera<span class="sc">$</span><span class="st">`</span><span class="at">Casos Acumulados</span><span class="st">`</span>,<span class="at">type=</span><span class="st">"l"</span>,<span class="at">lwd=</span><span class="st">"2"</span>,<span class="at">las=</span><span class="dv">1</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(Cuarta<span class="sc">$</span><span class="st">`</span><span class="at">Casos Acumulados</span><span class="st">`</span>,<span class="at">type=</span><span class="st">"l"</span>,<span class="at">lwd=</span><span class="st">"2"</span>,<span class="at">las=</span><span class="dv">1</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="casos-por-día" class="level4">
+<h4 class="anchored" data-anchor-id="casos-por-día"><strong>Casos por día</strong></h4>
+<p>Este código genera cada momento de la pandemia en un gráfico separado:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(Datos<span class="sc">$</span><span class="st">`</span><span class="at">Casos por Día</span><span class="st">`</span>,<span class="at">type=</span><span class="st">"l"</span>,<span class="at">lwd=</span><span class="st">"2"</span>,<span class="at">las=</span><span class="dv">1</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(Evento0<span class="sc">$</span><span class="st">`</span><span class="at">Casos por Día</span><span class="st">`</span>,<span class="at">type=</span><span class="st">"l"</span>,<span class="at">lwd=</span><span class="st">"2"</span>,<span class="at">las=</span><span class="dv">1</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(Primer<span class="sc">$</span><span class="st">`</span><span class="at">Casos por Día</span><span class="st">`</span>,<span class="at">type=</span><span class="st">"l"</span>,<span class="at">lwd=</span><span class="st">"2"</span>,<span class="at">las=</span><span class="dv">1</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(Segunda<span class="sc">$</span><span class="st">`</span><span class="at">Casos por Día</span><span class="st">`</span>,<span class="at">type=</span><span class="st">"l"</span>,<span class="at">lwd=</span><span class="st">"2"</span>,<span class="at">las=</span><span class="dv">1</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(Tercera<span class="sc">$</span><span class="st">`</span><span class="at">Casos por Día</span><span class="st">`</span>,<span class="at">type=</span><span class="st">"l"</span>,<span class="at">lwd=</span><span class="st">"2"</span>,<span class="at">las=</span><span class="dv">1</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(Cuarta<span class="sc">$</span><span class="st">`</span><span class="at">Casos por Día</span><span class="st">`</span>,<span class="at">type=</span><span class="st">"l"</span>,<span class="at">lwd=</span><span class="st">"2"</span>,<span class="at">las=</span><span class="dv">1</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Este permite observar el comportamiendo de cada momento en un solo gráfico:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(Datos<span class="sc">$</span><span class="st">`</span><span class="at">Casos por Día</span><span class="st">`</span>,<span class="at">type=</span><span class="st">"l"</span>,<span class="at">lwd=</span><span class="st">"2"</span>,<span class="at">las=</span><span class="dv">1</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(Evento0<span class="sc">$</span><span class="st">`</span><span class="at">Casos por Día</span><span class="st">`</span>,<span class="at">type=</span><span class="st">"l"</span>,<span class="at">lwd=</span><span class="st">"2"</span>,<span class="at">las=</span><span class="dv">1</span>, <span class="at">col=</span><span class="st">"red"</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(Primer<span class="sc">$</span><span class="st">`</span><span class="at">Casos por Día</span><span class="st">`</span>,<span class="at">type=</span><span class="st">"l"</span>,<span class="at">lwd=</span><span class="st">"2"</span>,<span class="at">las=</span><span class="dv">1</span>, <span class="at">col=</span><span class="st">"Blue"</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(Segunda<span class="sc">$</span><span class="st">`</span><span class="at">Casos por Día</span><span class="st">`</span>,<span class="at">type=</span><span class="st">"l"</span>,<span class="at">lwd=</span><span class="st">"2"</span>,<span class="at">las=</span><span class="dv">1</span>, <span class="at">col=</span><span class="st">"Orange"</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(Tercera<span class="sc">$</span><span class="st">`</span><span class="at">Casos por Día</span><span class="st">`</span>,<span class="at">type=</span><span class="st">"l"</span>,<span class="at">lwd=</span><span class="st">"2"</span>,<span class="at">las=</span><span class="dv">1</span>, <span class="at">col=</span><span class="st">"Brown"</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(Cuarta<span class="sc">$</span><span class="st">`</span><span class="at">Casos por Día</span><span class="st">`</span>,<span class="at">type=</span><span class="st">"l"</span>,<span class="at">lwd=</span><span class="st">"2"</span>,<span class="at">las=</span><span class="dv">1</span>, <span class="at">col=</span><span class="st">"Yellow"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+</section>
+<section id="planteamiento-del-modelo" class="level2">
+<h2 class="anchored" data-anchor-id="planteamiento-del-modelo"><strong>3. Planteamiento del modelo</strong></h2>
+<p>El modelo lo que hace es generar y utilizar una función a partir de tres parámetros: el tiempo, estado y parametros. Para la función, se utilizan variables como periodos de incubación, de hospitalización y la probabilidad de contagio.</p>
+<section id="ecuaciones" class="level3">
+<h3 class="anchored" data-anchor-id="ecuaciones"><strong>Ecuaciones</strong></h3>
+<p>Primero se plantean las ecuaciones a utilizar. Para ello se define que el 5% de las personas sintomáticas requieres hospitalización y el 95% no necesita hospitalización; se toma como unidad de tiempo 1 día y se definen los parámetros σ, k y γ como conocidos (fijados con los valores σ = 7, k = 14 y γ = .45.). Cabe destacar que los valores de los parámetros por estimar son λ, δ, β, l, y d.&nbsp;Las ecuaciones son las siguientes:</p>
+<p><span class="math inline">$\frac{dS(t)}{dt}=-l\cdot \beta\cdot (\frac{S(t)\cdot A(t)}{N}+\frac{S(t)\cdot I(t)}{N}+\frac{S(t)\cdot H(t)}{N})$</span> <span class="math inline">$\frac{dE(t)}{dt}=-l\cdot \beta\cdot (\frac{S(t)\cdot A(t)}{N}+\frac{S(t)\cdot I(t)}{N}+\frac{S(t)\cdot H(t)}{N})-(\sigma+d)\cdot E$</span> <span class="math inline">$\frac{dA(t)}{dt}=(1-\gamma) \cdot \sigma \cdot E -(k+d) \cdot A$</span> <span class="math inline">$\frac{dI(t)}{dt}=\gamma \cdot\sigma\cdot E-0.05 \cdot \lambda \cdot I -0.95 \cdot(k+d)\cdot I$</span> <span class="math inline">$\frac{dH(t)}{dt}= 0.5 \cdot \lambda \cdot I -k \cdot H -(\delta+d)\cdot H$</span> <span class="math inline">$\frac{dR(t)}{dt}= k \cdot (A+0.95\cdot I+H) + d \cdot (A+I+H+E) + \delta \cdot H$</span></p>
+<ul>
+<li><span class="math inline"><em>β</em></span> es el coeficiente de transmisión de los asintomáticos, sintomáticos, y casos hospitalizados a los susceptibles.<br>
+</li>
+<li><span class="math inline"><em>σ</em><sup>−</sup>1</span> es el periodo promedio de incubación promedio,</li>
+<li><span class="math inline"><em>λ</em><sup>−</sup>1</span> es el tiempo promedio entre la manifestación de síntomas y la hospitalización,</li>
+<li><span class="math inline"><em>k</em><sup>−</sup>1</span> es el periodo promedio de infección a recuperación,</li>
+<li><span class="math inline"><em>δ</em><sup>−</sup>1</span> es el tiempo promedio desde la hospitalización a la muerte,</li>
+<li><span class="math inline"><em>γ</em></span> es la tasa de brote clínico (puede ser la tasa de ataque),</li>
+<li><span class="math inline"><em>l</em></span> representa las medidas autoprotectoras tomadas por los individuos,</li>
+<li><span class="math inline"><em>d</em></span> representa medidas de mitigación tomadas por el gobierno.</li>
+</ul>
+<p><em>NOTA:</em> El sistema de ecuaciones diferenciales se resuelve usando la función de R.</p>
+<section id="resultados" class="level4">
+<h4 class="anchored" data-anchor-id="resultados"><strong>Resultados</strong></h4>
+<p>Tabla 1: Valores obtenidos de los parámetros</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th scope="col">Parámetro</th>
+<th scope="col">Valores ajustados</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline"><em>λ</em></span></td>
+<td>0.07330932</td>
+</tr>
+<tr class="even">
+<td><span class="math inline"><em>δ</em></span></td>
+<td>0.08680489</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline"><em>β</em></span></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><span class="math inline"><em>l</em></span></td>
+<td>0.95068003</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline"><em>d</em></span></td>
+<td>0.15794335</td>
+</tr>
+</tbody>
+</table>
+<p>Estos valores representan:</p>
+<ul>
+<li><span class="math inline"><em>λ</em></span> indica que hay 13.640831 días entre la manifestación de los síntomas a la hospitalización.</li>
+<li><span class="math inline"><em>δ</em></span> indica que hay 11.520089 días desde la hospitalización a la muerte</li>
+<li>El valor de <span class="math inline"><em>β</em></span> combinado con el <span class="math inline"><em>σ</em></span> permite estimar el número de reproducción básico de <span class="math inline"><em>R</em><sub>0</sub> = <em>β</em> ⋅ <em>σ</em> = 7</span></li>
+<li><span class="math inline"><em>l</em></span> combinado con <span class="math inline"><em>β</em></span> permiten estimar el númerode reproducción efectivo <span class="math inline"><em>R</em><sub><em>e</em><em>f</em><em>f</em></sub> = <em>l</em> ⋅ <em>β</em> = 0.95068003</span>.</li>
+</ul>
+<p><strong>Escenarios</strong></p>
+<p>Tabla 2: Valores obtenidos de los parámetros</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th scope="col">Parámetro</th>
+<th scope="col">Valores ajustados</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline"><em>λ</em></span></td>
+<td>0.1614022</td>
+</tr>
+<tr class="even">
+<td><span class="math inline"><em>δ</em></span></td>
+<td>0.2109250</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline"><em>β</em></span></td>
+<td>0.4369304</td>
+</tr>
+<tr class="even">
+<td><span class="math inline"><em>l</em></span></td>
+<td>0.3545568</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline"><em>d</em></span></td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Estos valores representan:</p>
+<ul>
+<li><span class="math inline"><em>λ</em></span> indica que hay 6.195702 días entre la manifestación de los síntomas a la hospitalización.</li>
+<li><span class="math inline"><em>δ</em></span> indica que hay 4.741022 días desde la hospitalización a la muerte.</li>
+<li>El valor de <span class="math inline"><em>β</em></span> combinado con el <span class="math inline"><em>σ</em></span> permite estimar el número de reproducción básico <span class="math inline"><em>R</em><sub>0</sub> = <em>β</em> · <em>σ</em> = 3.058513</span></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="función-utilizada-para-la-estimación" class="level2">
+<h2 class="anchored" data-anchor-id="función-utilizada-para-la-estimación"><strong>4. Función utilizada para la estimación</strong></h2>
+<p>La función utilizada es la siguiente:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>SEAIHR <span class="ot">&lt;-</span> <span class="cf">function</span>(time, state, parameters) {</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  par <span class="ot">&lt;-</span> <span class="fu">as.list</span>(<span class="fu">c</span>(state, parameters))</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">with</span>(par, {</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    sigma<span class="ot">&lt;-</span><span class="dv">1</span><span class="sc">/</span><span class="dv">7</span>  <span class="co">#7 días de incubación</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    k<span class="ot">&lt;-</span><span class="dv">1</span><span class="sc">/</span><span class="dv">12</span>     <span class="co">#16 días de hospitalización </span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    gamma<span class="ot">&lt;-</span>.<span class="dv">45</span>   </span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    dS <span class="ot">&lt;-</span> <span class="sc">-</span>l <span class="sc">*</span> beta <span class="sc">*</span>  (S <span class="sc">*</span> A <span class="sc">/</span> N <span class="sc">+</span> S <span class="sc">*</span> I <span class="sc">/</span> N <span class="sc">+</span> S <span class="sc">*</span> H <span class="sc">/</span> N )</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    dE <span class="ot">&lt;-</span>  l <span class="sc">*</span> beta <span class="sc">*</span> (S <span class="sc">*</span> A <span class="sc">/</span> N <span class="sc">+</span> S <span class="sc">*</span> I <span class="sc">/</span> N <span class="sc">+</span> S <span class="sc">*</span> H <span class="sc">/</span> N ) <span class="sc">-</span> (sigma <span class="sc">+</span> d) <span class="sc">*</span> E</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    dA <span class="ot">&lt;-</span>  (<span class="dv">1</span><span class="sc">-</span>gamma) <span class="sc">*</span> sigma <span class="sc">*</span> E <span class="sc">-</span> (k <span class="sc">+</span> d) <span class="sc">*</span> A </span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    dI <span class="ot">&lt;-</span> gamma <span class="sc">*</span> sigma <span class="sc">*</span> E <span class="sc">-</span> .<span class="dv">10</span> <span class="sc">*</span> lambda <span class="sc">*</span> I <span class="sc">-</span> .<span class="dv">90</span> <span class="sc">*</span> (k <span class="sc">+</span> d) <span class="sc">*</span> I <span class="co">#10% requieren hospitalización</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    dH <span class="ot">&lt;-</span> .<span class="dv">30</span> <span class="sc">*</span> lambda <span class="sc">*</span> I <span class="sc">-</span> k <span class="sc">*</span> H <span class="sc">-</span> (delta <span class="sc">+</span> d) <span class="sc">*</span> H</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    dR <span class="ot">&lt;-</span> k <span class="sc">*</span> (A <span class="sc">+</span> .<span class="dv">70</span> <span class="sc">*</span> I <span class="sc">+</span> H ) <span class="sc">+</span> d <span class="sc">*</span> (A <span class="sc">+</span> I <span class="sc">+</span> H <span class="sc">+</span> E) <span class="sc">+</span> delta <span class="sc">*</span> H</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">list</span>(<span class="fu">c</span>(dS,dE,dA,dI,dH,dR))</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>Infected <span class="ot">&lt;-</span> acumulados </span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>Day <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span>(<span class="fu">length</span>(Infected))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Seguidamente, la función saca cada uno de los componentes que lleva a el modelo y se hace una inicialización de cada uno de los parametros para incluirlos en las funciones epidemiológicas que se plantean más adelante. En el siguiente código se plantea la forma en la que se hace la inicialización; cabe destacar que <strong>N</strong> siempre es el total de la población de Costa Rica.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># valores de S,E,A,I,H,R</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>N <span class="ot">&lt;-</span>  <span class="dv">5111221</span>  <span class="co">#population of CR</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>init <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">S =</span> N<span class="sc">-</span>Infected[<span class="dv">1</span>],</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">E =</span> <span class="dv">0</span>,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">A =</span> <span class="dv">0</span>,</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">I =</span> Infected[<span class="dv">1</span>],</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">H =</span> <span class="dv">0</span>,</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">R =</span> <span class="dv">0</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>El modelo RSS utiliza ecuaciones (lineales, polinomiales y exponenciales) para poder estimar cuanto es la cantidad de personas que han estado enfermos en cada una de las fechas. Esto permite estimar cuando serían los puntos máximos de casos en cada uno de los componentes.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>RSS <span class="ot">&lt;-</span> <span class="cf">function</span>(parameters) {</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">names</span>(parameters) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"beta"</span>,<span class="st">"lambda"</span>,<span class="st">"delta"</span>,<span class="st">"l"</span>,<span class="st">"d"</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  out <span class="ot">&lt;-</span> <span class="fu">ode</span>(<span class="at">y =</span> init, <span class="at">times =</span> Day, <span class="at">func =</span> SEAIHR, <span class="at">parms =</span> parameters)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  fit <span class="ot">&lt;-</span> out[, <span class="dv">5</span>]</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>((Infected <span class="sc">-</span> fit)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Además, se plantea un modelo de optimización. Los parametros utilizados se pueden ajustar a mano o se puede poner la función a que los encuentre con respecto a la función anterior <strong>(c(“beta”,“lambda”,“delta”,“l”,“d”))</strong>. Sin embargo, a lo largo de la pandemia se ha manejado en estos valores <strong>(c(.8,.5,.5,.5,.4))</strong> y por eso se mantienen fijos. Para este modelo se utiliza el siguiente código:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">#library(deSolve)</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">optim</span>(<span class="fu">c</span>(.<span class="dv">8</span>,.<span class="dv">5</span>,.<span class="dv">5</span>,.<span class="dv">5</span>,.<span class="dv">4</span>), <span class="co">#optim(c(.8,.5,.5,.5,.4)</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>             RSS,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">method =</span> <span class="st">"L-BFGS-B"</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">lower =</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>             <span class="at">upper =</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Ahora bien, el siguiente código se utiliza para generar los estimadores para cada una de las variables del modelo y la estimación de asintomáticos, casos nuevos, fallecimientos, entre otros.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>result<span class="sc">$</span>message</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>result_par <span class="ot">&lt;-</span> <span class="fu">setNames</span>(result<span class="sc">$</span>par, <span class="fu">c</span>(<span class="st">"beta"</span>,<span class="st">"lambda"</span>,<span class="st">"delta"</span>,<span class="st">"l"</span>,<span class="st">"d"</span>))</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>result_par</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span><span class="sc">/</span>result_par</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co">#aprox 5 días desde hospitalización grave a la muerte</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co">#aprox 5 días para que se manifiesten los síntomas</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Luego de plantear los modelos, se procede a estimar los datos de cada una de las olas pandemicas en función de la fecha de inicio y finalización de la siguiente forma:</p>
+<section id="todos-los-datos" class="level3">
+<h3 class="anchored" data-anchor-id="todos-los-datos"><strong>Todos los datos</strong></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">#library(lubridate)</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>sir_start_date <span class="ot">&lt;-</span> <span class="st">"2020-03-06"</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>sir_end_date <span class="ot">&lt;-</span> <span class="st">"2022-01-05"</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="evento-0" class="level4">
+<h4 class="anchored" data-anchor-id="evento-0"><strong>Evento 0</strong></h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">#library(lubridate)</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>sir_start_date <span class="ot">&lt;-</span> <span class="st">"2020-03-06"</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>sir_end_date <span class="ot">&lt;-</span> <span class="st">"2020-05-24"</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="primera-ola" class="level4">
+<h4 class="anchored" data-anchor-id="primera-ola"><strong>Primera Ola</strong></h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">#library(lubridate)</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>sir_start_date <span class="ot">&lt;-</span> <span class="st">"2020-05-25"</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>sir_end_date <span class="ot">&lt;-</span> <span class="st">"2021-02-20"</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="segunda-ola" class="level4">
+<h4 class="anchored" data-anchor-id="segunda-ola"><strong>Segunda Ola</strong></h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co">#library(lubridate)</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>sir_start_date <span class="ot">&lt;-</span> <span class="st">"2020-05-26"</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>sir_end_date <span class="ot">&lt;-</span> <span class="st">"2021-07-28"</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="tercera-ola" class="level4">
+<h4 class="anchored" data-anchor-id="tercera-ola"><strong>Tercera Ola</strong></h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co">#library(lubridate)</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>sir_start_date <span class="ot">&lt;-</span> <span class="st">"2020-07-29"</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>sir_end_date <span class="ot">&lt;-</span> <span class="st">"2021-12-16"</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="cuarta-ola" class="level4">
+<h4 class="anchored" data-anchor-id="cuarta-ola"><strong>Cuarta Ola</strong></h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co">#library(lubridate)</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>sir_start_date <span class="ot">&lt;-</span> <span class="st">"2021-12-17"</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>sir_end_date <span class="ot">&lt;-</span> <span class="st">"2022-01-05"</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+</section>
+<section id="estimación-de-los-datos" class="level2">
+<h2 class="anchored" data-anchor-id="estimación-de-los-datos"><strong>5. Estimación de los datos</strong></h2>
+<p>Seguido de la definición de cada ola de acuerdo a su fecha de inicio y final, se genera un modelo de estimación a 700 días en función del parametro actual. A partir de esto se plantean las funciones para generar los modelos de estimación; una se encarga de obtener los valores estimados del modelo SEAIHR planteado anteriormente y la otra ajusta los datos, se agrega una columna y se procede a unir los datos observados de incidencia.</p>
+<section id="tiempo" class="level3">
+<h3 class="anchored" data-anchor-id="tiempo"><strong>Tiempo</strong></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co">#library(dplyr)</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># time in days for predictions</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>t <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">700</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="valores-estimados-del-modelo-seaihr" class="level4">
+<h4 class="anchored" data-anchor-id="valores-estimados-del-modelo-seaihr"><strong>Valores estimados del modelo ¿SEAIHR?</strong></h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># get the fitted values from our ¿SEIIIR? model</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>ajuste_acum_datos <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="fu">ode</span>(</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">y =</span> init, <span class="at">times =</span> t,</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">func =</span> SEAIHR, <span class="at">parms =</span> result_par</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="ajuste-de-datos" class="level4">
+<h4 class="anchored" data-anchor-id="ajuste-de-datos"><strong>Ajuste de datos</strong></h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># add a Date column and join the observed incidence data</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>ajuste_acum_datos <span class="ot">&lt;-</span> ajuste_acum_datos <span class="sc">%&gt;%</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    Días <span class="ot">=</span> <span class="fu">ymd</span>(sir_start_date) <span class="sc">+</span> <span class="fu">days</span>(t <span class="sc">-</span> <span class="dv">1</span>),</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">Country =</span> <span class="st">"Costa Rica"</span>,</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>   <span class="co"># cumulative_incident_cases = c(datos$activo, rep(NA, length(t) - length(covid_19_cr$activo) ) )</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">cumulative_incident_cases =</span> <span class="fu">c</span>(Activecases, <span class="fu">rep</span>(<span class="cn">NA</span>, <span class="fu">length</span>(t) <span class="sc">-</span> <span class="fu">length</span>(Activecases) ) ) <span class="co">#No se si jala los casos activos de la misma base yo los puse por aparte. </span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+</section>
+<section id="graficación-de-los-datos" class="level2">
+<h2 class="anchored" data-anchor-id="graficación-de-los-datos"><strong>6. Graficación de los datos</strong></h2>
+<p>Una vez estimados los datos con los modelos anteriores, se procede a graficar la información obtenida.Estos graficos estiman la cantidad se casos suceptibles, personas expuestas al virus, casos asintomáticos, personas infectadas, personas hospitalizadas, internados en UCI y fallecimientos por Covid-19 o recuperadas.</p>
+<section id="estimación-de-casos-suceptibles" class="level3">
+<h3 class="anchored" data-anchor-id="estimación-de-casos-suceptibles"><strong>Estimación de Casos Suceptibles</strong></h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>((<span class="fu">round</span>((ajuste_acum_datos<span class="sc">$</span>S))<span class="sc">/</span><span class="dv">1000000</span>),<span class="at">type=</span><span class="st">"l"</span>,<span class="at">lwd=</span><span class="st">"2"</span>,<span class="at">las=</span><span class="dv">1</span>,<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">700</span>),</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Días"</span>,<span class="at">ylab=</span> <span class="st">"Casos por millón de Habitantes"</span>, <span class="at">main=</span><span class="st">"Estimación de Casos Suceptibles para Costa Rica"</span>,</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">sub=</span><span class="st">"Elaborado por OdD. Dr. Rojas / MSI. Gómez"</span>) <span class="co">#supceptibles</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mtext</span>(<span class="st">"Estimación a partir del modelo SEAIHR"</span>,<span class="at">line=</span><span class="dv">0</span>,<span class="at">cex=</span><span class="fl">0.8</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="estimación-de-personas-expuestos-al-covid-19" class="level4">
+<h4 class="anchored" data-anchor-id="estimación-de-personas-expuestos-al-covid-19"><strong>Estimación de personas Expuestos al Covid-19</strong></h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>((<span class="fu">round</span>(ajuste_acum_datos<span class="sc">$</span>E)<span class="sc">/</span><span class="dv">1000</span>),<span class="at">type=</span><span class="st">"l"</span>,<span class="at">lwd=</span><span class="st">"3"</span>,<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">700</span>),<span class="at">las=</span><span class="dv">1</span>,</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">xlab =</span> <span class="st">"Días"</span>,<span class="at">ylab=</span> <span class="st">"Casos por cada 1000 personas"</span>,<span class="at">main=</span><span class="st">"Estimación de personas Expuestos al Covid-19"</span>,</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">sub=</span><span class="st">"Elaborado por OdD. Dr. Rojas / MSI. Gómez"</span>) <span class="co"># Expuestos</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mtext</span>(<span class="st">"Estimación a partir del modelo SEAIHR"</span>,<span class="at">line=</span><span class="dv">0</span>,<span class="at">cex=</span><span class="fl">0.8</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="estimación-de-casos-asintomáticos" class="level4">
+<h4 class="anchored" data-anchor-id="estimación-de-casos-asintomáticos"><strong>Estimación de casos Asintomáticos</strong></h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>((<span class="fu">round</span>(ajuste_acum_datos<span class="sc">$</span>A)<span class="sc">/</span><span class="dv">1000</span>),<span class="at">type=</span><span class="st">"l"</span>,<span class="at">lwd=</span><span class="st">"3"</span>,<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">700</span>),<span class="at">ylim=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">150</span>), <span class="at">las=</span><span class="dv">1</span>, </span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Días"</span>,<span class="at">ylab=</span> <span class="st">"Casos por cada 1000 personas"</span>,<span class="at">main=</span><span class="st">"Estimación de casos Asintomáticos de Covid-19 para Costa Rica"</span>,</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">sub=</span><span class="st">"Elaborado por OdD. Dr. Rojas / MSI. Gómez"</span>)  <span class="co"># cantidad de asintomáticos</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>     <span class="fu">mtext</span>(<span class="st">"Estimación a partir del modelo SEAIHR"</span>,<span class="at">line=</span><span class="dv">0</span>,<span class="at">cex=</span><span class="fl">0.8</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="estimación-de-personas-infectadas" class="level4">
+<h4 class="anchored" data-anchor-id="estimación-de-personas-infectadas"><strong>Estimación de personas infectadas</strong></h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>((<span class="fu">round</span>(<span class="fu">round</span>(ajuste_acum_datos<span class="sc">$</span>I))<span class="sc">/</span><span class="dv">1000</span>),<span class="at">type=</span><span class="st">"l"</span>,<span class="at">lwd=</span><span class="st">"3"</span>,<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">700</span>), <span class="at">ylim=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">150</span>),<span class="at">las=</span><span class="dv">1</span>,</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Días"</span>,<span class="at">ylab=</span> <span class="st">"Casos por cada 1000 personas"</span>,<span class="at">main=</span><span class="st">"Estimación de personas infectados por Covid-19 para Costa Rica"</span>,</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">sub=</span><span class="st">"Elaborado por OdD. Dr. Rojas / MSI. Gómez"</span>)  <span class="co">#activos infectados</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>     <span class="fu">mtext</span>(<span class="st">"Estimación a partir del modelo SEAIHR"</span>,<span class="at">line=</span><span class="dv">0</span>,<span class="at">cex=</span><span class="fl">0.8</span>)</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>     <span class="fu">lines</span>((Activecases<span class="sc">/</span><span class="dv">1000</span>),<span class="at">col=</span><span class="st">"red"</span>,<span class="at">lwd=</span><span class="st">"3"</span>)</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>     <span class="fu">lines</span>((acumulados<span class="sc">/</span><span class="dv">10000</span>),<span class="at">col=</span><span class="st">"green"</span>,<span class="at">lwd=</span><span class="st">"3"</span>)</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>     <span class="fu">legend</span>(<span class="dv">40</span>, <span class="dv">100</span>, <span class="at">legend=</span><span class="fu">c</span>(<span class="st">"Infectados"</span>, <span class="st">"Acumulados * 10 mil hab"</span>, <span class="st">"Activos * 1000  hab"</span>),</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>            <span class="at">col=</span><span class="fu">c</span>(<span class="st">"black"</span>, <span class="st">"Green"</span>,<span class="st">"Red"</span>), <span class="at">lty=</span><span class="dv">1</span>, <span class="at">cex=</span><span class="fl">0.9</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="estimación-de-personas-hospitalizadas" class="level4">
+<h4 class="anchored" data-anchor-id="estimación-de-personas-hospitalizadas"><strong>Estimación de personas hospitalizadas</strong></h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>((<span class="fu">round</span>(ajuste_acum_datos<span class="sc">$</span>H)<span class="sc">/</span><span class="dv">1000</span>),<span class="at">type=</span><span class="st">"l"</span>,<span class="at">lwd=</span><span class="st">"3"</span>,<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">700</span>),<span class="at">xlab =</span> <span class="st">"Días"</span>,<span class="at">ylab=</span> <span class="st">"Hospitalizaciones por cada 1000 contagios"</span>,<span class="at">las=</span><span class="dv">1</span>,</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">main=</span><span class="st">"Estimación de personas hospitalizadas por Covid-19"</span>,<span class="at">sub=</span><span class="st">"Elaborado por OdD. Dr. Rojas / MSI. Gómez"</span>)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>     <span class="fu">mtext</span>(<span class="st">"Estimación a partir del modelo SEAIHR"</span>,<span class="at">line=</span><span class="dv">0</span>,<span class="at">cex=</span><span class="fl">0.8</span>) <span class="co">#Hospitalizaciones.</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="estimación-de-personas-hospitalizadas-en-uci" class="level4">
+<h4 class="anchored" data-anchor-id="estimación-de-personas-hospitalizadas-en-uci"><strong>Estimación de personas hospitalizadas en UCI</strong></h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">round</span>(ajuste_acum_datos<span class="sc">$</span>H<span class="sc">*</span>.<span class="dv">025</span>),<span class="at">type=</span><span class="st">"l"</span>,<span class="at">lwd=</span><span class="st">"3"</span>,<span class="at">ylim=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">20</span>),<span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">700</span>),<span class="at">xlab =</span> <span class="st">"Días"</span>,<span class="at">ylab=</span> <span class="st">"Casos"</span>,<span class="at">las=</span><span class="dv">1</span>,</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">main=</span><span class="st">"Estimación de personas en UCI"</span>,</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">sub=</span><span class="st">"Elaborado por OdD. Dr. Rojas / MSI. Gómez"</span>) <span class="co">#UCI</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>     <span class="fu">mtext</span>(<span class="st">"Estimación a partir del modelo SEAIHR"</span>,<span class="at">line=</span><span class="dv">0</span>,<span class="at">cex=</span><span class="fl">0.8</span>)</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>     <span class="fu">lines</span>(Datos<span class="sc">$</span>CuidadosIntensivos<span class="sc">/</span><span class="dv">100</span>,<span class="at">col=</span><span class="st">"red"</span>,<span class="at">lwd=</span><span class="st">"3"</span>)</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>     <span class="fu">legend</span>(<span class="dv">40</span>, <span class="dv">18</span>, <span class="at">legend=</span><span class="fu">c</span>(<span class="st">"Estimación UCI"</span>, <span class="st">"Acumulados UCI por 100 personas"</span>),</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>            <span class="at">col=</span><span class="fu">c</span>(<span class="st">"black"</span>, <span class="st">"red"</span>), <span class="at">lty=</span><span class="dv">1</span>, <span class="at">cex=</span><span class="fl">0.9</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="estimación-de-personas-fallecidas-o-recuperadas" class="level4">
+<h4 class="anchored" data-anchor-id="estimación-de-personas-fallecidas-o-recuperadas"><strong>Estimación de personas fallecidas o recuperadas</strong></h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>((<span class="fu">round</span>(ajuste_acum_datos<span class="sc">$</span>R)<span class="sc">/</span><span class="dv">1000000</span>),<span class="at">type=</span><span class="st">"l"</span>,<span class="at">lwd=</span><span class="st">"3"</span>,<span class="at">las=</span><span class="dv">1</span>,<span class="at">xlab =</span> <span class="st">"Días"</span>,<span class="at">ylab=</span> <span class="st">"Cantidad por millón de habitantes"</span>,<span class="at">las=</span><span class="dv">1</span>,</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">main=</span><span class="st">"Estimación de personas Fallecidas o Recuperadas por Covid-19"</span>,<span class="at">sub=</span><span class="st">"Elaborado por OdD. Dr. Rojas / MSI. Gómez"</span>)</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mtext</span>(<span class="st">"Estimación a partir del modelo SEAIHR"</span>,<span class="at">line=</span><span class="dv">0</span>,<span class="at">cex=</span><span class="fl">0.8</span>) <span class="co">#removidos o inmunes(muertes y recuperados)</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="otros" class="level4">
+<h4 class="anchored" data-anchor-id="otros"><strong>Otros</strong></h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(ajuste_acum_datos<span class="sc">$</span>H[<span class="dv">1</span><span class="sc">:</span><span class="dv">700</span>],<span class="at">xlab =</span> <span class="st">"Días"</span>,<span class="at">ylab=</span> <span class="st">"Casos"</span>, <span class="at">main=</span><span class="st">"Hospitalizados"</span>)</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(ajuste_acum_datos<span class="sc">$</span>H[<span class="dv">1</span><span class="sc">:</span><span class="dv">700</span>]<span class="sc">*</span>.<span class="dv">05</span>,<span class="at">xlab =</span> <span class="st">"Días"</span>,<span class="at">ylab=</span> <span class="st">"Casos"</span>, <span class="at">main=</span><span class="st">"UCI"</span>)</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(ajuste_acum_datos<span class="sc">$</span>A[<span class="dv">1</span><span class="sc">:</span><span class="dv">700</span>],<span class="at">xlab =</span> <span class="st">"Días"</span>,<span class="at">ylab=</span> <span class="st">"Casos"</span>, <span class="at">main=</span><span class="st">"Asintomáticos"</span>)</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(ajuste_acum_datos<span class="sc">$</span>E[<span class="dv">1</span><span class="sc">:</span><span class="dv">700</span>],<span class="at">xlab =</span> <span class="st">"Días"</span>,<span class="at">ylab=</span> <span class="st">"Casos"</span>,<span class="at">main=</span><span class="st">"Expuestos"</span>)</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(ajuste_acum_datos<span class="sc">$</span>R[<span class="dv">1</span><span class="sc">:</span><span class="dv">700</span>],<span class="at">xlab =</span> <span class="st">"Días"</span>,<span class="at">ylab=</span> <span class="st">"Casos"</span>,<span class="at">main=</span><span class="st">"R"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+</section>
+<section id="exportación-los-datos" class="level2">
+<h2 class="anchored" data-anchor-id="exportación-los-datos"><strong>7. Exportación los datos</strong></h2>
+<p>Para exportar los datos se crea un objeto llamado HH con el fin de almacenar los datos que vienen de la función <strong><em>ajuste_acum_datos</em></strong> y poder exportarlos de acuerdo a cada uno de los parámetros, de la siguiente forma:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>HH <span class="ot">&lt;-</span>ajuste_acum_datos</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Este HH al final genera un archivo que va a tener cada uno de los parámetros de acuerdo a cada ola de la pandemia. Para poder exportar estos archivos se utiliza el siguiente código que permite tener la información en archivos de excel:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Exportar las proyecciones</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>writexl<span class="sc">::</span><span class="fu">write_xlsx</span>(HH,<span class="st">"SEAIHR.xlsx"</span>)</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>writexl<span class="sc">::</span><span class="fu">write_xlsx</span>(HH,<span class="st">"SEAIHREVENTO0.xlsx"</span>)</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>writexl<span class="sc">::</span><span class="fu">write_xlsx</span>(HH,<span class="st">"SEAIHRPRIMER.xlsx"</span>)</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>writexl<span class="sc">::</span><span class="fu">write_xlsx</span>(HH,<span class="st">"SEAIHRSEGUNDO.xlsx"</span>)</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>writexl<span class="sc">::</span><span class="fu">write_xlsx</span>(HH,<span class="st">"SEAIHRTERCER.xlsx"</span>)</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>writexl<span class="sc">::</span><span class="fu">write_xlsx</span>(HH,<span class="st">"SEAIHRCUARTO.xlsx"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="nota-aclaratoria" class="level2">
+<h2 class="anchored" data-anchor-id="nota-aclaratoria"><strong>NOTA ACLARATORIA</strong></h2>
+<p>El modelo se indefine en varios momentos para poder estimar hospitalización. Esto pasa porque el modelo no encuentra o no converge por la rápida velocidad en la que se están reproduciendo los casos, entonces el modelo no lo capta. Es decir, cuando los datos son muy exponenciales el modelo se indefine en una de las gradientes, esta tiende a 0 entonces el modelo no funciona. Para corregir eso, se estima (manualmente) a partir de los infectados que brinda el modelo y en función del promedio de personas hospitalizadas, cuanto es ese porcentaje y se le multiplica para generar cuántas serían las personas hospitalizadas en UCI y en Salón.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<footer class="pie-ucr" role="contentinfo" aria-label="Pie de sitio oficial Universidad de Costa Rica">
+  <div class="pie-ucr-inner">
+    <div class="pie-ucr-firma">
+      <a href="https://www.ucr.ac.cr/" target="_blank" rel="noopener noreferrer" aria-label="Universidad de Costa Rica">
+        <img src="assets/identidad-ucr/firma-promocional-blanco.png" alt="UCR — Universidad de Costa Rica">
+      </a>
+      <span data-i18n="footer.addr">Ciudad Universitaria Rodrigo Facio · San Pedro de Montes de Oca, San José</span>
+    </div>
+    <div class="pie-ucr-col">
+      <strong data-i18n="footer.col1.title">Centro de Investigación Observatorio del Desarrollo (CIOdD)</strong><br>
+      <span data-i18n="footer.col1.proj">Proyecto UCR 748-C0-245 · MEGAREPOSITORIO COVID-19 Costa Rica</span><br>
+      <span data-i18n="footer.col1.tel">Teléfono: (506) 2511-2870 · Sitio institucional:</span> <a href="https://odd.ucr.ac.cr/" target="_blank" rel="noopener noreferrer">www.odd.ucr.ac.cr</a>
+    </div>
+    <div class="pie-ucr-col">
+      <strong data-i18n="footer.col2.title">Licenciamiento Dual de Ciencia Abierta</strong><br>
+      <span data-i18n="footer.col2.code">Sistema y portal (A. Gómez Meléndez):</span> <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0 (GPL-3.0-only)</a><br>
+      <span data-i18n="footer.col2.data">Datos abiertos, mapas y materiales:</span> <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer" data-i18n="footer.col2.cc">CC BY 4.0 Internacional</a>
+    </div>
+    <div class="pie-ucr-col">
+      <strong data-i18n="footer.col3.title">Gobernanza y Accesibilidad</strong><br>
+      <a href="accesibilidad.html" data-i18n="footer.col3.a11y">Declaración de Accesibilidad (CI-10-2025 · WCAG 2.2 AA)</a><br>
+      <a href="glosario.html" data-i18n="footer.col3.meth">Metodología, Privacidad (Ley 8968) y Ciberseguridad</a><br>
+      <a href="proyecto-historia.html" data-i18n="footer.col3.net">Red de Colaboración, Equipo y Premios</a>
+    </div>
+  </div>
+  <div class="pie-ucr-legal">
+    <span data-i18n="footer.copy">© 2026 Agustín Gómez Meléndez (Sistema y Portal · CIOdD-UCR) · Acervo 2020–2024 Proyecto UCR 748-C0-245 · Identidad ODI-UCR (2019)</span>
+    <span data-i18n="footer.version">v1.5 · Bilingüe ES/EN · WCAG 2.2 AA · Auditoría 8/8 PASS</span>
+  </div>
+</footer>
+<script src="assets/ucr-a11y.js" defer=""></script>
+<script src="assets/ucr-i18n.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/agmelendez\.github\.io\/portalcovid19ciodducr");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

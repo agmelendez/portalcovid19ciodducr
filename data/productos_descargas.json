@@ -1,0 +1,466 @@
+{
+  "producto01_serie_nacional_diaria": [
+    {
+      "file": "README.md",
+      "href": "data/productos/producto01_serie_nacional_diaria/README.md",
+      "kb": 1.2,
+      "ext": "MD"
+    },
+    {
+      "file": "bitacora_ajustes_metodologicos.csv",
+      "href": "data/productos/producto01_serie_nacional_diaria/bitacora_ajustes_metodologicos.csv",
+      "kb": 27.3,
+      "ext": "CSV"
+    },
+    {
+      "file": "diccionario_314_variables_original.csv",
+      "href": "data/productos/producto01_serie_nacional_diaria/diccionario_314_variables_original.csv",
+      "kb": 26.2,
+      "ext": "CSV"
+    },
+    {
+      "file": "nacional_diario.csv",
+      "href": "data/nacional_diario.csv",
+      "kb": 128.4,
+      "ext": "CSV"
+    }
+  ],
+  "producto02_serie_cantonal_diaria": [
+    {
+      "file": "README.md",
+      "href": "data/productos/producto02_serie_cantonal_diaria/README.md",
+      "kb": 1.1,
+      "ext": "MD"
+    },
+    {
+      "file": "cantonal_diario.csv",
+      "href": "data/productos/producto02_serie_cantonal_diaria/cantonal_diario.csv",
+      "kb": 4504.8,
+      "ext": "CSV"
+    },
+    {
+      "file": "cantonal_resumen_ultimo_corte.csv",
+      "href": "data/cantonal_resumen_ultimo_corte.csv",
+      "kb": 9.6,
+      "ext": "CSV"
+    }
+  ],
+  "producto03_serie_distrital_diaria": [
+    {
+      "file": "README.md",
+      "href": "data/productos/producto03_serie_distrital_diaria/README.md",
+      "kb": 1.1,
+      "ext": "MD"
+    },
+    {
+      "file": "distrital_diario_completo.csv.gz",
+      "href": "data/productos/producto03_serie_distrital_diaria/distrital_diario_completo.csv.gz",
+      "kb": 2514.6,
+      "ext": "CSV.GZ"
+    },
+    {
+      "file": "distrital_resumen_ultimo_corte.csv",
+      "href": "data/distrital_resumen_ultimo_corte.csv",
+      "kb": 48.2,
+      "ext": "CSV"
+    }
+  ],
+  "producto04_serie_semanal_post_apagon": [
+    {
+      "file": "README.md",
+      "href": "data/productos/producto04_serie_semanal_post_apagon/README.md",
+      "kb": 1.2,
+      "ext": "MD"
+    },
+    {
+      "file": "hospitalizacion_pediatrica_hnn.csv",
+      "href": "data/hospitalizacion_pediatrica_hnn.csv",
+      "kb": 38.5,
+      "ext": "CSV"
+    },
+    {
+      "file": "semanal_covid19_cr.csv",
+      "href": "data/semanal_covid19_cr.csv",
+      "kb": 23.6,
+      "ext": "CSV"
+    }
+  ],
+  "producto05_olas_pandemicas": [
+    {
+      "file": "README.md",
+      "href": "data/productos/producto05_olas_pandemicas/README.md",
+      "kb": 0.9,
+      "ext": "MD"
+    },
+    {
+      "file": "lineamientos_medidas.csv",
+      "href": "data/productos/producto05_olas_pandemicas/lineamientos_medidas.csv",
+      "kb": 150.6,
+      "ext": "CSV"
+    },
+    {
+      "file": "olas_diario.csv",
+      "href": "data/productos/producto05_olas_pandemicas/olas_diario.csv",
+      "kb": 37.8,
+      "ext": "CSV"
+    },
+    {
+      "file": "resumen_olas.csv",
+      "href": "data/resumen_olas.csv",
+      "kb": 0.5,
+      "ext": "CSV"
+    }
+  ],
+  "producto06_tasa_reproduccion_rt": [
+    {
+      "file": "README.md",
+      "href": "data/productos/producto06_tasa_reproduccion_rt/README.md",
+      "kb": 1.2,
+      "ext": "MD"
+    },
+    {
+      "file": "rt_cantonal_diario.csv.gz",
+      "href": "data/productos/producto06_tasa_reproduccion_rt/rt_cantonal_diario.csv.gz",
+      "kb": 313.9,
+      "ext": "CSV.GZ"
+    },
+    {
+      "file": "rt_cantonal_ultimo_corte.csv",
+      "href": "data/productos/producto06_tasa_reproduccion_rt/rt_cantonal_ultimo_corte.csv",
+      "kb": 2.3,
+      "ext": "CSV"
+    },
+    {
+      "file": "rt_hospitalario_semanal.csv",
+      "href": "data/rt_hospitalario_semanal.csv",
+      "kb": 10.0,
+      "ext": "CSV"
+    },
+    {
+      "file": "rt_nacional_diario.csv",
+      "href": "data/rt_nacional_diario.csv",
+      "kb": 39.0,
+      "ext": "CSV"
+    }
+  ],
+  "producto07_vacunacion_covid": [
+    {
+      "file": "README.md",
+      "href": "data/productos/producto07_vacunacion_covid/README.md",
+      "kb": 0.9,
+      "ext": "MD"
+    },
+    {
+      "file": "vacunacion_semanal_grupos_edad.csv",
+      "href": "data/productos/producto07_vacunacion_covid/vacunacion_semanal_grupos_edad.csv",
+      "kb": 11.8,
+      "ext": "CSV"
+    },
+    {
+      "file": "vacunacion_semanal_total.csv",
+      "href": "data/vacunacion_semanal_total.csv",
+      "kb": 7.1,
+      "ext": "CSV"
+    }
+  ],
+  "producto08_indice_riesgo_sociosanitario": [
+    {
+      "file": "README.md",
+      "href": "data/productos/producto08_indice_riesgo_sociosanitario/README.md",
+      "kb": 0.9,
+      "ext": "MD"
+    },
+    {
+      "file": "factores_riesgo_territorial_distrital.csv",
+      "href": "data/factores_riesgo_territorial_distrital.csv",
+      "kb": 114.5,
+      "ext": "CSV"
+    },
+    {
+      "file": "indice_sociosanitario_cantonal.csv",
+      "href": "data/productos/producto08_indice_riesgo_sociosanitario/indice_sociosanitario_cantonal.csv",
+      "kb": 1091.5,
+      "ext": "CSV"
+    },
+    {
+      "file": "indice_sociosanitario_distrital.csv",
+      "href": "data/productos/producto08_indice_riesgo_sociosanitario/indice_sociosanitario_distrital.csv",
+      "kb": 6101.3,
+      "ext": "CSV"
+    }
+  ],
+  "producto09_vigilancia_respiratoria_irag_etis": [
+    {
+      "file": "README.md",
+      "href": "data/productos/producto09_vigilancia_respiratoria_irag_etis/README.md",
+      "kb": 1.3,
+      "ext": "MD"
+    },
+    {
+      "file": "ccss_egresos_irag_2019_resumen.csv",
+      "href": "data/productos/producto09_vigilancia_respiratoria_irag_etis/ccss_egresos_irag_2019_resumen.csv",
+      "kb": 5.4,
+      "ext": "CSV"
+    },
+    {
+      "file": "etis_iras_anual_provincia_2015_2020.csv",
+      "href": "data/productos/producto09_vigilancia_respiratoria_irag_etis/etis_iras_anual_provincia_2015_2020.csv",
+      "kb": 4.4,
+      "ext": "CSV"
+    },
+    {
+      "file": "etis_iras_semanal_nacional_2015_2020.csv",
+      "href": "data/etis_iras_semanal_nacional_2015_2020.csv",
+      "kb": 31.6,
+      "ext": "CSV"
+    },
+    {
+      "file": "irag_semanal_nacional_2018_2020.csv",
+      "href": "data/irag_semanal_nacional_2018_2020.csv",
+      "kb": 2.9,
+      "ext": "CSV"
+    },
+    {
+      "file": "irag_semanal_provincia_2018_2020.csv",
+      "href": "data/productos/producto09_vigilancia_respiratoria_irag_etis/irag_semanal_provincia_2018_2020.csv",
+      "kb": 22.0,
+      "ext": "CSV"
+    }
+  ],
+  "producto10_medidas_sanitarias_movilidad_escenarios": [
+    {
+      "file": "README.md",
+      "href": "data/productos/producto10_medidas_sanitarias_movilidad_escenarios/README.md",
+      "kb": 1.2,
+      "ext": "MD"
+    },
+    {
+      "file": "cronologia_medidas_sanitarias_2020_2021.csv",
+      "href": "data/productos/producto10_medidas_sanitarias_movilidad_escenarios/cronologia_medidas_sanitarias_2020_2021.csv",
+      "kb": 187.6,
+      "ext": "CSV"
+    },
+    {
+      "file": "escenarios_contrafactuales_medidas_jul2020.csv",
+      "href": "data/escenarios_contrafactuales_medidas_jul2020.csv",
+      "kb": 16.2,
+      "ext": "CSV"
+    },
+    {
+      "file": "movilidad_diaria_facebook_incae_2020_2021.csv",
+      "href": "data/productos/producto10_medidas_sanitarias_movilidad_escenarios/movilidad_diaria_facebook_incae_2020_2021.csv",
+      "kb": 11.3,
+      "ext": "CSV"
+    },
+    {
+      "file": "movilidad_diaria_google_2021.csv",
+      "href": "data/movilidad_diaria_google_2021.csv",
+      "kb": 4.0,
+      "ext": "CSV"
+    }
+  ],
+  "producto11_cortes_diarios_minsa_auditoria": [
+    {
+      "file": "README.md",
+      "href": "data/productos/producto11_cortes_diarios_minsa_auditoria/README.md",
+      "kb": 1.0,
+      "ext": "MD"
+    },
+    {
+      "file": "auditoria_cortes_diarios_minsa.csv",
+      "href": "data/productos/producto11_cortes_diarios_minsa_auditoria/auditoria_cortes_diarios_minsa.csv",
+      "kb": 125.8,
+      "ext": "CSV"
+    },
+    {
+      "file": "resumen_cobertura_cortes_minsa.csv",
+      "href": "data/resumen_cobertura_cortes_minsa.csv",
+      "kb": 0.3,
+      "ext": "CSV"
+    }
+  ],
+  "producto12_clima_imn_y_educacion_mep": [
+    {
+      "file": "README.md",
+      "href": "data/productos/producto12_clima_imn_y_educacion_mep/README.md",
+      "kb": 1.3,
+      "ext": "MD"
+    },
+    {
+      "file": "clima_imn_diario_estaciones.csv",
+      "href": "data/productos/producto12_clima_imn_y_educacion_mep/clima_imn_diario_estaciones.csv",
+      "kb": 1077.9,
+      "ext": "CSV"
+    },
+    {
+      "file": "clima_imn_resumen_estaciones.csv",
+      "href": "data/clima_imn_resumen_estaciones.csv",
+      "kb": 3.8,
+      "ext": "CSV"
+    },
+    {
+      "file": "mep_casos_semanales_por_dre_2021.csv",
+      "href": "data/mep_casos_semanales_por_dre_2021.csv",
+      "kb": 1.2,
+      "ext": "CSV"
+    },
+    {
+      "file": "mep_centros_educativos_resumen_dre_canton.csv",
+      "href": "data/productos/producto12_clima_imn_y_educacion_mep/mep_centros_educativos_resumen_dre_canton.csv",
+      "kb": 25.5,
+      "ext": "CSV"
+    }
+  ],
+  "producto13_encuestas_nacionales_covid_2022": [
+    {
+      "file": "Actualidades_2021_anonimizada.csv",
+      "href": "data/productos/producto13_encuestas_nacionales_covid_2022/Actualidades_2021_anonimizada.csv",
+      "kb": 2296.9,
+      "ext": "CSV"
+    },
+    {
+      "file": "Encuesta_Impacto_COVID19_PYMES_MEIC_Abr2020_anonimizada.csv",
+      "href": "data/productos/producto13_encuestas_nacionales_covid_2022/Encuesta_Impacto_COVID19_PYMES_MEIC_Abr2020_anonimizada.csv",
+      "kb": 3673.5,
+      "ext": "CSV"
+    },
+    {
+      "file": "Encuesta_Uso_Mascarillas_Jun2022_anonimizada.csv",
+      "href": "data/productos/producto13_encuestas_nacionales_covid_2022/Encuesta_Uso_Mascarillas_Jun2022_anonimizada.csv",
+      "kb": 315.5,
+      "ext": "CSV"
+    },
+    {
+      "file": "II_Encuesta_Nacional_COVID19_Oct2022_anonimizada.csv",
+      "href": "data/productos/producto13_encuestas_nacionales_covid_2022/II_Encuesta_Nacional_COVID19_Oct2022_anonimizada.csv",
+      "kb": 510.8,
+      "ext": "CSV"
+    },
+    {
+      "file": "README.md",
+      "href": "data/productos/producto13_encuestas_nacionales_covid_2022/README.md",
+      "kb": 1.7,
+      "ext": "MD"
+    },
+    {
+      "file": "diccionario_Actualidades_2021.csv",
+      "href": "data/productos/producto13_encuestas_nacionales_covid_2022/diccionario_Actualidades_2021.csv",
+      "kb": 10.6,
+      "ext": "CSV"
+    },
+    {
+      "file": "diccionario_Encuesta_Impacto_COVID19_PYMES_MEIC.csv",
+      "href": "data/productos/producto13_encuestas_nacionales_covid_2022/diccionario_Encuesta_Impacto_COVID19_PYMES_MEIC.csv",
+      "kb": 11.5,
+      "ext": "CSV"
+    },
+    {
+      "file": "diccionario_Encuesta_Uso_Mascarillas_Jun2022.csv",
+      "href": "data/productos/producto13_encuestas_nacionales_covid_2022/diccionario_Encuesta_Uso_Mascarillas_Jun2022.csv",
+      "kb": 6.7,
+      "ext": "CSV"
+    },
+    {
+      "file": "diccionario_II_Encuesta_Nacional_COVID19_Oct2022.csv",
+      "href": "data/productos/producto13_encuestas_nacionales_covid_2022/diccionario_II_Encuesta_Nacional_COVID19_Oct2022.csv",
+      "kb": 14.1,
+      "ext": "CSV"
+    },
+    {
+      "file": "encuestas_resumen_interactivo.json",
+      "href": "data/encuestas_resumen_interactivo.json",
+      "kb": 238.0,
+      "ext": "JSON"
+    }
+  ],
+  "producto14_impacto_economico_meic_y_avpp": [
+    {
+      "file": "README.md",
+      "href": "data/productos/producto14_impacto_economico_meic_y_avpp/README.md",
+      "kb": 1.1,
+      "ext": "MD"
+    },
+    {
+      "file": "avpp_cantonal_2020_2021.csv",
+      "href": "data/avpp_cantonal_2020_2021.csv",
+      "kb": 16.2,
+      "ext": "CSV"
+    },
+    {
+      "file": "avpp_nacional_resumen.csv",
+      "href": "data/productos/producto14_impacto_economico_meic_y_avpp/avpp_nacional_resumen.csv",
+      "kb": 0.2,
+      "ext": "CSV"
+    },
+    {
+      "file": "bccr_meic_actividades_ciiu_canton.csv",
+      "href": "data/productos/producto14_impacto_economico_meic_y_avpp/bccr_meic_actividades_ciiu_canton.csv",
+      "kb": 1374.4,
+      "ext": "CSV"
+    },
+    {
+      "file": "indicadores_macro_afectacion_economica.csv",
+      "href": "data/productos/producto14_impacto_economico_meic_y_avpp/indicadores_macro_afectacion_economica.csv",
+      "kb": 2.3,
+      "ext": "CSV"
+    }
+  ],
+  "producto15_cartografia_wgs84": [
+    {
+      "file": "README.md",
+      "href": "data/productos/producto15_cartografia_wgs84/README.md",
+      "kb": 1.1,
+      "ext": "MD"
+    },
+    {
+      "file": "cantones_covid_resumen.geojson",
+      "href": "data/cantones_covid_resumen.geojson",
+      "kb": 308.0,
+      "ext": "GEOJSON"
+    },
+    {
+      "file": "cantones_cr_wgs84.geojson",
+      "href": "data/productos/producto15_cartografia_wgs84/cantones_cr_wgs84.geojson",
+      "kb": 285.5,
+      "ext": "GEOJSON"
+    },
+    {
+      "file": "distritos_covid_resumen.geojson",
+      "href": "data/distritos_covid_resumen.geojson",
+      "kb": 961.7,
+      "ext": "GEOJSON"
+    },
+    {
+      "file": "distritos_cr_wgs84.geojson",
+      "href": "data/productos/producto15_cartografia_wgs84/distritos_cr_wgs84.geojson",
+      "kb": 808.4,
+      "ext": "GEOJSON"
+    }
+  ],
+  "producto16_opinion_publica_redes_agregado": [
+    {
+      "file": "README.md",
+      "href": "data/productos/producto16_opinion_publica_redes_agregado/README.md",
+      "kb": 1.3,
+      "ext": "MD"
+    },
+    {
+      "file": "redes_facebook_agregado_tematico.csv",
+      "href": "data/productos/producto16_opinion_publica_redes_agregado/redes_facebook_agregado_tematico.csv",
+      "kb": 0.3,
+      "ext": "CSV"
+    },
+    {
+      "file": "redes_resumen_consolidado.csv",
+      "href": "data/redes_resumen_consolidado.csv",
+      "kb": 0.4,
+      "ext": "CSV"
+    },
+    {
+      "file": "redes_twitter_agregado_diario.csv",
+      "href": "data/productos/producto16_opinion_publica_redes_agregado/redes_twitter_agregado_diario.csv",
+      "kb": 0.3,
+      "ext": "CSV"
+    }
+  ]
+}

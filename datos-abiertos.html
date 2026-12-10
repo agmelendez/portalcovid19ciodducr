@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Productos de Datos Abiertos (Productos 01–16) – MEGAREPOSITORIO COVID-19 Costa Rica · CIOdD-UCR</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./assets/identidad-ucr/favicon.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-cbee861aece1cb524ac9671d11ba8926.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "Sin resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar en el portal"
+  }
+}</script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">COVID-19 CR</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar en el portal"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./proyecto-historia.html"> 
+<span class="menu-text">Red y Premios</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-vigilancia" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Vigilancia</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-vigilancia">    
+        <li>
+    <a class="dropdown-item" href="./vigilancia.html">
+ <span class="dropdown-text">Vigilancia Epidemiológica, Olas, Rt y Vacunación</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./pediatria-hnn-y-respiratoria.html">
+ <span class="dropdown-text">Pediatría HNN, IRAG/ETIS, Movilidad y Sectoriales</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./mapa-cantonal.html"> 
+<span class="menu-text">SIG Territorial</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./modelos-y-sistema-r.html"> 
+<span class="menu-text">Sistema R y Modelos</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-biblioteca" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Biblioteca</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-biblioteca">    
+        <li>
+    <a class="dropdown-item" href="./galeria-mapas.html">
+ <span class="dropdown-text">Galería de Mapas e Infografías Históricas (206)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./biblioteca-recursos.html">
+ <span class="dropdown-text">Presentaciones y Recursos (PPTX / Rmd / PBIX)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./hemeroteca-informes.html">
+ <span class="dropdown-text">Hemeroteca de Informes PDF (543)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./videoteca-eventos.html">
+ <span class="dropdown-text">Videoteca de Eventos y Congresos (46)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./catalogo-buscador.html">
+ <span class="dropdown-text">Catálogo Maestro DataCite (4,901)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-datos-abiertos" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Datos Abiertos</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-datos-abiertos">    
+        <li>
+    <a class="dropdown-item" href="./datos-abiertos.html">
+ <span class="dropdown-text">Catálogo de 16 Productos de Datos (01–16)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./encuestas-y-minsa.html">
+ <span class="dropdown-text">Explorador de 4 Encuestas y Tablas MINSA (k ≥ 5)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-glosario" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Glosario</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-glosario">    
+        <li>
+    <a class="dropdown-item" href="./glosario.html">
+ <span class="dropdown-text">Glosario, Privacidad y Ciberseguridad</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./accesibilidad.html">
+ <span class="dropdown-text">Declaración de Accesibilidad (WCAG 2.2 AA)</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#exploradores-interactivos-destacados-fase-3" id="toc-exploradores-interactivos-destacados-fase-3" class="nav-link active" data-scroll-target="#exploradores-interactivos-destacados-fase-3">Exploradores interactivos destacados (Fase 3)</a></li>
+  <li><a href="#catálogo-completo-de-16-productos-numerados-producto01producto16" id="toc-catálogo-completo-de-16-productos-numerados-producto01producto16" class="nav-link" data-scroll-target="#catálogo-completo-de-16-productos-numerados-producto01producto16">1. Catálogo completo de 16 productos numerados (<code>producto01</code>–<code>producto16</code>)</a></li>
+  <li><a href="#encuestas-y-minsa" id="toc-encuestas-y-minsa" class="nav-link" data-scroll-target="#encuestas-y-minsa">2. Tablas estadísticas MINSA con <i>k</i>-anonimato (<i>k</i> ≥ 5) y encuestas anonimizadas</a></li>
+  <li><a href="#metadatos-legibles-por-máquina-capa-2-fair-fair4rs" id="toc-metadatos-legibles-por-máquina-capa-2-fair-fair4rs" class="nav-link" data-scroll-target="#metadatos-legibles-por-máquina-capa-2-fair-fair4rs">3. Metadatos legibles por máquina (Capa 2 · FAIR &amp; FAIR4RS)</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content">
+<div class="skip-links">
+  <a class="skip-link" href="#quarto-document-content">Saltar al contenido principal</a>
+  <a class="skip-link" id="skip-to-a11y" href="#ucr-a11y-fab">Abrir opciones de accesibilidad</a>
+</div>
+
+<header class="cintillo-ucr" role="banner" aria-label="Cintillo institucional oficial Universidad de Costa Rica">
+  <img class="cintillo-supergrafico" src="assets/identidad-ucr/supergrafico-blanco.png" alt="" aria-hidden="true">
+  <div class="cintillo-ucr-inner">
+    <a class="ucr-firma-link" href="https://www.ucr.ac.cr/" target="_blank" rel="noopener noreferrer" aria-label="Universidad de Costa Rica — Portal institucional (abre en nueva ventana)">
+      <img class="ucr-firma-desktop" src="assets/identidad-ucr/firma-horizontal-una-linea-reverso.svg" alt="Universidad de Costa Rica">
+      <img class="ucr-firma-mobile" src="assets/identidad-ucr/firma-horizontal-dos-lineas-reverso.svg" alt="Universidad de Costa Rica">
+    </a>
+    <div class="ucr-identificador-compuesto" aria-label="Unidad académica responsable: Centro de Investigación Observatorio del Desarrollo">
+      <span class="ucr-id-acronimo">CIOdD</span>
+      <span class="ucr-id-nombre">
+        <span class="ucr-id-generica">Centro de Investigación</span>
+        <span class="ucr-id-resalte">Observatorio del Desarrollo</span>
+      </span>
+    </div>
+  </div>
+</header>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DataCatalog",
+  "name": "MEGAREPOSITORIO COVID-19 Costa Rica (CIOdD-UCR)",
+  "description": "Portal de Memoria Científica, Datos Abiertos y Vigilancia Retrospectiva de la pandemia de COVID-19 en Costa Rica (2020-2024), producido por el Centro de Investigación Observatorio del Desarrollo de la Universidad de Costa Rica.",
+  "inLanguage": "es-CR",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Centro de Investigación Observatorio del Desarrollo (CIOdD), Universidad de Costa Rica",
+    "url": "https://odd.ucr.ac.cr/"
+  },
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Costa Rica"
+  },
+  "temporalCoverage": "2020-03-06/2024-08-30",
+  "keywords": ["COVID-19", "Costa Rica", "Epidemiología", "Datos Abiertos", "Rt", "Vacunación", "UCR", "CIOdD"]
+}
+</script>
+<script src="assets/ucr-urls.js"></script>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Productos de Datos Abiertos (Productos 01–16)</h1>
+<p class="subtitle lead">Catálogo completo estandarizado (MinCiencia / Frictionless DataPackage · DataCite 4.5) · Licencia CC BY 4.0</p>
+</div>
+
+
+
+<div class="quarto-title-meta column-page-left">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="banner-historico">
+<p><strong>Arquitectura de datos abiertos reproducibles (Fase 2 + Fase 3 completadas):</strong> Los <strong>16 productos numerados</strong> se generan de forma determinista mediante los pipelines abiertos en R (<code>01_etl_mvp_productos_01_08_y_15.R</code> y <code>05_etl_fase3_productos_09_14_y_16.R</code>, licencia <strong>GNU GPL-3.0</strong>), con codificación UTF-8, nombres de columna estandarizados en <code>snake_case</code>, pruebas automatizadas de integridad, saneamiento anti-inyección CSV y metadatos <strong>Frictionless DataPackage</strong> + <strong>DataCite 4.5</strong>.</p>
+</div>
+<section id="exploradores-interactivos-destacados-fase-3" class="level2">
+<h2 class="anchored" data-anchor-id="exploradores-interactivos-destacados-fase-3">Exploradores interactivos destacados (Fase 3)</h2>
+<div class="cards-grid" style="margin-bottom: 1.5rem;">
+<div class="portal-card">
+<div>
+<span class="badge-estado badge-kanon">Nuevo · Fase 3</span>
+<h3 class="anchored">
+Explorador de 4 Encuestas y Tablas MINSA (k ≥ 5)
+</h3>
+<p>
+Consulte distribuciones, cruces demográficos, módulo COVID Prolongado y las 4 tablas MINSA anonimizadas bajo Ley N.º 8968.
+</p>
+</div>
+<p><a class="btn-ucr" href="encuestas-y-minsa.html">Abrir explorador interactivo</a></p>
+</div>
+<div class="portal-card">
+<div>
+<span class="badge-estado badge-vigente">Nuevo · Fase 3</span>
+<h3 class="anchored">
+Pediatría HNN, IRAG/ETIS, Movilidad y AVPP
+</h3>
+<p>
+Tableros interactivos del Hospital Nacional de Niños (HNN), curvas IRAG 2018–2020, escenarios con/sin medidas, IMN, MEP y AVPP.
+</p>
+</div>
+<p><a class="btn-ucr" href="pediatria-hnn-y-respiratoria.html">Abrir módulo sectorial y HNN</a></p>
+</div>
+<div class="portal-card">
+<div>
+<span class="badge-estado badge-archived">Nuevo · Fase 3</span>
+<h3 class="anchored">
+Galería Histórica de Mapas e Infografías (206)
+</h3>
+<p>
+Recorra los 12 cortes cronológicos de Corredores Distritales, Índice de Riesgo, morbimortalidad e infografías históricas.
+</p>
+</div>
+<p><a class="btn-ucr" href="galeria-mapas.html">Explorar galería curada</a></p>
+</div>
+</div>
+</section>
+<section id="catálogo-completo-de-16-productos-numerados-producto01producto16" class="level2">
+<h2 class="anchored" data-anchor-id="catálogo-completo-de-16-productos-numerados-producto01producto16">1. Catálogo completo de 16 productos numerados (<code>producto01</code>–<code>producto16</code>)</h2>
+<div class="cards-grid">
+<div class="portal-card"><div><span class="badge-estado badge-archived">archived</span> <span class="badge-estado badge-licencia">CC-BY-4.0</span> <span class="badge-estado badge-licencia">181.4 KB</span><h3 class="anchored">Producto 01: Serie Nacional Diaria COVID-19 Costa Rica (2020–2022)</h3><p><strong>Identificador:</strong> <code>producto01_serie_nacional_diaria</code><br><strong>Eje:</strong> Eje 1 · Vigilancia y Escenarios Epidemiológicos<br><strong>Cobertura temporal:</strong> 2020-03-06/2022-05-30<br><strong>Archivos en repositorio:</strong> <code>bitacora_ajustes_metodologicos.csv, diccionario_314_variables_original.csv, nacional_diario.csv</code></p></div><div><a class="btn-ucr-sec" href="data/nacional_diario.csv" download="">Descargar archivo principal (CSV)</a><details style="margin-top:0.65rem;"><summary style="cursor:pointer;font-weight:700;color:#004488;font-size:0.88rem;">Ver todos los archivos descargables (4)</summary><ul style="margin:0.45rem 0 0 1.1rem;padding:0;font-size:0.84rem;"><li><a href="data/productos/producto01_serie_nacional_diaria/README.md" download="">README.md</a> <span style="color:#4A4A4A;font-size:0.82rem;">(MD · 1.2 KB)</span></li><li><a href="data/productos/producto01_serie_nacional_diaria/bitacora_ajustes_metodologicos.csv" download="">bitacora_ajustes_metodologicos.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 27.3 KB)</span></li><li><a href="data/productos/producto01_serie_nacional_diaria/diccionario_314_variables_original.csv" download="">diccionario_314_variables_original.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 26.2 KB)</span></li><li><a href="data/nacional_diario.csv" download="">nacional_diario.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 128.4 KB)</span></li></ul></details></div></div>
+<div class="portal-card"><div><span class="badge-estado badge-archived">archived</span> <span class="badge-estado badge-licencia">CC-BY-4.0</span> <span class="badge-estado badge-licencia">4451.2 KB</span><h3 class="anchored">Producto 02: Serie Cantonal Diaria y Resumen (82 Cantones)</h3><p><strong>Identificador:</strong> <code>producto02_serie_cantonal_diaria</code><br><strong>Eje:</strong> Eje 2 · Dinámica Espacial y Territorial<br><strong>Cobertura temporal:</strong> 2020-03-15/2022-05-30<br><strong>Archivos en repositorio:</strong> <code>cantonal_diario.csv, cantonal_resumen_ultimo_corte.csv</code></p></div><div><a class="btn-ucr-sec" href="data/cantonal_resumen_ultimo_corte.csv" download="">Descargar archivo principal (CSV)</a><details style="margin-top:0.65rem;"><summary style="cursor:pointer;font-weight:700;color:#004488;font-size:0.88rem;">Ver todos los archivos descargables (3)</summary><ul style="margin:0.45rem 0 0 1.1rem;padding:0;font-size:0.84rem;"><li><a href="data/productos/producto02_serie_cantonal_diaria/README.md" download="">README.md</a> <span style="color:#4A4A4A;font-size:0.82rem;">(MD · 1.1 KB)</span></li><li><a href="data/productos/producto02_serie_cantonal_diaria/cantonal_diario.csv" download="">cantonal_diario.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 4504.8 KB)</span></li><li><a href="data/cantonal_resumen_ultimo_corte.csv" download="">cantonal_resumen_ultimo_corte.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 9.6 KB)</span></li></ul></details></div></div>
+<div class="portal-card"><div><span class="badge-estado badge-archived">archived</span> <span class="badge-estado badge-licencia">CC-BY-4.0</span> <span class="badge-estado badge-licencia">2562.8 KB</span><h3 class="anchored">Producto 03: Serie Distrital Diaria y Resumen (487+ Distritos)</h3><p><strong>Identificador:</strong> <code>producto03_serie_distrital_diaria</code><br><strong>Eje:</strong> Eje 2 · Dinámica Espacial y Territorial<br><strong>Cobertura temporal:</strong> 2020-06-24/2022-05-30<br><strong>Archivos en repositorio:</strong> <code>distrital_diario_completo.csv.gz, distrital_resumen_ultimo_corte.csv</code></p></div><div><a class="btn-ucr-sec" href="data/distrital_resumen_ultimo_corte.csv" download="">Descargar archivo principal (CSV)</a><details style="margin-top:0.65rem;"><summary style="cursor:pointer;font-weight:700;color:#004488;font-size:0.88rem;">Ver todos los archivos descargables (3)</summary><ul style="margin:0.45rem 0 0 1.1rem;padding:0;font-size:0.84rem;"><li><a href="data/productos/producto03_serie_distrital_diaria/README.md" download="">README.md</a> <span style="color:#4A4A4A;font-size:0.82rem;">(MD · 1.1 KB)</span></li><li><a href="data/productos/producto03_serie_distrital_diaria/distrital_diario_completo.csv.gz" download="">distrital_diario_completo.csv.gz</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV.GZ · 2514.6 KB)</span></li><li><a href="data/distrital_resumen_ultimo_corte.csv" download="">distrital_resumen_ultimo_corte.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 48.2 KB)</span></li></ul></details></div></div>
+<div class="portal-card"><div><span class="badge-estado badge-postapagon">post-apagon</span> <span class="badge-estado badge-licencia">CC-BY-4.0</span> <span class="badge-estado badge-licencia">55.3 KB</span><h3 class="anchored">Producto 04: Serie Semanal Epidemiológica y Continuidad Post-Apagón CCSS + HNN</h3><p><strong>Identificador:</strong> <code>producto04_serie_semanal_post_apagon</code><br><strong>Eje:</strong> Eje 1 · Vigilancia y Escenarios Epidemiológicos<br><strong>Cobertura temporal:</strong> 2020-03-06/2024-09-30<br><strong>Archivos en repositorio:</strong> <code>hospitalizacion_pediatrica_hnn.csv, semanal_covid19_cr.csv</code></p></div><div><a class="btn-ucr-sec" href="data/semanal_covid19_cr.csv" download="">Descargar archivo principal (CSV)</a><details style="margin-top:0.65rem;"><summary style="cursor:pointer;font-weight:700;color:#004488;font-size:0.88rem;">Ver todos los archivos descargables (3)</summary><ul style="margin:0.45rem 0 0 1.1rem;padding:0;font-size:0.84rem;"><li><a href="data/productos/producto04_serie_semanal_post_apagon/README.md" download="">README.md</a> <span style="color:#4A4A4A;font-size:0.82rem;">(MD · 1.2 KB)</span></li><li><a href="data/hospitalizacion_pediatrica_hnn.csv" download="">hospitalizacion_pediatrica_hnn.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 38.5 KB)</span></li><li><a href="data/semanal_covid19_cr.csv" download="">semanal_covid19_cr.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 23.6 KB)</span></li></ul></details></div></div>
+<div class="portal-card"><div><span class="badge-estado badge-archived">archived</span> <span class="badge-estado badge-licencia">CC-BY-4.0</span> <span class="badge-estado badge-licencia">187.7 KB</span><h3 class="anchored">Producto 05: Olas Pandémicas (Evento 0 a Quinta Ola) y Cronología de Lineamientos</h3><p><strong>Identificador:</strong> <code>producto05_olas_pandemicas</code><br><strong>Eje:</strong> Eje 1 · Vigilancia y Escenarios Epidemiológicos<br><strong>Cobertura temporal:</strong> 2020-03-06/2022-05-30<br><strong>Archivos en repositorio:</strong> <code>lineamientos_medidas.csv, olas_diario.csv, resumen_olas.csv</code></p></div><div><a class="btn-ucr-sec" href="data/resumen_olas.csv" download="">Descargar archivo principal (CSV)</a><details style="margin-top:0.65rem;"><summary style="cursor:pointer;font-weight:700;color:#004488;font-size:0.88rem;">Ver todos los archivos descargables (4)</summary><ul style="margin:0.45rem 0 0 1.1rem;padding:0;font-size:0.84rem;"><li><a href="data/productos/producto05_olas_pandemicas/README.md" download="">README.md</a> <span style="color:#4A4A4A;font-size:0.82rem;">(MD · 0.9 KB)</span></li><li><a href="data/productos/producto05_olas_pandemicas/lineamientos_medidas.csv" download="">lineamientos_medidas.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 150.6 KB)</span></li><li><a href="data/productos/producto05_olas_pandemicas/olas_diario.csv" download="">olas_diario.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 37.8 KB)</span></li><li><a href="data/resumen_olas.csv" download="">resumen_olas.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 0.5 KB)</span></li></ul></details></div></div>
+<div class="portal-card"><div><span class="badge-estado badge-archived">archived</span> <span class="badge-estado badge-licencia">CC-BY-4.0</span> <span class="badge-estado badge-licencia">365.2 KB</span><h3 class="anchored">Producto 06: Tasa de Reproducción Efectiva (Rt) Nacional, Cantonal y Hospitalaria</h3><p><strong>Identificador:</strong> <code>producto06_tasa_reproduccion_rt</code><br><strong>Eje:</strong> Eje 1 · Vigilancia y Escenarios Epidemiológicos<br><strong>Cobertura temporal:</strong> 2020-03-13/2022-09-23<br><strong>Archivos en repositorio:</strong> <code>rt_cantonal_diario.csv.gz, rt_cantonal_ultimo_corte.csv, rt_hospitalario_semanal.csv, rt_nacional_diario.csv</code></p></div><div><a class="btn-ucr-sec" href="data/rt_nacional_diario.csv" download="">Descargar archivo principal (CSV)</a><details style="margin-top:0.65rem;"><summary style="cursor:pointer;font-weight:700;color:#004488;font-size:0.88rem;">Ver todos los archivos descargables (5)</summary><ul style="margin:0.45rem 0 0 1.1rem;padding:0;font-size:0.84rem;"><li><a href="data/productos/producto06_tasa_reproduccion_rt/README.md" download="">README.md</a> <span style="color:#4A4A4A;font-size:0.82rem;">(MD · 1.2 KB)</span></li><li><a href="data/productos/producto06_tasa_reproduccion_rt/rt_cantonal_diario.csv.gz" download="">rt_cantonal_diario.csv.gz</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV.GZ · 313.9 KB)</span></li><li><a href="data/productos/producto06_tasa_reproduccion_rt/rt_cantonal_ultimo_corte.csv" download="">rt_cantonal_ultimo_corte.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 2.3 KB)</span></li><li><a href="data/rt_hospitalario_semanal.csv" download="">rt_hospitalario_semanal.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 10 KB)</span></li><li><a href="data/rt_nacional_diario.csv" download="">rt_nacional_diario.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 39 KB)</span></li></ul></details></div></div>
+<div class="portal-card"><div><span class="badge-estado badge-archived">archived</span> <span class="badge-estado badge-licencia">CC-BY-4.0</span> <span class="badge-estado badge-licencia">18.7 KB</span><h3 class="anchored">Producto 07: Avance Semanal de Vacunación COVID-19 (1ra a 4ta Dosis por Edad)</h3><p><strong>Identificador:</strong> <code>producto07_vacunacion_covid</code><br><strong>Eje:</strong> Eje 3 · Vacunación, Mortalidad y Respuesta Sanitaria<br><strong>Cobertura temporal:</strong> 2020-12-24/2022-09-12<br><strong>Archivos en repositorio:</strong> <code>vacunacion_semanal_grupos_edad.csv, vacunacion_semanal_total.csv</code></p></div><div><a class="btn-ucr-sec" href="data/vacunacion_semanal_total.csv" download="">Descargar archivo principal (CSV)</a><details style="margin-top:0.65rem;"><summary style="cursor:pointer;font-weight:700;color:#004488;font-size:0.88rem;">Ver todos los archivos descargables (3)</summary><ul style="margin:0.45rem 0 0 1.1rem;padding:0;font-size:0.84rem;"><li><a href="data/productos/producto07_vacunacion_covid/README.md" download="">README.md</a> <span style="color:#4A4A4A;font-size:0.82rem;">(MD · 0.9 KB)</span></li><li><a href="data/productos/producto07_vacunacion_covid/vacunacion_semanal_grupos_edad.csv" download="">vacunacion_semanal_grupos_edad.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 11.8 KB)</span></li><li><a href="data/vacunacion_semanal_total.csv" download="">vacunacion_semanal_total.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 7.1 KB)</span></li></ul></details></div></div>
+<div class="portal-card"><div><span class="badge-estado badge-archived">archived</span> <span class="badge-estado badge-licencia">CC-BY-4.0</span> <span class="badge-estado badge-licencia">7261.9 KB</span><h3 class="anchored">Producto 08: Índice Sociosanitario y Factores de Riesgo Territorial</h3><p><strong>Identificador:</strong> <code>producto08_indice_riesgo_sociosanitario</code><br><strong>Eje:</strong> Eje 2 · Dinámica Espacial y Territorial<br><strong>Cobertura temporal:</strong> 2020-07-01/2022-06-15<br><strong>Archivos en repositorio:</strong> <code>factores_riesgo_territorial_distrital.csv, indice_sociosanitario_cantonal.csv, indice_sociosanitario_distrital.csv</code></p></div><div><a class="btn-ucr-sec" href="data/factores_riesgo_territorial_distrital.csv" download="">Descargar archivo principal (CSV)</a><details style="margin-top:0.65rem;"><summary style="cursor:pointer;font-weight:700;color:#004488;font-size:0.88rem;">Ver todos los archivos descargables (4)</summary><ul style="margin:0.45rem 0 0 1.1rem;padding:0;font-size:0.84rem;"><li><a href="data/productos/producto08_indice_riesgo_sociosanitario/README.md" download="">README.md</a> <span style="color:#4A4A4A;font-size:0.82rem;">(MD · 0.9 KB)</span></li><li><a href="data/factores_riesgo_territorial_distrital.csv" download="">factores_riesgo_territorial_distrital.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 114.5 KB)</span></li><li><a href="data/productos/producto08_indice_riesgo_sociosanitario/indice_sociosanitario_cantonal.csv" download="">indice_sociosanitario_cantonal.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 1091.5 KB)</span></li><li><a href="data/productos/producto08_indice_riesgo_sociosanitario/indice_sociosanitario_distrital.csv" download="">indice_sociosanitario_distrital.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 6101.3 KB)</span></li></ul></details></div></div>
+<div class="portal-card"><div><span class="badge-estado badge-archived">archived</span> <span class="badge-estado badge-licencia">CC-BY-4.0</span> <span class="badge-estado badge-licencia">65.1 KB</span><h3 class="anchored">Producto 09: Vigilancia Respiratoria Histórica (IRAG 2018–2020 y ETIS/IRAS 2015–2020)</h3><p><strong>Identificador:</strong> <code>producto09_vigilancia_respiratoria_irag_etis</code><br><strong>Eje:</strong> Eje 3 · Vacunación, Mortalidad y Respuesta Sanitaria<br><strong>Cobertura temporal:</strong> 2015-01-01/2020-12-31<br><strong>Archivos en repositorio:</strong> <code>ccss_egresos_irag_2019_resumen.csv, etis_iras_anual_provincia_2015_2020.csv, etis_iras_semanal_nacional_2015_2020.csv, irag_semanal_nacional_2018_2020.csv, irag_semanal_provincia_2018_2020.csv</code></p></div><div><a class="btn-ucr-sec" href="data/irag_semanal_nacional_2018_2020.csv" download="">Descargar archivo principal (CSV)</a><details style="margin-top:0.65rem;"><summary style="cursor:pointer;font-weight:700;color:#004488;font-size:0.88rem;">Ver todos los archivos descargables (6)</summary><ul style="margin:0.45rem 0 0 1.1rem;padding:0;font-size:0.84rem;"><li><a href="data/productos/producto09_vigilancia_respiratoria_irag_etis/README.md" download="">README.md</a> <span style="color:#4A4A4A;font-size:0.82rem;">(MD · 1.3 KB)</span></li><li><a href="data/productos/producto09_vigilancia_respiratoria_irag_etis/ccss_egresos_irag_2019_resumen.csv" download="">ccss_egresos_irag_2019_resumen.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 5.4 KB)</span></li><li><a href="data/productos/producto09_vigilancia_respiratoria_irag_etis/etis_iras_anual_provincia_2015_2020.csv" download="">etis_iras_anual_provincia_2015_2020.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 4.4 KB)</span></li><li><a href="data/etis_iras_semanal_nacional_2015_2020.csv" download="">etis_iras_semanal_nacional_2015_2020.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 31.6 KB)</span></li><li><a href="data/irag_semanal_nacional_2018_2020.csv" download="">irag_semanal_nacional_2018_2020.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 2.9 KB)</span></li><li><a href="data/productos/producto09_vigilancia_respiratoria_irag_etis/irag_semanal_provincia_2018_2020.csv" download="">irag_semanal_provincia_2018_2020.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 22 KB)</span></li></ul></details></div></div>
+<div class="portal-card"><div><span class="badge-estado badge-archived">archived</span> <span class="badge-estado badge-licencia">CC-BY-4.0</span> <span class="badge-estado badge-licencia">218.1 KB</span><h3 class="anchored">Producto 10: Medidas Sanitarias, Movilidad (Google/INCAE) y Escenarios Contrafactuales</h3><p><strong>Identificador:</strong> <code>producto10_medidas_sanitarias_movilidad_escenarios</code><br><strong>Eje:</strong> Eje 1 · Vigilancia y Escenarios Epidemiológicos<br><strong>Cobertura temporal:</strong> 2020-03-06/2021-12-31<br><strong>Archivos en repositorio:</strong> <code>cronologia_medidas_sanitarias_2020_2021.csv, escenarios_contrafactuales_medidas_jul2020.csv, movilidad_diaria_facebook_incae_2020_2021.csv, movilidad_diaria_google_2021.csv</code></p></div><div><a class="btn-ucr-sec" href="data/movilidad_diaria_google_2021.csv" download="">Descargar archivo principal (CSV)</a><details style="margin-top:0.65rem;"><summary style="cursor:pointer;font-weight:700;color:#004488;font-size:0.88rem;">Ver todos los archivos descargables (5)</summary><ul style="margin:0.45rem 0 0 1.1rem;padding:0;font-size:0.84rem;"><li><a href="data/productos/producto10_medidas_sanitarias_movilidad_escenarios/README.md" download="">README.md</a> <span style="color:#4A4A4A;font-size:0.82rem;">(MD · 1.2 KB)</span></li><li><a href="data/productos/producto10_medidas_sanitarias_movilidad_escenarios/cronologia_medidas_sanitarias_2020_2021.csv" download="">cronologia_medidas_sanitarias_2020_2021.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 187.6 KB)</span></li><li><a href="data/escenarios_contrafactuales_medidas_jul2020.csv" download="">escenarios_contrafactuales_medidas_jul2020.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 16.2 KB)</span></li><li><a href="data/productos/producto10_medidas_sanitarias_movilidad_escenarios/movilidad_diaria_facebook_incae_2020_2021.csv" download="">movilidad_diaria_facebook_incae_2020_2021.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 11.3 KB)</span></li><li><a href="data/movilidad_diaria_google_2021.csv" download="">movilidad_diaria_google_2021.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 4 KB)</span></li></ul></details></div></div>
+<div class="portal-card"><div><span class="badge-estado badge-archived">archived</span> <span class="badge-estado badge-licencia">CC-BY-4.0</span> <span class="badge-estado badge-licencia">125.4 KB</span><h3 class="anchored">Producto 11: Auditoría de Cortes Diarios Históricos MINSA/CCSS (686 libros)</h3><p><strong>Identificador:</strong> <code>producto11_cortes_diarios_minsa_auditoria</code><br><strong>Eje:</strong> Eje 1 · Vigilancia y Escenarios Epidemiológicos<br><strong>Cobertura temporal:</strong> 2020-04-01/2022-09-12<br><strong>Archivos en repositorio:</strong> <code>auditoria_cortes_diarios_minsa.csv, resumen_cobertura_cortes_minsa.csv</code></p></div><div><a class="btn-ucr-sec" href="data/resumen_cobertura_cortes_minsa.csv" download="">Descargar archivo principal (CSV)</a><details style="margin-top:0.65rem;"><summary style="cursor:pointer;font-weight:700;color:#004488;font-size:0.88rem;">Ver todos los archivos descargables (3)</summary><ul style="margin:0.45rem 0 0 1.1rem;padding:0;font-size:0.84rem;"><li><a href="data/productos/producto11_cortes_diarios_minsa_auditoria/README.md" download="">README.md</a> <span style="color:#4A4A4A;font-size:0.82rem;">(MD · 1 KB)</span></li><li><a href="data/productos/producto11_cortes_diarios_minsa_auditoria/auditoria_cortes_diarios_minsa.csv" download="">auditoria_cortes_diarios_minsa.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 125.8 KB)</span></li><li><a href="data/resumen_cobertura_cortes_minsa.csv" download="">resumen_cobertura_cortes_minsa.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 0.3 KB)</span></li></ul></details></div></div>
+<div class="portal-card"><div><span class="badge-estado badge-archived">archived</span> <span class="badge-estado badge-licencia">CC-BY-4.0</span> <span class="badge-estado badge-licencia">1097.9 KB</span><h3 class="anchored">Producto 12: Clima Diario IMN (28 Estaciones) y Vigilancia Escolar MEP por DRE</h3><p><strong>Identificador:</strong> <code>producto12_clima_imn_y_educacion_mep</code><br><strong>Eje:</strong> Eje 4 · Impactos Socioeconómicos, Demográficos y Percepción<br><strong>Cobertura temporal:</strong> 2020-01-01/2021-05-20<br><strong>Archivos en repositorio:</strong> <code>clima_imn_diario_estaciones.csv, clima_imn_resumen_estaciones.csv, mep_casos_semanales_por_dre_2021.csv, mep_centros_educativos_resumen_dre_canton.csv</code></p></div><div><a class="btn-ucr-sec" href="data/clima_imn_resumen_estaciones.csv" download="">Descargar archivo principal (CSV)</a><details style="margin-top:0.65rem;"><summary style="cursor:pointer;font-weight:700;color:#004488;font-size:0.88rem;">Ver todos los archivos descargables (5)</summary><ul style="margin:0.45rem 0 0 1.1rem;padding:0;font-size:0.84rem;"><li><a href="data/productos/producto12_clima_imn_y_educacion_mep/README.md" download="">README.md</a> <span style="color:#4A4A4A;font-size:0.82rem;">(MD · 1.3 KB)</span></li><li><a href="data/productos/producto12_clima_imn_y_educacion_mep/clima_imn_diario_estaciones.csv" download="">clima_imn_diario_estaciones.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 1077.9 KB)</span></li><li><a href="data/clima_imn_resumen_estaciones.csv" download="">clima_imn_resumen_estaciones.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 3.8 KB)</span></li><li><a href="data/mep_casos_semanales_por_dre_2021.csv" download="">mep_casos_semanales_por_dre_2021.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 1.2 KB)</span></li><li><a href="data/productos/producto12_clima_imn_y_educacion_mep/mep_centros_educativos_resumen_dre_canton.csv" download="">mep_centros_educativos_resumen_dre_canton.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 25.5 KB)</span></li></ul></details></div></div>
+<div class="portal-card"><div><span class="badge-estado badge-archived">archived</span> <span class="badge-estado badge-licencia">CC-BY-4.0</span> <span class="badge-estado badge-licencia">7071.5 KB</span><h3 class="anchored">Producto 13: Cuatro Encuestas Nacionales COVID-19, Mascarillas y PYMES (Anonimizadas Ley 8968)</h3><p><strong>Identificador:</strong> <code>producto13_encuestas_nacionales_covid_2022</code><br><strong>Eje:</strong> Eje 4 · Impactos Socioeconómicos, Demográficos y Percepción<br><strong>Cobertura temporal:</strong> 2020-04-01/2022-10-31<br><strong>Archivos en repositorio:</strong> <code>Actualidades_2021_anonimizada.csv, Encuesta_Impacto_COVID19_PYMES_MEIC_Abr2020_anonimizada.csv, Encuesta_Uso_Mascarillas_Jun2022_anonimizada.csv, II_Encuesta_Nacional_COVID19_Oct2022_anonimizada.csv, diccionario_Actualidades_2021.csv, diccionario_Encuesta_Impacto_COVID19_PYMES_MEIC.csv, diccionario_Encuesta_Uso_Mascarillas_Jun2022.csv, diccionario_II_Encuesta_Nacional_COVID19_Oct2022.csv, encuestas_resumen_interactivo.json</code></p></div><div><a class="btn-ucr-sec" href="data/encuestas_resumen_interactivo.json" download="">Descargar archivo principal (JSON)</a><details style="margin-top:0.65rem;"><summary style="cursor:pointer;font-weight:700;color:#004488;font-size:0.88rem;">Ver todos los archivos descargables (10)</summary><ul style="margin:0.45rem 0 0 1.1rem;padding:0;font-size:0.84rem;"><li><a href="data/productos/producto13_encuestas_nacionales_covid_2022/Actualidades_2021_anonimizada.csv" download="">Actualidades_2021_anonimizada.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 2296.9 KB)</span></li><li><a href="data/productos/producto13_encuestas_nacionales_covid_2022/Encuesta_Impacto_COVID19_PYMES_MEIC_Abr2020_anonimizada.csv" download="">Encuesta_Impacto_COVID19_PYMES_MEIC_Abr2020_anonimizada.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 3673.5 KB)</span></li><li><a href="data/productos/producto13_encuestas_nacionales_covid_2022/Encuesta_Uso_Mascarillas_Jun2022_anonimizada.csv" download="">Encuesta_Uso_Mascarillas_Jun2022_anonimizada.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 315.5 KB)</span></li><li><a href="data/productos/producto13_encuestas_nacionales_covid_2022/II_Encuesta_Nacional_COVID19_Oct2022_anonimizada.csv" download="">II_Encuesta_Nacional_COVID19_Oct2022_anonimizada.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 510.8 KB)</span></li><li><a href="data/productos/producto13_encuestas_nacionales_covid_2022/README.md" download="">README.md</a> <span style="color:#4A4A4A;font-size:0.82rem;">(MD · 1.7 KB)</span></li><li><a href="data/productos/producto13_encuestas_nacionales_covid_2022/diccionario_Actualidades_2021.csv" download="">diccionario_Actualidades_2021.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 10.6 KB)</span></li><li><a href="data/productos/producto13_encuestas_nacionales_covid_2022/diccionario_Encuesta_Impacto_COVID19_PYMES_MEIC.csv" download="">diccionario_Encuesta_Impacto_COVID19_PYMES_MEIC.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 11.5 KB)</span></li><li><a href="data/productos/producto13_encuestas_nacionales_covid_2022/diccionario_Encuesta_Uso_Mascarillas_Jun2022.csv" download="">diccionario_Encuesta_Uso_Mascarillas_Jun2022.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 6.7 KB)</span></li><li><a href="data/productos/producto13_encuestas_nacionales_covid_2022/diccionario_II_Encuesta_Nacional_COVID19_Oct2022.csv" download="">diccionario_II_Encuesta_Nacional_COVID19_Oct2022.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 14.1 KB)</span></li><li><a href="data/encuestas_resumen_interactivo.json" download="">encuestas_resumen_interactivo.json</a> <span style="color:#4A4A4A;font-size:0.82rem;">(JSON · 238 KB)</span></li></ul></details></div></div>
+<div class="portal-card"><div><span class="badge-estado badge-archived">archived</span> <span class="badge-estado badge-licencia">CC-BY-4.0</span> <span class="badge-estado badge-licencia">1383 KB</span><h3 class="anchored">Producto 14: Impacto Económico Sectorial (BCCR/MEIC) y AVPP Cantonal/Nacional</h3><p><strong>Identificador:</strong> <code>producto14_impacto_economico_meic_y_avpp</code><br><strong>Eje:</strong> Eje 4 · Impactos Socioeconómicos, Demográficos y Percepción<br><strong>Cobertura temporal:</strong> 2020-01-01/2021-12-31<br><strong>Archivos en repositorio:</strong> <code>avpp_cantonal_2020_2021.csv, avpp_nacional_resumen.csv, bccr_meic_actividades_ciiu_canton.csv, indicadores_macro_afectacion_economica.csv</code></p></div><div><a class="btn-ucr-sec" href="data/avpp_cantonal_2020_2021.csv" download="">Descargar archivo principal (CSV)</a><details style="margin-top:0.65rem;"><summary style="cursor:pointer;font-weight:700;color:#004488;font-size:0.88rem;">Ver todos los archivos descargables (5)</summary><ul style="margin:0.45rem 0 0 1.1rem;padding:0;font-size:0.84rem;"><li><a href="data/productos/producto14_impacto_economico_meic_y_avpp/README.md" download="">README.md</a> <span style="color:#4A4A4A;font-size:0.82rem;">(MD · 1.1 KB)</span></li><li><a href="data/avpp_cantonal_2020_2021.csv" download="">avpp_cantonal_2020_2021.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 16.2 KB)</span></li><li><a href="data/productos/producto14_impacto_economico_meic_y_avpp/avpp_nacional_resumen.csv" download="">avpp_nacional_resumen.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 0.2 KB)</span></li><li><a href="data/productos/producto14_impacto_economico_meic_y_avpp/bccr_meic_actividades_ciiu_canton.csv" download="">bccr_meic_actividades_ciiu_canton.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 1374.4 KB)</span></li><li><a href="data/productos/producto14_impacto_economico_meic_y_avpp/indicadores_macro_afectacion_economica.csv" download="">indicadores_macro_afectacion_economica.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 2.3 KB)</span></li></ul></details></div></div>
+<div class="portal-card"><div><span class="badge-estado badge-vigente">vigente</span> <span class="badge-estado badge-licencia">CC-BY-4.0</span> <span class="badge-estado badge-licencia">2363.7 KB</span><h3 class="anchored">Producto 15: Cartografía Base Simplificada WGS84 (82 Cantones y 487 Distritos)</h3><p><strong>Identificador:</strong> <code>producto15_cartografia_wgs84</code><br><strong>Eje:</strong> Eje 2 · Dinámica Espacial y Territorial<br><strong>Cobertura temporal:</strong> 2020-2022<br><strong>Archivos en repositorio:</strong> <code>cantones_covid_resumen.geojson, cantones_cr_wgs84.geojson, distritos_covid_resumen.geojson, distritos_cr_wgs84.geojson</code></p></div><div><a class="btn-ucr-sec" href="data/cantones_covid_resumen.geojson" download="">Descargar archivo principal (GEOJSON)</a><details style="margin-top:0.65rem;"><summary style="cursor:pointer;font-weight:700;color:#004488;font-size:0.88rem;">Ver todos los archivos descargables (5)</summary><ul style="margin:0.45rem 0 0 1.1rem;padding:0;font-size:0.84rem;"><li><a href="data/productos/producto15_cartografia_wgs84/README.md" download="">README.md</a> <span style="color:#4A4A4A;font-size:0.82rem;">(MD · 1.1 KB)</span></li><li><a href="data/cantones_covid_resumen.geojson" download="">cantones_covid_resumen.geojson</a> <span style="color:#4A4A4A;font-size:0.82rem;">(GEOJSON · 308 KB)</span></li><li><a href="data/productos/producto15_cartografia_wgs84/cantones_cr_wgs84.geojson" download="">cantones_cr_wgs84.geojson</a> <span style="color:#4A4A4A;font-size:0.82rem;">(GEOJSON · 285.5 KB)</span></li><li><a href="data/distritos_covid_resumen.geojson" download="">distritos_covid_resumen.geojson</a> <span style="color:#4A4A4A;font-size:0.82rem;">(GEOJSON · 961.7 KB)</span></li><li><a href="data/productos/producto15_cartografia_wgs84/distritos_cr_wgs84.geojson" download="">distritos_cr_wgs84.geojson</a> <span style="color:#4A4A4A;font-size:0.82rem;">(GEOJSON · 808.4 KB)</span></li></ul></details></div></div>
+<div class="portal-card"><div><span class="badge-estado badge-archived">archived</span> <span class="badge-estado badge-licencia">CC-BY-4.0</span> <span class="badge-estado badge-licencia">0.9 KB</span><h3 class="anchored">Producto 16: Opinión Pública en Redes Sociales — Agregados No Nominales (Ley 8968)</h3><p><strong>Identificador:</strong> <code>producto16_opinion_publica_redes_agregado</code><br><strong>Eje:</strong> Eje 4 · Impactos Socioeconómicos, Demográficos y Percepción<br><strong>Cobertura temporal:</strong> 2020-03-01/2023-12-31<br><strong>Archivos en repositorio:</strong> <code>redes_facebook_agregado_tematico.csv, redes_resumen_consolidado.csv, redes_twitter_agregado_diario.csv</code></p></div><div><a class="btn-ucr-sec" href="data/redes_resumen_consolidado.csv" download="">Descargar archivo principal (CSV)</a><details style="margin-top:0.65rem;"><summary style="cursor:pointer;font-weight:700;color:#004488;font-size:0.88rem;">Ver todos los archivos descargables (4)</summary><ul style="margin:0.45rem 0 0 1.1rem;padding:0;font-size:0.84rem;"><li><a href="data/productos/producto16_opinion_publica_redes_agregado/README.md" download="">README.md</a> <span style="color:#4A4A4A;font-size:0.82rem;">(MD · 1.3 KB)</span></li><li><a href="data/productos/producto16_opinion_publica_redes_agregado/redes_facebook_agregado_tematico.csv" download="">redes_facebook_agregado_tematico.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 0.3 KB)</span></li><li><a href="data/redes_resumen_consolidado.csv" download="">redes_resumen_consolidado.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 0.4 KB)</span></li><li><a href="data/productos/producto16_opinion_publica_redes_agregado/redes_twitter_agregado_diario.csv" download="">redes_twitter_agregado_diario.csv</a> <span style="color:#4A4A4A;font-size:0.82rem;">(CSV · 0.3 KB)</span></li></ul></details></div></div>
+</div>
+</section>
+<section id="encuestas-y-minsa" class="level2">
+<h2 class="anchored" data-anchor-id="encuestas-y-minsa">2. Tablas estadísticas MINSA con <i>k</i>-anonimato (<i>k</i> ≥ 5) y encuestas anonimizadas</h2>
+<p>Todas estas entregas fueron auditadas por <code>00_protocolo_anonimizacion_ley8968.R</code> en estricto cumplimiento de la <strong>Ley N.º 8968 de Costa Rica</strong> (0 identificadores directos, 0 violaciones de <i>k</i>-anonimato). Puede explorarlas visualmente en el <a href="encuestas-y-minsa.html">Explorador Interactivo de Encuestas y Tablas MINSA</a> o descargar sus CSV directamente:</p>
+<div class="table-scroll">
+<table class="tabla-ucr">
+<thead>
+<tr>
+<th scope="col">
+Conjunto de datos auditado
+</th>
+<th scope="col">
+Garantía de privacidad
+</th>
+<th scope="col">
+Registros
+</th>
+<th scope="col">
+Acceso directo
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<strong>MINSA Casos por SE, Provincia, Sexo y Grupo Etario</strong>
+</td>
+<td>
+<span class="badge-estado badge-kanon">k ≥ 5 verificado (0 violaciones)</span>
+</td>
+<td>
+7,143 celdas
+</td>
+<td>
+<a href="data/minsa_k5_se_provincia.csv" download="">Descargar CSV</a> · <a href="encuestas-y-minsa.html#tablas-minsa-k5">Explorar</a>
+</td>
+</tr>
+<tr>
+<td>
+<strong>MINSA Casos por Trimestre, Cantón, Sexo y Grupo Etario</strong>
+</td>
+<td>
+<span class="badge-estado badge-kanon">k ≥ 5 verificado (0 violaciones)</span>
+</td>
+<td>
+7,496 celdas
+</td>
+<td>
+<a href="data/minsa_k5_trimestre_canton.csv" download="">Descargar CSV</a> · <a href="encuestas-y-minsa.html#tablas-minsa-k5">Explorar</a>
+</td>
+</tr>
+<tr>
+<td>
+<strong>MINSA Factores de Riesgo por Grupo Etario</strong>
+</td>
+<td>
+<span class="badge-estado badge-kanon">k ≥ 5 verificado (0 violaciones)</span>
+</td>
+<td>
+55 celdas
+</td>
+<td>
+<a href="data/minsa_k5_factores_riesgo.csv" download="">Descargar CSV</a> · <a href="encuestas-y-minsa.html#tablas-minsa-k5">Explorar</a>
+</td>
+</tr>
+<tr>
+<td>
+<strong>MINSA Estado Vacunal en Casos (2021–2022)</strong>
+</td>
+<td>
+<span class="badge-estado badge-kanon">k ≥ 5 verificado (0 violaciones)</span>
+</td>
+<td>
+73 celdas
+</td>
+<td>
+<a href="data/minsa_k5_vacunacion.csv" download="">Descargar CSV</a> · <a href="encuestas-y-minsa.html#tablas-minsa-k5">Explorar</a>
+</td>
+</tr>
+<tr>
+<td>
+<strong>Encuesta Actualidades 2021 (Módulo COVID-19)</strong>
+</td>
+<td>
+<span class="badge-estado badge-vigente">0 PII verificado (.csv + dicc.)</span>
+</td>
+<td>
+2,003 encuestas
+</td>
+<td>
+<a href="data/productos/producto13_encuestas_nacionales_covid_2022/Actualidades_2021_anonimizada.csv" download="">Descargar CSV</a> · <a href="data/productos/producto13_encuestas_nacionales_covid_2022/diccionario_Actualidades_2021.csv" download="">Diccionario</a> · <a href="encuestas-y-minsa.html#encuestas">Explorar</a>
+</td>
+</tr>
+<tr>
+<td>
+<strong>II Encuesta Nacional COVID-19 (Octubre 2022)</strong>
+</td>
+<td>
+<span class="badge-estado badge-vigente">0 PII verificado (.csv + dicc.)</span>
+</td>
+<td>
+664 encuestas
+</td>
+<td>
+<a href="data/productos/producto13_encuestas_nacionales_covid_2022/II_Encuesta_Nacional_COVID19_Oct2022_anonimizada.csv" download="">Descargar CSV</a> · <a href="data/productos/producto13_encuestas_nacionales_covid_2022/diccionario_II_Encuesta_Nacional_COVID19_Oct2022.csv" download="">Diccionario</a> · <a href="encuestas-y-minsa.html#encuestas">Explorar</a>
+</td>
+</tr>
+<tr>
+<td>
+<strong>Encuesta sobre Uso de Mascarillas (Junio 2022)</strong>
+</td>
+<td>
+<span class="badge-estado badge-vigente">0 PII verificado (.csv + dicc.)</span>
+</td>
+<td>
+498 encuestas
+</td>
+<td>
+<a href="data/productos/producto13_encuestas_nacionales_covid_2022/Encuesta_Uso_Mascarillas_Jun2022_anonimizada.csv" download="">Descargar CSV</a> · <a href="data/productos/producto13_encuestas_nacionales_covid_2022/diccionario_Encuesta_Uso_Mascarillas_Jun2022.csv" download="">Diccionario</a> · <a href="encuestas-y-minsa.html#encuestas">Explorar</a>
+</td>
+</tr>
+<tr>
+<td>
+<strong>Encuesta de Impacto COVID-19 en PYMES (MEIC, Abril 2020)</strong>
+</td>
+<td>
+<span class="badge-estado badge-vigente">0 PII verificado (.csv + dicc.)</span>
+</td>
+<td>
+2,718 empresas
+</td>
+<td>
+<a href="data/productos/producto13_encuestas_nacionales_covid_2022/Encuesta_Impacto_COVID19_PYMES_MEIC_Abr2020_anonimizada.csv" download="">Descargar CSV</a> · <a href="data/productos/producto13_encuestas_nacionales_covid_2022/diccionario_Encuesta_Impacto_COVID19_PYMES_MEIC.csv" download="">Diccionario</a> · <a href="encuestas-y-minsa.html#encuestas">Explorar</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="metadatos-legibles-por-máquina-capa-2-fair-fair4rs" class="level2">
+<h2 class="anchored" data-anchor-id="metadatos-legibles-por-máquina-capa-2-fair-fair4rs">3. Metadatos legibles por máquina (Capa 2 · FAIR &amp; FAIR4RS)</h2>
+<ul>
+<li><a href="data/datapackage.json">Descargar manifiesto Frictionless completo de los 16 productos (<code>datapackage.json</code>)</a></li>
+<li><a href="data/resumen_validacion_etl_mvp.json">Descargar reporte de validación ETL Fase 2 (<code>resumen_validacion_etl_mvp.json</code>)</a></li>
+<li><a href="data/resumen_validacion_etl_fase3.json">Descargar reporte de validación ETL Fase 3 (<code>resumen_validacion_etl_fase3.json</code>)</a></li>
+<li><a href="en-open-data.html">English Open Data Catalog (Products 01–16 &amp; Dual FAIR4RS Citations)</a></li>
+<li><a href="glosario.html#licenciamiento-y-citacion">Esquema de licenciamiento dual, autoría diferenciada y doble citación</a></li>
+<li>Archivos de gobernanza local en <code>07_CONSTRUCCION_PORTAL_WEB/</code>: <code>LICENSE</code> (<code>GNU GPL-3.0-only</code> · Sistema y portal: © 2026 Agustín Gómez Meléndez, CIOdD-UCR), <code>LICENSE-DATA-CC-BY-4.0.txt</code> (<code>CC BY 4.0</code> · datos y materiales del proyecto), <code>CITATION.cff</code>, <code>codemeta.json</code> y <code>SECURITY.md</code>.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<footer class="pie-ucr" role="contentinfo" aria-label="Pie de sitio oficial Universidad de Costa Rica">
+  <div class="pie-ucr-inner">
+    <div class="pie-ucr-firma">
+      <a href="https://www.ucr.ac.cr/" target="_blank" rel="noopener noreferrer" aria-label="Universidad de Costa Rica">
+        <img src="assets/identidad-ucr/firma-promocional-blanco.png" alt="UCR — Universidad de Costa Rica">
+      </a>
+      <span data-i18n="footer.addr">Ciudad Universitaria Rodrigo Facio · San Pedro de Montes de Oca, San José</span>
+    </div>
+    <div class="pie-ucr-col">
+      <strong data-i18n="footer.col1.title">Centro de Investigación Observatorio del Desarrollo (CIOdD)</strong><br>
+      <span data-i18n="footer.col1.proj">Proyecto UCR 748-C0-245 · MEGAREPOSITORIO COVID-19 Costa Rica</span><br>
+      <span data-i18n="footer.col1.tel">Teléfono: (506) 2511-2870 · Sitio institucional:</span> <a href="https://odd.ucr.ac.cr/" target="_blank" rel="noopener noreferrer">www.odd.ucr.ac.cr</a>
+    </div>
+    <div class="pie-ucr-col">
+      <strong data-i18n="footer.col2.title">Licenciamiento Dual de Ciencia Abierta</strong><br>
+      <span data-i18n="footer.col2.code">Sistema y portal (A. Gómez Meléndez):</span> <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0 (GPL-3.0-only)</a><br>
+      <span data-i18n="footer.col2.data">Datos abiertos, mapas y materiales:</span> <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer" data-i18n="footer.col2.cc">CC BY 4.0 Internacional</a>
+    </div>
+    <div class="pie-ucr-col">
+      <strong data-i18n="footer.col3.title">Gobernanza y Accesibilidad</strong><br>
+      <a href="accesibilidad.html" data-i18n="footer.col3.a11y">Declaración de Accesibilidad (CI-10-2025 · WCAG 2.2 AA)</a><br>
+      <a href="glosario.html" data-i18n="footer.col3.meth">Metodología, Privacidad (Ley 8968) y Ciberseguridad</a><br>
+      <a href="proyecto-historia.html" data-i18n="footer.col3.net">Red de Colaboración, Equipo y Premios</a>
+    </div>
+  </div>
+  <div class="pie-ucr-legal">
+    <span data-i18n="footer.copy">© 2026 Agustín Gómez Meléndez (Sistema y Portal · CIOdD-UCR) · Acervo 2020–2024 Proyecto UCR 748-C0-245 · Identidad ODI-UCR (2019)</span>
+    <span data-i18n="footer.version">v1.5 · Bilingüe ES/EN · WCAG 2.2 AA · Auditoría 8/8 PASS</span>
+  </div>
+</footer>
+<script src="assets/ucr-a11y.js" defer=""></script>
+<script src="assets/ucr-i18n.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/agmelendez\.github\.io\/portalcovid19ciodducr");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

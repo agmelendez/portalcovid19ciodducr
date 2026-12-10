@@ -1,0 +1,3 @@
+plataforma,registros_fuente,publicaciones_unicas,interacciones_totales,tratamiento_privacidad
+Facebook (corpus temático),1914,48,1914,"Agregado temático 100% no nominal (eliminados usuario_nombre, usuario_url y texto literal)"
+Twitter / X (métricas de interacción),180,29,15961,Agregado diario de métricas cuantitativas (sin nombres de cuenta ni texto literal)

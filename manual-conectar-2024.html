@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Modelos Covid-19 para CONECTAR – MEGAREPOSITORIO COVID-19 Costa Rica · CIOdD-UCR</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./assets/identidad-ucr/favicon.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-cbee861aece1cb524ac9671d11ba8926.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "Sin resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar en el portal"
+  }
+}</script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">COVID-19 CR</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar en el portal"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./proyecto-historia.html"> 
+<span class="menu-text">Red y Premios</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-vigilancia" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Vigilancia</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-vigilancia">    
+        <li>
+    <a class="dropdown-item" href="./vigilancia.html">
+ <span class="dropdown-text">Vigilancia Epidemiológica, Olas, Rt y Vacunación</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./pediatria-hnn-y-respiratoria.html">
+ <span class="dropdown-text">Pediatría HNN, IRAG/ETIS, Movilidad y Sectoriales</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./mapa-cantonal.html"> 
+<span class="menu-text">SIG Territorial</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./modelos-y-sistema-r.html"> 
+<span class="menu-text">Sistema R y Modelos</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-biblioteca" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Biblioteca</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-biblioteca">    
+        <li>
+    <a class="dropdown-item" href="./galeria-mapas.html">
+ <span class="dropdown-text">Galería de Mapas e Infografías Históricas (206)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./biblioteca-recursos.html">
+ <span class="dropdown-text">Presentaciones y Recursos (PPTX / Rmd / PBIX)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./hemeroteca-informes.html">
+ <span class="dropdown-text">Hemeroteca de Informes PDF (543)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./videoteca-eventos.html">
+ <span class="dropdown-text">Videoteca de Eventos y Congresos (46)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./catalogo-buscador.html">
+ <span class="dropdown-text">Catálogo Maestro DataCite (4,901)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-datos-abiertos" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Datos Abiertos</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-datos-abiertos">    
+        <li>
+    <a class="dropdown-item" href="./datos-abiertos.html">
+ <span class="dropdown-text">Catálogo de 16 Productos de Datos (01–16)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./encuestas-y-minsa.html">
+ <span class="dropdown-text">Explorador de 4 Encuestas y Tablas MINSA (k ≥ 5)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-glosario" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Glosario</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-glosario">    
+        <li>
+    <a class="dropdown-item" href="./glosario.html">
+ <span class="dropdown-text">Glosario, Privacidad y Ciberseguridad</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./accesibilidad.html">
+ <span class="dropdown-text">Declaración de Accesibilidad (WCAG 2.2 AA)</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#evento-conectar-2024" id="toc-evento-conectar-2024" class="nav-link active" data-scroll-target="#evento-conectar-2024">Evento ConectaR 2024</a></li>
+  <li><a href="#modelos-sir" id="toc-modelos-sir" class="nav-link" data-scroll-target="#modelos-sir">Modelos SIR</a></li>
+  <li><a href="#variaciones-para-costa-rica" id="toc-variaciones-para-costa-rica" class="nav-link" data-scroll-target="#variaciones-para-costa-rica">Variaciones para Costa Rica</a>
+  <ul class="collapse">
+  <li><a href="#primer-modelo-seiarh" id="toc-primer-modelo-seiarh" class="nav-link" data-scroll-target="#primer-modelo-seiarh">Primer modelo SEIARH</a></li>
+  </ul></li>
+  <li><a href="#segunda-propuesta-de-modelo" id="toc-segunda-propuesta-de-modelo" class="nav-link" data-scroll-target="#segunda-propuesta-de-modelo">Segunda propuesta de modelo</a></li>
+  <li><a href="#simulación-de-variables-via-automl" id="toc-simulación-de-variables-via-automl" class="nav-link" data-scroll-target="#simulación-de-variables-via-automl">Simulación de variables via AutoML</a></li>
+  <li><a href="#modelos-estimación-por-ml" id="toc-modelos-estimación-por-ml" class="nav-link" data-scroll-target="#modelos-estimación-por-ml">Modelos Estimación por ML</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content">
+<div class="skip-links">
+  <a class="skip-link" href="#quarto-document-content">Saltar al contenido principal</a>
+  <a class="skip-link" id="skip-to-a11y" href="#ucr-a11y-fab">Abrir opciones de accesibilidad</a>
+</div>
+
+<header class="cintillo-ucr" role="banner" aria-label="Cintillo institucional oficial Universidad de Costa Rica">
+  <img class="cintillo-supergrafico" src="assets/identidad-ucr/supergrafico-blanco.png" alt="" aria-hidden="true">
+  <div class="cintillo-ucr-inner">
+    <a class="ucr-firma-link" href="https://www.ucr.ac.cr/" target="_blank" rel="noopener noreferrer" aria-label="Universidad de Costa Rica — Portal institucional (abre en nueva ventana)">
+      <img class="ucr-firma-desktop" src="assets/identidad-ucr/firma-horizontal-una-linea-reverso.svg" alt="Universidad de Costa Rica">
+      <img class="ucr-firma-mobile" src="assets/identidad-ucr/firma-horizontal-dos-lineas-reverso.svg" alt="Universidad de Costa Rica">
+    </a>
+    <div class="ucr-identificador-compuesto" aria-label="Unidad académica responsable: Centro de Investigación Observatorio del Desarrollo">
+      <span class="ucr-id-acronimo">CIOdD</span>
+      <span class="ucr-id-nombre">
+        <span class="ucr-id-generica">Centro de Investigación</span>
+        <span class="ucr-id-resalte">Observatorio del Desarrollo</span>
+      </span>
+    </div>
+  </div>
+</header>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DataCatalog",
+  "name": "MEGAREPOSITORIO COVID-19 Costa Rica (CIOdD-UCR)",
+  "description": "Portal de Memoria Científica, Datos Abiertos y Vigilancia Retrospectiva de la pandemia de COVID-19 en Costa Rica (2020-2024), producido por el Centro de Investigación Observatorio del Desarrollo de la Universidad de Costa Rica.",
+  "inLanguage": "es-CR",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Centro de Investigación Observatorio del Desarrollo (CIOdD), Universidad de Costa Rica",
+    "url": "https://odd.ucr.ac.cr/"
+  },
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Costa Rica"
+  },
+  "temporalCoverage": "2020-03-06/2024-08-30",
+  "keywords": ["COVID-19", "Costa Rica", "Epidemiología", "Datos Abiertos", "Rt", "Vacunación", "UCR", "CIOdD"]
+}
+</script>
+<script src="assets/ucr-urls.js"></script>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Modelos Covid-19 para CONECTAR</h1>
+<p class="subtitle lead">Ponencia Reproducible (ConectaR 2024) · Manual técnico reproducible (ConectaR 2024.qmd · 9 bloques de código R)</p>
+</div>
+
+
+
+<div class="quarto-title-meta column-page-left">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="manual-breadcrumb">
+<p><a class="btn-ucr-sec" href="modelos-y-sistema-r.html">← Volver a Sistema en R y Laboratorio de Modelos</a> <a class="btn-ucr" href="../../../02_CODIGO_Y_MODELOS/03_manuales_codigo_rmd_qmd/ConectaR 2024.qmd" data-repo-rel="02_CODIGO_Y_MODELOS/03_manuales_codigo_rmd_qmd/ConectaR 2024.qmd" data-asset-kind="code" target="_blank" rel="noopener noreferrer">Abrir archivo fuente original (ConectaR 2024.qmd)</a></p>
+</div>
+<div class="banner-historico">
+<p><strong>Manual histórico curado del CIOdD-UCR (GPL-3.0-only):</strong> Síntesis integral del ecosistema de modelado COVID-19 presentada en ConectaR 2024.<br> <strong>Autoría registrada:</strong> Agustín Gómez Meléndez · <strong>Bloques de código:</strong> 9 · <strong>Nota técnica:</strong> Este documento se renderiza en HTML de solo lectura preservando íntegramente el código R original (con rutas personales locales sustituidas por <code>&lt;RUTA_LOCAL&gt;</code> en cumplimiento de la auditoría de ciberseguridad SEC-07).</p>
+</div>
+<section id="evento-conectar-2024" class="level2">
+<h2 class="anchored" data-anchor-id="evento-conectar-2024">Evento ConectaR 2024</h2>
+<p>Esta presentación tiene como objetivo presentar los principales modelos SIER que pueden ser desarrollados para analizar el comportamiento de una pandemia por Covid-19 para un país en específico.</p>
+</section>
+<section id="modelos-sir" class="level2">
+<h2 class="anchored" data-anchor-id="modelos-sir">Modelos SIR</h2>
+<p>El modelo SIR es un modelo matemático utilizado para modelar la propagación de enfermedades infecciosas. Supone que la población se divide en tres categorías: susceptibles (S), infectados (I) y recuperados (R).</p>
+<p>El modelo se basa en las siguientes ecuaciones:</p>
+<ol type="1">
+<li><p>dS/dt = -beta * S * I / N</p></li>
+<li><p>dI/dt = beta * S * I / N - gamma * I</p></li>
+<li><p>dR/dt = gamma * I</p></li>
+</ol>
+<p>Donde:</p>
+<ul>
+<li><p>dS/dt, dI/dt y dR/dt son las tasas de cambio de las poblaciones susceptible, infectada y recuperada, respectivamente.</p></li>
+<li><p>S, I y R son las poblaciones susceptible, infectada y recuperada, respectivamente.</p></li>
+<li><p>beta es la tasa de contacto efectivo entre individuos, que representa la probabilidad de que un individuo infectado infecte a otro individuo susceptible.</p></li>
+<li><p>gamma es la tasa de recuperación, que representa la probabilidad de que un individuo infectado recupere y pase a ser recuperado.</p></li>
+<li><p>N es la población total.</p></li>
+</ul>
+<p>Modelo SIR</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(deSolve)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>SIR <span class="ot">&lt;-</span> <span class="cf">function</span>(time, state, parameters) {</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">with</span>(<span class="fu">as.list</span>(<span class="fu">c</span>(state, parameters)), {</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    dS <span class="ot">&lt;-</span> <span class="sc">-</span>beta <span class="sc">*</span> S <span class="sc">*</span> I <span class="sc">/</span> N</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    dI <span class="ot">&lt;-</span> beta <span class="sc">*</span> S <span class="sc">*</span> I <span class="sc">/</span> N <span class="sc">-</span> gamma <span class="sc">*</span> I</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    dR <span class="ot">&lt;-</span> gamma <span class="sc">*</span> I</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">list</span>(<span class="fu">c</span>(dS, dI, dR))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Definición del modelo y conceptos básicos</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>N<span class="ot">=</span> <span class="dv">1000</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Initial conditions</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>state <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">S =</span> <span class="dv">9999</span>, <span class="at">I =</span> <span class="dv">1</span>, <span class="at">R =</span> <span class="dv">0</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Parameters</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>parameters <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">beta =</span> <span class="fl">0.5</span>, <span class="at">gamma =</span> <span class="fl">0.1</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Time points</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>times <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">365</span>, <span class="at">by =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Salidas básicas</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>N<span class="ot">=</span> <span class="dv">1000</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Solve the ODEs</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>out <span class="ot">&lt;-</span> <span class="fu">ode</span>(<span class="at">y =</span> state, <span class="at">times =</span> times, <span class="at">func =</span> SIR, <span class="at">parms =</span> parameters)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the results</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(out, <span class="at">main =</span> <span class="st">"SIR model for COVID-19"</span>, <span class="at">xlab =</span> <span class="st">"Time (days)"</span>, <span class="at">ylab =</span> <span class="st">"Number of individuals"</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"Susceptible"</span>, <span class="st">"Infected"</span>, <span class="st">"Recovered"</span>), <span class="at">col =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">lty =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">cex =</span> <span class="fl">0.8</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Código completo</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(deSolve)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>N<span class="ot">=</span> <span class="dv">1000</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Definir la función de las ecuaciones del modelo SIR</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>SIR <span class="ot">&lt;-</span> <span class="cf">function</span>(time, state, parameters) {</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">with</span>(<span class="fu">as.list</span>(<span class="fu">c</span>(state, parameters)), {</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    dS <span class="ot">&lt;-</span> <span class="sc">-</span>beta <span class="sc">*</span> S <span class="sc">*</span> I <span class="sc">/</span> N</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    dI <span class="ot">&lt;-</span> beta <span class="sc">*</span> S <span class="sc">*</span> I <span class="sc">/</span> N <span class="sc">-</span> gamma <span class="sc">*</span> I</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    dR <span class="ot">&lt;-</span> gamma <span class="sc">*</span> I</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">list</span>(<span class="fu">c</span>(dS, dI, dR))</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Parámetros del modelo</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>parameters <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">beta =</span> <span class="fl">0.5</span>, <span class="at">gamma =</span> <span class="fl">0.1</span>)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Poblaciones iniciales</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>state <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">S =</span> <span class="dv">9999</span>, <span class="at">I =</span> <span class="dv">1</span>, <span class="at">R =</span> <span class="dv">0</span>)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Tiempos</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>times <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">365</span>, <span class="at">by =</span> <span class="dv">1</span>)</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Resolver el modelo</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>out <span class="ot">&lt;-</span> <span class="fu">ode</span>(<span class="at">y =</span> state, <span class="at">times =</span> times, <span class="at">func =</span> SIR, <span class="at">parms =</span> parameters)</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Graficar los resultados</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(out, <span class="at">main =</span> <span class="st">"SIR model for COVID-19"</span>, <span class="at">xlab =</span> <span class="st">"Time (days)"</span>, <span class="at">ylab =</span> <span class="st">"Number of individuals"</span>)</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"Susceptible"</span>, <span class="st">"Infected"</span>, <span class="st">"Recovered"</span>), <span class="at">col =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">lty =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">cex =</span> <span class="fl">0.8</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="variaciones-para-costa-rica" class="level2">
+<h2 class="anchored" data-anchor-id="variaciones-para-costa-rica">Variaciones para Costa Rica</h2>
+<section id="primer-modelo-seiarh" class="level3">
+<h3 class="anchored" data-anchor-id="primer-modelo-seiarh">Primer modelo SEIARH</h3>
+<p><em>SEIARH (Susceptible, Expuestos, Asintomáticos, Infectados, Hospitalizados, Recuperados/Removidos) de COVID-19 usando la librería deSolve en R.</em></p>
+<p><em>Primero, se carga la librería deSolve usando library(deSolve).</em></p>
+<p><em>La función sier_model define las ecuaciones diferenciales del modelo SEIARH. Las variables de estado son S, E, A, I, H, y R, representando a los susceptibles, expuestos, asintomáticos, infectados, hospitalizados, y recuperados/removidos, respectivamente. Los parámetros incluyen la tasa de transmisión (beta), la tasa de incubación (sigma), la proporción de expuestos que se infectan (gamma), la tasa de ir al estado hospitalizado (lambda), la tasa de salida de asintomáticos y hospitalizados (k), la tasa de mortalidad natural (d), la tasa de mortalidad por enfermedad (delta), la tasa de pérdida de inmunidad (l), y la población total (N).</em></p>
+<p><em>Después, se definen los parámetros y las condiciones iniciales. El vector initial_state contiene las poblaciones iniciales de cada estado. El vector times define el tiempo de simulación.</em></p>
+<p><em>La función ode se usa para resolver el sistema de ecuaciones diferenciales. Los argumentos y, times, func, y parms especifican las condiciones iniciales, el tiempo de simulación, la función que define las ecuaciones diferenciales, y los parámetros, respectivamente.</em></p>
+<p><em>El resultado es un objeto de clase matrix que se convierte a un data.frame para un fácil manejo.</em></p>
+<p><em>El código final muestra un ejemplo de cómo realizar un análisis de sensibilidad para la tasa de transmisión, iterando sobre un rango de valores de beta y resolviendo el modelo para cada uno.</em></p>
+<p><em>Finalmente, se grafican los resultados usando la librería ggplot2. Se crea un gráfico de líneas donde cada línea representa una de las poblaciones iniciales.</em></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>  <span class="fu">library</span>(deSolve)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Definir las ecuaciones diferenciales</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  sier_model <span class="ot">&lt;-</span> <span class="cf">function</span>(time, variables, parameters) {</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">with</span>(<span class="fu">as.list</span>(<span class="fu">c</span>(variables, parameters)), {</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>      <span class="co"># Tasas de transición según el diagrama</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>      lambda_A <span class="ot">&lt;-</span> (k <span class="sc">+</span> d) <span class="sc">*</span> A</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>      lambda_I <span class="ot">&lt;-</span> <span class="fl">0.10</span> <span class="sc">*</span> lambda <span class="sc">*</span> I</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>      lambda_H <span class="ot">&lt;-</span> (k <span class="sc">+</span> d) <span class="sc">*</span> H</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>      lambda_R <span class="ot">&lt;-</span> <span class="fl">0.90</span> <span class="sc">*</span> (k <span class="sc">+</span> d) <span class="sc">*</span> I <span class="sc">+</span> delta <span class="sc">*</span> H</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>      </span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>      <span class="co"># Ecuaciones diferenciales</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>      dS <span class="ot">&lt;-</span> <span class="sc">-</span>l <span class="sc">*</span> beta <span class="sc">*</span> S <span class="sc">*</span> (A <span class="sc">+</span> I <span class="sc">+</span> H) <span class="sc">/</span> N</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>      dE <span class="ot">&lt;-</span> l <span class="sc">*</span> beta <span class="sc">*</span> S <span class="sc">*</span> (A <span class="sc">+</span> I <span class="sc">+</span> H) <span class="sc">/</span> N <span class="sc">-</span> sigma <span class="sc">*</span> E</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>      dA <span class="ot">&lt;-</span> sigma <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> gamma) <span class="sc">*</span> E <span class="sc">-</span> lambda_A</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>      dI <span class="ot">&lt;-</span> sigma <span class="sc">*</span> gamma <span class="sc">*</span> E <span class="sc">-</span> lambda_I <span class="sc">-</span> lambda_R</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>      dH <span class="ot">&lt;-</span> lambda_I <span class="sc">-</span> lambda_H</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>      dR <span class="ot">&lt;-</span> lambda_A <span class="sc">+</span> lambda_H <span class="sc">+</span> lambda_R</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>      </span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>      <span class="co"># Retornar la lista de cambios en las variables</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>      <span class="fu">list</span>(<span class="fu">c</span>(dS, dE, dA, dI, dH, dR))</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Definir parámetros (ajuste según la información del diagrama y otras fuentes)</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>  parameters <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">beta =</span> <span class="fl">0.20</span>, <span class="co"># tasa de transmisión</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>                  <span class="at">sigma =</span> <span class="dv">1</span><span class="sc">/</span><span class="fl">5.2</span>, <span class="co"># tasa de incubación</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>                  <span class="at">gamma =</span> <span class="fl">0.50</span>, <span class="co"># proporción de expuestos que se infectan</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>                  <span class="at">lambda =</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">5</span>, <span class="co"># tasa de ir al estado hospitalizado</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>                  <span class="at">k =</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">8</span>, <span class="co"># tasa de salida de asintomáticos y hospitalizados</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>                  <span class="at">d =</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">1000</span>, <span class="co"># tasa de mortalidad natural</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>                  <span class="at">delta =</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">100</span>, <span class="co"># tasa de mortalidad por enfermedad</span></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>                  <span class="at">l =</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">100</span>, <span class="co"># tasa de pérdida de inmunidad</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>                  <span class="at">N =</span> <span class="fl">5e6</span>) <span class="co"># población total</span></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Condiciones iniciales</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>  initial_state <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">S =</span> <span class="fl">5e6</span> <span class="sc">-</span> <span class="dv">1</span>, <span class="at">E =</span> <span class="dv">5000000</span>, <span class="at">A =</span> <span class="dv">250000</span>, <span class="at">I =</span> <span class="dv">35000</span>, <span class="at">H =</span> <span class="dv">800</span>, <span class="at">R =</span> <span class="dv">100000</span>)</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Definir el tiempo de simulación</span></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>  times <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">80</span>, <span class="at">by =</span> <span class="dv">1</span>) <span class="co"># Simular por un año</span></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Resolver el sistema de ecuaciones diferenciales</span></span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>  results <span class="ot">&lt;-</span> <span class="fu">ode</span>(<span class="at">y =</span> initial_state, <span class="at">times =</span> times, <span class="at">func =</span> sier_model, <span class="at">parms =</span> parameters)</span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Convertir resultados a un data.frame para fácil manejo</span></span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>results_as_df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(results)</span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a><span class="co"># Ejemplo de cómo realizar un análisis de sensibilidad para la tasa de transmisión</span></span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>tasas_transmision <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="at">from =</span> <span class="fl">0.1</span>, <span class="at">to =</span> <span class="fl">0.5</span>, <span class="at">by =</span> <span class="fl">0.05</span>)</span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span>(beta <span class="cf">in</span> tasas_transmision) {</span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>  parameters[<span class="st">"beta"</span>] <span class="ot">&lt;-</span> beta</span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>  results <span class="ot">&lt;-</span> <span class="fu">ode</span>(<span class="at">y =</span> initial_state, <span class="at">times =</span> times, <span class="at">func =</span> sier_model, <span class="at">parms =</span> parameters)</span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Analizar y guardar los resultados</span></span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>tasas_transmision</span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a><span class="co"># Graficar los resultados</span></span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> results_as_df, <span class="fu">aes</span>(<span class="at">x =</span> time)) <span class="sc">+</span></span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> S, <span class="at">color =</span> <span class="st">"Susceptible"</span>)) <span class="sc">+</span></span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> E, <span class="at">color =</span> <span class="st">"Exposed"</span>)) <span class="sc">+</span></span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> A, <span class="at">color =</span> <span class="st">"Asymptomatic"</span>)) <span class="sc">+</span></span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> I, <span class="at">color =</span> <span class="st">"Infected"</span>)) <span class="sc">+</span></span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> H, <span class="at">color =</span> <span class="st">"Hospitalized"</span>)) <span class="sc">+</span></span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> R, <span class="at">color =</span> <span class="st">"Removed"</span>)) <span class="sc">+</span></span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"SEIARH COVID-19 Model"</span>, <span class="at">x =</span> <span class="st">"Time (days)"</span>, <span class="at">y =</span> <span class="st">"Number of Individuals"</span>) <span class="sc">+</span></span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Susceptible"</span> <span class="ot">=</span> <span class="st">"blue"</span>, </span>
+<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a>                                <span class="st">"Exposed"</span> <span class="ot">=</span> <span class="st">"yellow"</span>, </span>
+<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a>                                <span class="st">"Asymptomatic"</span> <span class="ot">=</span> <span class="st">"grey"</span>, </span>
+<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a>                                <span class="st">"Infected"</span> <span class="ot">=</span> <span class="st">"red"</span>, </span>
+<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a>                                <span class="st">"Hospitalized"</span> <span class="ot">=</span> <span class="st">"purple"</span>, </span>
+<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a>                                <span class="st">"Removed"</span> <span class="ot">=</span> <span class="st">"green"</span>)) <span class="sc">+</span></span>
+<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="análisis-de-sensibilidad" class="level4">
+<h4 class="anchored" data-anchor-id="análisis-de-sensibilidad"><strong>Análisis de sensibilidad</strong></h4>
+<p><strong>Un análisis de sensibilidad puede ayudarte a comprender cómo los cambios en los parámetros y las condiciones iniciales afectan la dinámica del modelo. Puedes realizar un análisis de sensibilidad al variar los parámetros y observar cómo cambia la salida del modelo.</strong></p>
+<p><em>El código define un modelo SEIARH (Susceptible-Exposed-Asymptomatic-Infected-Hospitalized-Recovered) de COVID-19 usando la librería deSolve en R.</em></p>
+<p><em>Primero, se carga la librería deSolve usando library(deSolve).</em></p>
+<p><em>La función sier_model define las ecuaciones diferenciales del modelo SEIARH. Las variables de estado son S, E, A, I, H, y R, representando a los susceptibles, expuestos, asintomáticos, infectados, hospitalizados, y recuperados/removidos, respectivamente. Los parámetros incluyen la tasa de transmisión (beta), la tasa de incubación (sigma), la proporción de expuestos que se infectan (gamma), la tasa de ir al estado hospitalizado (lambda), la tasa de salida de asintomáticos y hospitalizados (k), la tasa de mortalidad natural (d), la tasa de mortalidad por enfermedad (delta), y la tasa de pérdida de inmunidad (l).</em></p>
+<p><em>Después, se definen los parámetros y las condiciones iniciales. El vector initial_state contiene las poblaciones iniciales de cada estado. El vector times define el tiempo de simulación.</em></p>
+<p><em>La función ode se usa para resolver el sistema de ecuaciones diferenciales. Los argumentos y, times, func, y parms especifican las condiciones iniciales, el tiempo de simulación, la función que define las ecuaciones diferenciales, y los parámetros, respectivamente.</em></p>
+<p><em>El código luego realiza un análisis de sensibilidad para la tasa de transmisión (beta). Se itera sobre un rango de valores de beta y se resuelve el modelo para cada uno. Los resultados se guardan en el data frame results_sensitivity.</em></p>
+<p><em>Finalmente, se grafican los resultados usando la librería ggplot2. Se crea un gráfico de líneas donde cada línea representa el número de infectados o hospitalizados para un valor específico de beta.</em></p>
+<p><em>El gráfico muestra cómo el número de infectados y hospitalizados cambia al variar la tasa de transmisión. Esto puede ser útil para evaluar el impacto de diferentes estrategias de mitigación en la propagación de la enfermedad.</em></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(deSolve)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Definir las ecuaciones diferenciales del modelo SEIARH</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>sier_model <span class="ot">&lt;-</span> <span class="cf">function</span>(time, state, parameters) {</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">with</span>(<span class="fu">as.list</span>(<span class="fu">c</span>(state, parameters)), {</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    dS <span class="ot">&lt;-</span> <span class="sc">-</span>beta <span class="sc">*</span> S <span class="sc">*</span> (I <span class="sc">+</span> A <span class="sc">+</span> H) <span class="sc">/</span> N</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    dE <span class="ot">&lt;-</span> beta <span class="sc">*</span> S <span class="sc">*</span> (I <span class="sc">+</span> A <span class="sc">+</span> H) <span class="sc">/</span> N <span class="sc">-</span> sigma <span class="sc">*</span> E</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    dA <span class="ot">&lt;-</span> sigma <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> gamma) <span class="sc">*</span> E <span class="sc">-</span> (k <span class="sc">+</span> d) <span class="sc">*</span> A</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    dI <span class="ot">&lt;-</span> sigma <span class="sc">*</span> gamma <span class="sc">*</span> E <span class="sc">-</span> lambda <span class="sc">*</span> I <span class="sc">-</span> (k <span class="sc">+</span> d) <span class="sc">*</span> I</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    dH <span class="ot">&lt;-</span> lambda <span class="sc">*</span> I <span class="sc">-</span> (delta <span class="sc">+</span> d) <span class="sc">*</span> H</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    dR <span class="ot">&lt;-</span> k <span class="sc">*</span> (I <span class="sc">+</span> A <span class="sc">+</span> H) <span class="sc">+</span> delta <span class="sc">*</span> H</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">list</span>(<span class="fu">c</span>(dS, dE, dA, dI, dH, dR))</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Parámetros base del modelo</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>parameters <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">beta =</span> <span class="fl">1.75</span>,   <span class="co"># tasa de transmisión</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">sigma =</span> <span class="dv">1</span><span class="sc">/</span><span class="fl">5.2</span>, <span class="co"># tasa de incubación</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">gamma =</span> <span class="fl">0.25</span>,  <span class="co"># proporción de expuestos que se infectan</span></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">lambda =</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">10</span>, <span class="co"># tasa de ir al estado hospitalizado</span></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">k =</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">21</span>,      <span class="co"># tasa de salida de asintomáticos y hospitalizados</span></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">d =</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">10000</span>,   <span class="co"># tasa de mortalidad natural</span></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>  <span class="at">delta =</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">15</span>,  <span class="co"># tasa de mortalidad por enfermedad</span></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>  <span class="at">l =</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">180</span>,     <span class="co"># tasa de pérdida de inmunidad</span></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">N =</span> <span class="fl">1e6</span>        <span class="co"># población total</span></span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a><span class="co"># Condiciones iniciales</span></span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>initial_state <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">S =</span> parameters<span class="sc">$</span>N <span class="sc">-</span> <span class="dv">1</span>, <span class="at">E =</span> <span class="dv">1</span>, <span class="at">A =</span> <span class="dv">0</span>, <span class="at">I =</span> <span class="dv">0</span>, <span class="at">H =</span> <span class="dv">0</span>, <span class="at">R =</span> <span class="dv">0</span>)</span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a><span class="co"># Tiempo de simulación (días)</span></span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>times <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">160</span>, <span class="at">by =</span> <span class="dv">1</span>)</span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Análisis de sensibilidad para la tasa de transmisión (beta)</span></span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>tasas_transmision <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="at">from =</span> <span class="fl">0.1</span>, <span class="at">to =</span> <span class="fl">0.5</span>, <span class="at">by =</span> <span class="fl">0.05</span>)</span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>results_sensitivity <span class="ot">&lt;-</span> <span class="fu">data.frame</span>()</span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span>(beta <span class="cf">in</span> tasas_transmision) {</span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a>  parameters[<span class="st">"beta"</span>] <span class="ot">&lt;-</span> beta</span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>  result <span class="ot">&lt;-</span> <span class="fu">ode</span>(<span class="at">y =</span> initial_state, <span class="at">times =</span> times, <span class="at">func =</span> sier_model, <span class="at">parms =</span> parameters)</span>
+<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>  results_sensitivity <span class="ot">&lt;-</span> <span class="fu">rbind</span>(results_sensitivity, <span class="fu">data.frame</span>(<span class="at">beta =</span> beta, <span class="at">Infectados =</span> result[<span class="fu">nrow</span>(result), <span class="st">"I"</span>], <span class="at">Hospitalizados =</span> result[<span class="fu">nrow</span>(result), <span class="st">"H"</span>]))</span>
+<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a><span class="co"># Graficar los resultados del análisis de sensibilidad</span></span>
+<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> results_sensitivity, <span class="fu">aes</span>(<span class="at">x =</span> beta)) <span class="sc">+</span></span>
+<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> Infectados, <span class="at">color =</span> <span class="st">"Infectados"</span>)) <span class="sc">+</span></span>
+<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> Hospitalizados, <span class="at">color =</span> <span class="st">"Hospitalizados"</span>)) <span class="sc">+</span></span>
+<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Sensibilidad de los resultados finales a la tasa de transmisión"</span>,</span>
+<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Tasa de transmisión (beta)"</span>, <span class="at">y =</span> <span class="st">"Número de individuos"</span>) <span class="sc">+</span></span>
+<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Infectados"</span> <span class="ot">=</span> <span class="st">"blue"</span>, <span class="st">"Hospitalizados"</span> <span class="ot">=</span> <span class="st">"red"</span>)) <span class="sc">+</span></span>
+<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+</section>
+<section id="segunda-propuesta-de-modelo" class="level2">
+<h2 class="anchored" data-anchor-id="segunda-propuesta-de-modelo">Segunda propuesta de modelo</h2>
+<p>El modelo SEIRHVF (Susceptible, Expuesto, Infeccioso, Recuperado, Hospitalizado, Vacunado, Fallecido) compartimental para simular la propagación de COVID-19.</p>
+<p>El modelo está representado como un sistema de ecuaciones diferenciales ordinarias (ODE), y está definido por la función seirhvf_model. La función toma tres argumentos: t, y, y parms, que representan el tiempo, las variables de estado y los parámetros del modelo, respectivamente.</p>
+<p>Las variables de estado del modelo son:</p>
+<p><strong>S:</strong> Individuos susceptibles <strong>E</strong>: Individuos expuestos <strong>A</strong>: Individuos asintomáticos <strong>I</strong>: Individuos infecciosos <strong>H</strong>: Individuos hospitalizados <strong>R</strong>: Individuos recuperados <strong>V</strong>: Individuos vacunados <strong>F</strong>: Individuos fallecidos</p>
+<p>La función seirhvf_model calcula las tasas de cambio (derivadas) para cada variable de estado como función del tiempo y el estado actual del sistema.</p>
+<p>Las ecuaciones son las siguientes:</p>
+<ul>
+<li><p>dSdt: Cambio en los individuos susceptibles en el tiempo</p></li>
+<li><p>dEdt: Cambio en los individuos expuestos en el tiempo</p></li>
+<li><p>dAdt: Cambio en los individuos asintomáticos en el tiempo</p></li>
+<li><p>dIdt: Cambio en los individuos infecciosos en el tiempo</p></li>
+<li><p>dHdt: Cambio en los individuos hospitalizados en el tiempo</p></li>
+<li><p>dRdt: Cambio en los individuos recuperados en el tiempo</p></li>
+<li><p>dVdt: Cambio en los individuos vacunados en el tiempo</p></li>
+<li><p>dFdt: Cambio en los individuos fallecidos en el tiempo</p></li>
+</ul>
+<p>El objeto parms contiene los parámetros del modelo, que están definidos de la siguiente manera:</p>
+<ul>
+<li><p>N: Población total beta:</p></li>
+<li><p>Tasa de transmisión sigma: Período de incubación</p></li>
+<li><p>gamma: Proporción de individuos expuestos que se convierten en asintomáticos</p></li>
+<li><p>lambda: Tasa de hospitalización</p></li>
+<li><p>k: Tasa de recuperación</p></li>
+<li><p>delta: Tasa de mortalidad</p></li>
+<li><p>d: Tasa de mortalidad natural</p></li>
+<li><p>rho: Tasa de vacunación</p></li>
+<li><p>mu: Tasa de mortalidad debido a la vacunación COVID-19</p></li>
+</ul>
+<p>Las condiciones iniciales para las variables de estado se establecen en</p>
+<p><strong><em>y0 &lt;- c(S = parms$N - 1, E = 1, A = 0, I = 0, H = 0, R = 0, V = 0, F = 0),</em></strong></p>
+<p>lo que significa que hay un individuo expuesto y el resto de la población es susceptible.</p>
+<p>El sistema de ODE se resuelve numéricamente utilizando la función lsode del paquete deSolve en R. La solución se almacena en la matriz sol, con cada columna que representa las variables de estado en un punto de tiempo dado. Los puntos de tiempo están definidos por el vector t, que va desde 0 hasta 80 días con un paso de 0.5 días.</p>
+<p>El código luego extrae las soluciones para cada compartimento de la matriz sol y calcula el número reproductivo efectivo (Rt) en cada punto de tiempo. Finalmente, el código grafica la evolución de la epidemia en el tiempo, así como el número reproductivo efectivo.</p>
+<p>En general, este modelo SEIRHVF es una representación más completa de la pandemia de COVID-19 que el modelo SEIARH que proporcionaste anteriormente, ya que incluye componentes de vacunación y mortalidad. Sin embargo, es importante tener en cuenta que este modelo sigue siendo una simplificación de la realidad.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Función que define las ecuaciones diferenciales para el modelo SEIRHVF (Susceptible, Expuesto, Infectado, Recuperado, Hospitalizado, Vacunado, Fallecido)</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>seirhvf_model <span class="ot">&lt;-</span> <span class="cf">function</span>(t, y, parms) {</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">with</span>(<span class="fu">as.list</span>(<span class="fu">c</span>(y, parms)), {</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    S <span class="ot">&lt;-</span> y[<span class="dv">1</span>]</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    E <span class="ot">&lt;-</span> y[<span class="dv">2</span>]</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    A <span class="ot">&lt;-</span> y[<span class="dv">3</span>]</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    I <span class="ot">&lt;-</span> y[<span class="dv">4</span>]</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    H <span class="ot">&lt;-</span> y[<span class="dv">5</span>]</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    R <span class="ot">&lt;-</span> y[<span class="dv">6</span>]</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    V <span class="ot">&lt;-</span> y[<span class="dv">7</span>]</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    F <span class="ot">&lt;-</span> y[<span class="dv">8</span>]</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    dSdt <span class="ot">&lt;-</span> <span class="sc">-</span>beta <span class="sc">*</span> (S <span class="sc">*</span> A <span class="sc">/</span> N <span class="sc">+</span> S <span class="sc">*</span> I <span class="sc">/</span> N <span class="sc">+</span> S <span class="sc">*</span> H <span class="sc">/</span> N) <span class="sc">-</span> rho <span class="sc">*</span> S</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    dEdt <span class="ot">&lt;-</span> beta <span class="sc">*</span> (S <span class="sc">*</span> A <span class="sc">/</span> N <span class="sc">+</span> S <span class="sc">*</span> I <span class="sc">/</span> N <span class="sc">+</span> S <span class="sc">*</span> H <span class="sc">/</span> N) <span class="sc">-</span> (sigma <span class="sc">+</span> d) <span class="sc">*</span> E</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    dAdt <span class="ot">&lt;-</span> (<span class="dv">1</span> <span class="sc">-</span> gamma) <span class="sc">*</span> sigma <span class="sc">*</span> E <span class="sc">-</span> (k <span class="sc">+</span> d) <span class="sc">*</span> A</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    dIdt <span class="ot">&lt;-</span> gamma <span class="sc">*</span> sigma <span class="sc">*</span> E <span class="sc">-</span> <span class="fl">0.05</span> <span class="sc">*</span> lambda <span class="sc">*</span> I <span class="sc">-</span> <span class="fl">0.95</span> <span class="sc">*</span> (k <span class="sc">+</span> d) <span class="sc">*</span> I</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    dHdt <span class="ot">&lt;-</span> <span class="fl">0.05</span> <span class="sc">*</span> lambda <span class="sc">*</span> I <span class="sc">-</span> k <span class="sc">*</span> H <span class="sc">-</span> (delta <span class="sc">+</span> d) <span class="sc">*</span> H</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    dRdt <span class="ot">&lt;-</span> k <span class="sc">*</span> (A <span class="sc">+</span> <span class="fl">0.95</span> <span class="sc">*</span> I <span class="sc">+</span> H) <span class="sc">+</span> d <span class="sc">*</span> (A <span class="sc">+</span> I <span class="sc">+</span> H <span class="sc">+</span> E) <span class="sc">+</span> delta <span class="sc">*</span> H</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    dVdt <span class="ot">&lt;-</span> rho <span class="sc">*</span> S <span class="sc">-</span> mu <span class="sc">*</span> V</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    dFdt <span class="ot">&lt;-</span> mu <span class="sc">*</span> V</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(<span class="fu">list</span>(<span class="fu">c</span>(dSdt, dEdt, dAdt, dIdt, dHdt, dRdt, dVdt, dFdt)))</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Parámetros del modelo</span></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>parms <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">N =</span> <span class="dv">5200000</span>, <span class="co"># Población total</span></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>  <span class="at">beta =</span> <span class="fl">1.2</span>, <span class="co"># Tasa de transmisión estimada</span></span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>  <span class="at">sigma =</span> <span class="dv">1</span><span class="sc">/</span><span class="fl">2.5</span>, <span class="co"># Tasa de incubación</span></span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">gamma =</span> <span class="fl">0.45</span>, <span class="co"># Proporción de exposición que se convierte en infecciones asintomáticas</span></span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>  <span class="at">lambda =</span> <span class="fl">0.15</span>, <span class="co"># Tasa de hospitalización</span></span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>  <span class="at">k =</span> <span class="dv">1</span><span class="sc">/</span><span class="fl">5.5</span>, <span class="co"># Tasa de recuperación</span></span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>  <span class="at">delta =</span> <span class="fl">0.01</span>, <span class="co"># Tasa de mortalidad</span></span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>  <span class="at">d =</span> <span class="dv">1</span><span class="sc">/</span>(<span class="dv">85</span><span class="sc">*</span><span class="dv">365</span>), <span class="co"># Tasa de mortalidad natural diaria (asumiendo una esperanza de vida de 80 años)</span></span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">rho =</span> <span class="fl">0.15</span>, <span class="co"># Tasa de vacunación</span></span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">mu =</span> <span class="fl">0.005</span> <span class="co"># Tasa de mortalidad por COVID-19</span></span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a><span class="co"># Condiciones iniciales: 1 expuesto, resto susceptible</span></span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>y0 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">S =</span> parms<span class="sc">$</span>N <span class="sc">-</span> <span class="dv">1</span>, <span class="at">E =</span> <span class="dv">1</span>, <span class="at">A =</span> <span class="dv">0</span>, <span class="at">I =</span> <span class="dv">0</span>, <span class="at">H =</span> <span class="dv">0</span>, <span class="at">R =</span> <span class="dv">0</span>, <span class="at">V =</span> <span class="dv">0</span>, <span class="at">F =</span> <span class="dv">0</span>)</span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a><span class="co"># Vector de tiempo en días</span></span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>t <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">80</span>, <span class="at">by =</span> <span class="fl">0.5</span>)</span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a><span class="co"># Solución del sistema de ODEs</span></span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>sol <span class="ot">&lt;-</span> <span class="fu">lsode</span>(<span class="at">y =</span> y0, <span class="at">times =</span> t, <span class="at">func =</span> seirhvf_model, <span class="at">parms =</span> parms)</span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a><span class="co"># Extraemos las soluciones para cada compartimento</span></span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>S <span class="ot">&lt;-</span> sol[, <span class="dv">1</span>]</span>
+<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a>E <span class="ot">&lt;-</span> sol[, <span class="dv">2</span>]</span>
+<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a>A <span class="ot">&lt;-</span> sol[, <span class="dv">3</span>]</span>
+<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a>I <span class="ot">&lt;-</span> sol[, <span class="dv">4</span>]</span>
+<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a>H <span class="ot">&lt;-</span> sol[, <span class="dv">5</span>]</span>
+<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a>R <span class="ot">&lt;-</span> sol[, <span class="dv">6</span>]</span>
+<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a>V <span class="ot">&lt;-</span> sol[, <span class="dv">7</span>]</span>
+<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a>F <span class="ot">&lt;-</span> sol[, <span class="dv">8</span>]</span>
+<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculamos Rt en cada punto del tiempo</span></span>
+<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a>Rt <span class="ot">&lt;-</span> parms<span class="sc">$</span>beta <span class="sc">*</span> S <span class="sc">/</span> (parms<span class="sc">$</span>N <span class="sc">*</span> (parms<span class="sc">$</span>gamma <span class="sc">+</span> parms<span class="sc">$</span>sigma))</span>
+<span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1"></a><span class="co"># Gráficos</span></span>
+<span id="cb7-63"><a href="#cb7-63" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>))</span>
+<span id="cb7-64"><a href="#cb7-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-65"><a href="#cb7-65" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(t, S, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">col =</span> <span class="st">"blue"</span>, <span class="at">xlab =</span> <span class="st">"Días"</span>, <span class="at">ylab =</span> <span class="st">"Número de individuos"</span>,</span>
+<span id="cb7-66"><a href="#cb7-66" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Evolución de la epidemia"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, parms<span class="sc">$</span>N))</span>
+<span id="cb7-67"><a href="#cb7-67" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(t, E, <span class="at">col =</span> <span class="st">"red"</span>)</span>
+<span id="cb7-68"><a href="#cb7-68" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(t, A, <span class="at">col =</span> <span class="st">"orange"</span>)</span>
+<span id="cb7-69"><a href="#cb7-69" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(t, I, <span class="at">col =</span> <span class="st">"green"</span>)</span>
+<span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(t, H, <span class="at">col =</span> <span class="st">"purple"</span>)</span>
+<span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(t, R, <span class="at">col =</span> <span class="st">"brown"</span>)</span>
+<span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(t, V, <span class="at">col =</span> <span class="st">"black"</span>)</span>
+<span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(t, F, <span class="at">col =</span> <span class="st">"gray"</span>)</span>
+<span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"Susceptibles"</span>, <span class="st">"Expuestos"</span>, <span class="st">"Asintomáticos"</span>, <span class="st">"Infectados"</span>, <span class="st">"Hospitalizados"</span>, <span class="st">"Recuperados"</span>, <span class="st">"Vacunados"</span>, <span class="st">"Fallecidos"</span>),</span>
+<span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"blue"</span>, <span class="st">"red"</span>, <span class="st">"orange"</span>, <span class="st">"green"</span>, <span class="st">"purple"</span>, <span class="st">"brown"</span>, <span class="st">"black"</span>, <span class="st">"gray"</span>), <span class="at">lty =</span> <span class="dv">1</span>)</span>
+<span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-77"><a href="#cb7-77" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(t, Rt, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">xlab =</span> <span class="st">"Días"</span>, <span class="at">ylab =</span> <span class="st">"Rt"</span>, <span class="at">main =</span> <span class="st">"Número reproductivo efectivo (Rt)"</span>)</span>
+<span id="cb7-78"><a href="#cb7-78" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">1</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"red"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="simulación-de-variables-via-automl" class="level2">
+<h2 class="anchored" data-anchor-id="simulación-de-variables-via-automl">Simulación de variables via AutoML</h2>
+<p>Este código utiliza la librería h2o para realizar análisis de aprendizaje automático sobre un conjunto de datos de COVID-19. La idea es predecir la gravedad de la enfermedad en función de otras variables.</p>
+<p>La librería readxl se utiliza para leer un archivo Excel y convertirlo en un data frame de R.</p>
+<ol type="1">
+<li><p>Se carga el data frame h2o_covid en la variable data.</p></li>
+<li><p>Se inicializa el cluster H2O con la función h2o.init().</p></li>
+<li><p>Se crean columnas adicionales en data llamadas S, E, R e I.</p></li>
+<li><p>Los valores de S, E y R se generan aleatoriamente, mientras que I se crea con categorías de ejemplo.</p></li>
+<li><p>Se convierte data al formato H2O con la función as.h2o().</p></li>
+<li><p>Se establece la columna de respuesta (variable dependiente) como I y se convierte a factor.</p></li>
+<li><p>Se ejecuta AutoML con 20 modelos base utilizando las columnas S, E y R como predictores y I como respuesta.</p></li>
+<li><p>Se imprime la tabla de clasificación de AutoML.</p></li>
+<li><p>Se realizan predicciones sobre los datos de prueba y se convierten las columnas data<span class="math inline"><em>I</em><em>y</em><em>p</em><em>r</em><em>e</em><em>d</em><em>i</em><em>c</em><em>t</em><em>i</em><em>o</em><em>n</em></span>predict a factores con los mismos niveles.</p></li>
+<li><p>Se crea una matriz de confusión utilizando la función confusionMatrix() de la librería caret.</p></li>
+<li><p>Se cierra la conexión H2O con h2o.shutdown().</p></li>
+</ol>
+<p><strong>Notas</strong>:</p>
+<ul>
+<li><p>Es importante asegurarse de que las columnas S, E y R contengan los valores correctos para el análisis. En el código de ejemplo se utilizan valores aleatorios, pero en un análisis real deberían contener valores relevantes.</p></li>
+<li><p>La columna de respuesta I se crea con categorías de ejemplo, pero en un análisis real debería contener los valores reales de gravedad de la enfermedad.</p></li>
+<li><p>La función h2o.na_omit() se utiliza para eliminar filas con valores faltantes antes de entrenar los modelos. Si el conjunto de datos contiene filas con valores faltantes, se recomienda utilizar esta función para asegurarse de que los modelos se entrenen con datos completos.</p></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">setwd</span>(<span class="st">"&lt;RUTA_LOCAL&gt;/Desktop/1 CoronavirusCostaRica"</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">library</span>(readxl)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>h2o_covid <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"~/Desktop/1 CoronavirusCostaRica/h2o_covid.xlsx"</span>, </span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>                        <span class="at">col_types =</span> <span class="fu">c</span>(<span class="st">"date"</span>, <span class="st">"numeric"</span>, <span class="st">"numeric"</span>))</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">View</span>(h2o_covid)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Suponiendo que h2o_covid es tu conjunto de datos, cárgalo</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> h2o_covid</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Iniciar el cluster h2o</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(h2o)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Crear las columnas 'S', 'E', 'R' e 'I' con valores de ejemplo</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Puedes reemplazar estos valores con los datos reales que necesites</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>data<span class="sc">$</span>S <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="fu">nrow</span>(data), <span class="at">min =</span> <span class="dv">0</span>, <span class="at">max =</span> <span class="dv">100</span>)  <span class="co"># Valores aleatorios entre 0 y 100</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>data<span class="sc">$</span>E <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="fu">nrow</span>(data), <span class="at">min =</span> <span class="dv">0</span>, <span class="at">max =</span> <span class="dv">100</span>)</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>data<span class="sc">$</span>R <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="fu">nrow</span>(data), <span class="at">min =</span> <span class="dv">0</span>, <span class="at">max =</span> <span class="dv">100</span>)</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>data<span class="sc">$</span>I <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">'bajo'</span>, <span class="st">'medio'</span>, <span class="st">'alto'</span>), <span class="fu">nrow</span>(data), <span class="at">replace =</span> <span class="cn">TRUE</span>)  <span class="co"># Categorías de ejemplo</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Iniciar el cluster h2o</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="fu">h2o.init</span>()</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Convertir los datos a formato h2o</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>data_h <span class="ot">&lt;-</span> <span class="fu">as.h2o</span>(data)</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Establecer la columna de respuesta (variable dependiente)</span></span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="st">'I'</span></span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Convertir la columna de respuesta a factor</span></span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>data_h[, y] <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(data_h[, y])</span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Ejecutar AutoML para 20 modelos base</span></span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>aml <span class="ot">&lt;-</span> <span class="fu">h2o.automl</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="st">'S'</span>, <span class="st">'E'</span>, <span class="st">'R'</span>), <span class="at">y =</span> y,</span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>                  <span class="at">training_frame =</span> <span class="fu">h2o.na_omit</span>(data_h),</span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>                  <span class="at">max_models =</span> <span class="dv">20</span>,</span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>                  <span class="at">seed =</span> <span class="dv">1</span>,</span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>                  <span class="at">max_runtime_secs =</span> <span class="dv">20</span>)</span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Mostrar la tabla de clasificación de AutoML</span></span>
+<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a>lb <span class="ot">&lt;-</span> aml<span class="sc">@</span>leaderboard</span>
+<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(lb)</span>
+<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a><span class="co"># Realizar predicciones sobre los datos de prueba</span></span>
+<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>prediction <span class="ot">&lt;-</span> <span class="fu">h2o.predict</span>(aml<span class="sc">@</span>leader, <span class="fu">h2o.na_omit</span>(data_h)) <span class="sc">%&gt;%</span></span>
+<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span>
+<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a><span class="co"># Asegurarse de que 'data$I' y 'prediction$predict' sean factores con los mismos niveles</span></span>
+<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>reference <span class="ot">&lt;-</span> <span class="fu">factor</span>(data<span class="sc">$</span>I, <span class="at">levels =</span> <span class="fu">union</span>(<span class="fu">levels</span>(data<span class="sc">$</span>I), <span class="fu">levels</span>(prediction<span class="sc">$</span>predict)))</span>
+<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>predictions <span class="ot">&lt;-</span> <span class="fu">factor</span>(prediction<span class="sc">$</span>predict, <span class="at">levels =</span> <span class="fu">levels</span>(reference))</span>
+<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a><span class="co"># Crear una matriz de confusión</span></span>
+<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a>confusionMatrix <span class="ot">&lt;-</span> caret<span class="sc">::</span><span class="fu">confusionMatrix</span>(reference, predictions)</span>
+<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(confusionMatrix)</span>
+<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a><span class="co"># Cerrar la conexión h2o</span></span>
+<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a><span class="fu">h2o.shutdown</span>(<span class="at">prompt =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<blockquote class="blockquote">
+<p><em>Nota archivística:</em> Imagen de referencia de la presentación original (<code>Captura de pantalla 2024-03-04 a la(s) 17.38.09.png</code>) no incluida como archivo independiente en el acervo público.</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><em>Nota archivística:</em> Imagen de referencia de la presentación original (<code>Captura de pantalla 2024-03-04 a la(s) 17.38.22.png</code>) no incluida como archivo independiente en el acervo público.</p>
+</blockquote>
+<p><strong>Modelado de Machine Learning utilizando H2O’s AutoML y la evaluación de dicho modelo mediante una matriz de confusión.</strong></p>
+<p>Se muestra la tabla de clasificación de AutoML que lista los modelos entrenados junto con su desempeño según diferentes métricas:</p>
+<ul>
+<li><code>model_id</code>: Identificación única de cada modelo generado.</li>
+<li><code>mean_per_class_error</code>: El error promedio por clase, que es la media de los errores de cada clase.</li>
+<li><code>logloss</code>: Logarithmic Loss, una medida de rendimiento donde valores más bajos indican mejores modelos.</li>
+<li><code>rmse</code>: Root Mean Square Error, que mide la diferencia entre los valores predichos y los valores reales.</li>
+<li><code>mse</code>: Mean Squared Error, que es el cuadrado del RMSE.</li>
+</ul>
+<p>Los modelos están ordenados desde el mejor rendimiento hasta el peor según la métrica que H2O AutoML considera más importante (probablemente logloss en este caso).</p>
+<p>La matriz de confusión y estadísticas asociadas para el modelo líder (el que tiene mejor desempeño):</p>
+<ul>
+<li><code>Confusion Matrix</code>: Muestra la cantidad de predicciones correctas e incorrectas. Por ejemplo, el modelo predijo correctamente 16 casos ‘altos’, pero confundió 3 casos ‘altos’ como ‘bajos’. No hubo errores entre ‘alto’ y ‘medio’.</li>
+<li><code>Accuracy</code>: La precisión global del modelo es del 85.96%, lo cual es bastante bueno.</li>
+<li><code>95% CI</code>: El intervalo de confianza del 95% para la precisión del modelo. Está entre 74.21% y 93.74%, lo cual indica que estamos bastante seguros de que la precisión real del modelo está dentro de este rango.</li>
+<li><code>No Information Rate</code>: Es la tasa de aciertos que se obtendría si siempre se predijera la categoría más frecuente sin usar el modelo.</li>
+<li><code>P-Value [Acc &gt; NIR]</code>: Es un valor p que nos indica si el modelo es significativamente mejor que el No Information Rate. Un valor muy pequeño (2.596e-14) sugiere que el modelo es significativamente mejor.</li>
+<li><code>Kappa</code>: El estadístico Kappa mide la concordancia entre las predicciones y los valores verdaderos, ajustado por la concordancia que podría ocurrir por azar. Un valor de 0.7895 indica una buena concordancia.</li>
+<li><code>Mcnemar's Test P-Value</code>: No aplicable aquí, ya que este test es relevante para comparar dos modelos.</li>
+</ul>
+<p>Las <code>Statistics by Class</code> muestran la sensibilidad, especificidad, valor predictivo positivo y negativo, prevalencia, tasa de detección y prevalencia de detección para cada una de las categorías ‘alto’, ‘bajo’ y ‘medio’. Estos indicadores son importantes para evaluar la capacidad del modelo para clasificar correctamente cada categoría individual. Por ejemplo, la sensibilidad para la clase ‘alto’ es de 0.8889, lo que significa que el modelo es muy bueno para identificar correctamente los casos ‘altos’. La ‘Balanced Accuracy’ para cada clase ofrece una visión de la precisión del modelo en todas las clases, equilibrando el desempeño entre clases con diferentes tamaños de muestra.</p>
+<p>En general, los resultados sugieren que el modelo es bastante bueno para predecir las categorías ‘alto’, ‘bajo’ y ‘medio’, con una precisión global alta y un buen balance entre sensibilidad y especificidad para cada clase.</p>
+</section>
+<section id="modelos-estimación-por-ml" class="level2">
+<h2 class="anchored" data-anchor-id="modelos-estimación-por-ml">Modelos Estimación por ML</h2>
+<p>Este es un script de R que realiza los siguientes pasos:</p>
+<ol type="1">
+<li><p>Carga las librerías tidyverse, lubridate, ranger y ggplot2.</p></li>
+<li><p>Lee un archivo CSV llamado ‘Covid19CRChat.csv’ y lo almacena en un dataframe llamado df.</p></li>
+<li><p>Convierte la columna ‘Date’ a formato datetime y ordena el dataframe por fecha.</p></li>
+<li><p>Crea nuevas características de retraso para las columnas ‘cases’, ‘deaths’ y ‘recovered’.</p></li>
+<li><p>Elimina las filas con valores NaN que son el resultado de las características de retraso.</p></li>
+<li><p>Reconstruye el modelo con los mismos parámetros y entrena con todo el conjunto de datos.</p></li>
+<li><p>Divide el conjunto de datos en entrenamiento y prueba. Selecciona las columnas necesarias en los conjuntos de entrenamiento y prueba.</p></li>
+<li><p>Realiza predicciones para los conjuntos de entrenamiento y prueba con el modelo reconstruido.</p></li>
+<li><p>Prepara un dataframe llamado future_weeks con los retrasos correctos para hacer predicciones para las próximas 4 semanas.</p></li>
+<li><p>Realiza predicciones para las próximas 4 semanas con el modelo reconstruido.</p></li>
+<li><p>Grafica los resultados, incluyendo las predicciones para el conjunto de entrenamiento, prueba y las próximas 4 semanas.</p></li>
+</ol>
+<p>El script utiliza el algoritmo de bosques aleatorios implementado en la librería ranger para realizar predicciones de casos de COVID-19. Además, utiliza la librería lubridate para trabajar con fechas y la librería ggplot2 para generar gráficos.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>Covid19CRChat <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"~/Desktop/1 CoronavirusCostaRica/Covid19CRChat.csv"</span>, <span class="at">sep=</span><span class="st">";"</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">View</span>(Covid19CRChat)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(lubridate)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ranger)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(caret)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Cargar el archivo CSV simplificado</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">'Covid19CRChat.csv'</span>, <span class="at">sep=</span><span class="st">';'</span>)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Convertir 'Date' a datetime y ordenar el dataframe por fecha</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>Date <span class="ot">&lt;-</span> <span class="fu">dmy</span>(df<span class="sc">$</span>Date)</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(Date)</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Ingeniería de características: Crear características de retraso</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>cases_lag1 <span class="ot">&lt;-</span> <span class="fu">lag</span>(df<span class="sc">$</span>cases, <span class="dv">1</span>)</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>cases_lag2 <span class="ot">&lt;-</span> <span class="fu">lag</span>(df<span class="sc">$</span>cases, <span class="dv">2</span>)</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Eliminar las filas con valores NaN que son el resultado de las características de retraso</span></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(df)</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Definir las características y el objetivo</span></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span> <span class="fu">select</span>(Week, cases_lag1, cases_lag2)</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> df<span class="sc">$</span>cases</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Inicializar el validador cruzado de series temporales</span></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>tscv <span class="ot">&lt;-</span> <span class="fu">createTimeSlices</span>(<span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(X), <span class="at">initialWindow =</span> <span class="fu">nrow</span>(X) <span class="sc">-</span> <span class="dv">5</span>, <span class="at">horizon =</span> <span class="dv">1</span>, <span class="at">fixedWindow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Inicializar el modelo</span></span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">ranger</span>(cases <span class="sc">~</span> ., <span class="at">data =</span> df, <span class="at">num.trees =</span> <span class="dv">100</span>, <span class="at">importance =</span> <span class="st">'permutation'</span>)</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Realizar la validación cruzada de series temporales</span></span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(tscv<span class="sc">$</span>test)){</span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Seleccionar las filas para entrenamiento y prueba</span></span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>  X_train <span class="ot">&lt;-</span> X[tscv<span class="sc">$</span>train[[i]], ]</span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>  X_test <span class="ot">&lt;-</span> X[tscv<span class="sc">$</span>test[[i]], ]</span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>  y_train <span class="ot">&lt;-</span> y[tscv<span class="sc">$</span>train[[i]]]</span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>  y_test <span class="ot">&lt;-</span> y[tscv<span class="sc">$</span>test[[i]]]</span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Crear un dataframe de entrenamiento temporal para entrenar el modelo</span></span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a>  temp_train_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Week =</span> X_train<span class="sc">$</span>Week, <span class="at">cases_lag1 =</span> X_train<span class="sc">$</span>cases_lag1, <span class="at">cases_lag2 =</span> X_train<span class="sc">$</span>cases_lag2, <span class="at">cases =</span> y_train)</span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Entrenar el modelo</span></span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a>  model <span class="ot">&lt;-</span> <span class="fu">ranger</span>(cases <span class="sc">~</span> ., <span class="at">data =</span> temp_train_df, <span class="at">num.trees =</span> <span class="dv">100</span>, <span class="at">importance =</span> <span class="st">'permutation'</span>)</span>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Crear un dataframe de prueba temporal para hacer predicciones</span></span>
+<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a>  temp_test_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Week =</span> X_test<span class="sc">$</span>Week, <span class="at">cases_lag1 =</span> X_test<span class="sc">$</span>cases_lag1, <span class="at">cases_lag2 =</span> X_test<span class="sc">$</span>cases_lag2)</span>
+<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Hacer predicciones</span></span>
+<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a>  y_pred <span class="ot">&lt;-</span> <span class="fu">predict</span>(model, temp_test_df)<span class="sc">$</span>predictions</span>
+<span id="cb9-53"><a href="#cb9-53" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb9-54"><a href="#cb9-54" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Calcular métricas</span></span>
+<span id="cb9-55"><a href="#cb9-55" aria-hidden="true" tabindex="-1"></a>  rmse <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((y_test <span class="sc">-</span> y_pred)<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb9-56"><a href="#cb9-56" aria-hidden="true" tabindex="-1"></a>  mae <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">abs</span>(y_test <span class="sc">-</span> y_pred))</span>
+<span id="cb9-57"><a href="#cb9-57" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb9-58"><a href="#cb9-58" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">'Test RMSE: %.2f, Test MAE: %.2f</span><span class="sc">\n</span><span class="st">'</span>, rmse, mae))</span>
+<span id="cb9-59"><a href="#cb9-59" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-60"><a href="#cb9-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-61"><a href="#cb9-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-62"><a href="#cb9-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-63"><a href="#cb9-63" aria-hidden="true" tabindex="-1"></a><span class="co"># Entrenar el modelo en todo el conjunto de datos</span></span>
+<span id="cb9-64"><a href="#cb9-64" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">ranger</span>(cases <span class="sc">~</span> ., <span class="at">data =</span> df, <span class="at">num.trees =</span> <span class="dv">100</span>, <span class="at">importance =</span> <span class="st">'permutation'</span>)</span>
+<span id="cb9-65"><a href="#cb9-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-66"><a href="#cb9-66" aria-hidden="true" tabindex="-1"></a><span class="co"># Las demoras se deben tomar de los últimos valores del conjunto de datos original</span></span>
+<span id="cb9-67"><a href="#cb9-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-68"><a href="#cb9-68" aria-hidden="true" tabindex="-1"></a><span class="co"># Obtener los últimos valores conocidos de 'cases' para retrasar</span></span>
+<span id="cb9-69"><a href="#cb9-69" aria-hidden="true" tabindex="-1"></a>last_cases <span class="ot">&lt;-</span> <span class="fu">tail</span>(df<span class="sc">$</span>cases, <span class="dv">2</span>)</span>
+<span id="cb9-70"><a href="#cb9-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-71"><a href="#cb9-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-72"><a href="#cb9-72" aria-hidden="true" tabindex="-1"></a><span class="co"># Preparar el DataFrame future_weeks con los retrasos correctos</span></span>
+<span id="cb9-73"><a href="#cb9-73" aria-hidden="true" tabindex="-1"></a>future_weeks <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb9-74"><a href="#cb9-74" aria-hidden="true" tabindex="-1"></a>  <span class="at">Week =</span> <span class="fu">seq</span>(<span class="fu">max</span>(df<span class="sc">$</span>Week) <span class="sc">+</span> <span class="dv">1</span>, <span class="fu">max</span>(df<span class="sc">$</span>Week) <span class="sc">+</span> <span class="dv">4</span>),</span>
+<span id="cb9-75"><a href="#cb9-75" aria-hidden="true" tabindex="-1"></a>  <span class="at">cases_lag1 =</span> <span class="fu">c</span>(<span class="fu">rev</span>(last_cases), <span class="fu">rep</span>(last_cases[<span class="dv">2</span>], <span class="dv">2</span>)),</span>
+<span id="cb9-76"><a href="#cb9-76" aria-hidden="true" tabindex="-1"></a>  <span class="at">cases_lag2 =</span> <span class="fu">c</span>(last_cases, <span class="fu">rep</span>(last_cases[<span class="dv">2</span>], <span class="dv">2</span>))</span>
+<span id="cb9-77"><a href="#cb9-77" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-78"><a href="#cb9-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-79"><a href="#cb9-79" aria-hidden="true" tabindex="-1"></a><span class="co"># Asegurarse de que las columnas estén en el mismo orden que en el modelo</span></span>
+<span id="cb9-80"><a href="#cb9-80" aria-hidden="true" tabindex="-1"></a>future_weeks <span class="ot">&lt;-</span> future_weeks[, <span class="fu">c</span>(<span class="st">"Week"</span>, <span class="st">"cases_lag1"</span>, <span class="st">"cases_lag2"</span>)]</span>
+<span id="cb9-81"><a href="#cb9-81" aria-hidden="true" tabindex="-1"></a>future_weeks</span>
+<span id="cb9-82"><a href="#cb9-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-83"><a href="#cb9-83" aria-hidden="true" tabindex="-1"></a><span class="co"># Extraer el modelo entrenado del objeto ranger</span></span>
+<span id="cb9-84"><a href="#cb9-84" aria-hidden="true" tabindex="-1"></a>trained_model <span class="ot">&lt;-</span> model<span class="sc">$</span>forest</span>
+<span id="cb9-85"><a href="#cb9-85" aria-hidden="true" tabindex="-1"></a>trained_model</span>
+<span id="cb9-86"><a href="#cb9-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-87"><a href="#cb9-87" aria-hidden="true" tabindex="-1"></a><span class="co"># Convertir future_weeks a una matriz, ya que predict() espera una matriz para modelos de bosque aleatorio</span></span>
+<span id="cb9-88"><a href="#cb9-88" aria-hidden="true" tabindex="-1"></a>future_weeks_matrix <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(future_weeks)</span>
+<span id="cb9-89"><a href="#cb9-89" aria-hidden="true" tabindex="-1"></a>future_weeks_matrix</span>
+<span id="cb9-90"><a href="#cb9-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-91"><a href="#cb9-91" aria-hidden="true" tabindex="-1"></a><span class="co"># Reconstruir el modelo con los mismos parámetros y entrenar con todo el conjunto de datos</span></span>
+<span id="cb9-92"><a href="#cb9-92" aria-hidden="true" tabindex="-1"></a>reconstructed_model <span class="ot">&lt;-</span> <span class="fu">ranger</span>(</span>
+<span id="cb9-93"><a href="#cb9-93" aria-hidden="true" tabindex="-1"></a>  <span class="at">formula =</span> cases <span class="sc">~</span> Week <span class="sc">+</span> cases_lag1 <span class="sc">+</span> cases_lag2,</span>
+<span id="cb9-94"><a href="#cb9-94" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> df,</span>
+<span id="cb9-95"><a href="#cb9-95" aria-hidden="true" tabindex="-1"></a>  <span class="at">num.trees =</span> <span class="dv">100</span>,</span>
+<span id="cb9-96"><a href="#cb9-96" aria-hidden="true" tabindex="-1"></a>  <span class="at">importance =</span> <span class="st">'permutation'</span></span>
+<span id="cb9-97"><a href="#cb9-97" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-98"><a href="#cb9-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-99"><a href="#cb9-99" aria-hidden="true" tabindex="-1"></a><span class="co"># Asegurarse de que las columnas en future_weeks estén en el mismo orden que en el modelo</span></span>
+<span id="cb9-100"><a href="#cb9-100" aria-hidden="true" tabindex="-1"></a>future_weeks_reconstructed <span class="ot">&lt;-</span> future_weeks[, <span class="fu">c</span>(<span class="st">"Week"</span>, <span class="st">"cases_lag1"</span>, <span class="st">"cases_lag2"</span>)]</span>
+<span id="cb9-101"><a href="#cb9-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-102"><a href="#cb9-102" aria-hidden="true" tabindex="-1"></a><span class="co"># Hacer predicciones para las próximas 4 semanas con el modelo reconstruido</span></span>
+<span id="cb9-103"><a href="#cb9-103" aria-hidden="true" tabindex="-1"></a>future_preds_reconstructed <span class="ot">&lt;-</span> <span class="fu">predict</span>(reconstructed_model, future_weeks_reconstructed)<span class="sc">$</span>predictions</span>
+<span id="cb9-104"><a href="#cb9-104" aria-hidden="true" tabindex="-1"></a>future_preds <span class="ot">&lt;-</span> future_preds_reconstructed</span>
+<span id="cb9-105"><a href="#cb9-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-106"><a href="#cb9-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-107"><a href="#cb9-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-108"><a href="#cb9-108" aria-hidden="true" tabindex="-1"></a><span class="co"># Graficar los casos reales y predichos incluyendo las predicciones futuras</span></span>
+<span id="cb9-109"><a href="#cb9-109" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb9-110"><a href="#cb9-110" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> df, <span class="fu">aes</span>(<span class="at">x =</span> Date, <span class="at">y =</span> cases), <span class="at">color =</span> <span class="st">'blue'</span>, <span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb9-111"><a href="#cb9-111" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> <span class="fu">data.frame</span>(<span class="at">Date =</span> <span class="fu">seq.Date</span>(<span class="fu">max</span>(df<span class="sc">$</span>Date), <span class="at">by =</span> <span class="st">"week"</span>, <span class="at">length.out =</span> <span class="dv">5</span>)[<span class="sc">-</span><span class="dv">1</span>], <span class="at">cases =</span> future_preds),</span>
+<span id="cb9-112"><a href="#cb9-112" aria-hidden="true" tabindex="-1"></a>            <span class="fu">aes</span>(<span class="at">x =</span> Date, <span class="at">y =</span> cases), <span class="at">color =</span> <span class="st">'red'</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb9-113"><a href="#cb9-113" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">'COVID-19 Cases Prediction'</span>, <span class="at">x =</span> <span class="st">'Date'</span>, <span class="at">y =</span> <span class="st">'Weekly Cases'</span>) <span class="sc">+</span></span>
+<span id="cb9-114"><a href="#cb9-114" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb9-115"><a href="#cb9-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-116"><a href="#cb9-116" aria-hidden="true" tabindex="-1"></a><span class="co"># Dividir el conjunto de datos en entrenamiento y prueba nuevamente</span></span>
+<span id="cb9-117"><a href="#cb9-117" aria-hidden="true" tabindex="-1"></a>train <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span> <span class="fu">filter</span>(Date <span class="sc">&lt;</span> <span class="fu">as.Date</span>(<span class="st">'2023-10-01'</span>))</span>
+<span id="cb9-118"><a href="#cb9-118" aria-hidden="true" tabindex="-1"></a>test <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span> <span class="fu">filter</span>(Date <span class="sc">&gt;=</span> <span class="fu">as.Date</span>(<span class="st">'2023-10-01'</span>))</span>
+<span id="cb9-119"><a href="#cb9-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-120"><a href="#cb9-120" aria-hidden="true" tabindex="-1"></a><span class="co"># Ya tenemos un modelo entrenado en todo el conjunto de datos, así que hagamos predicciones para los conjuntos de entrenamiento y prueba</span></span>
+<span id="cb9-121"><a href="#cb9-121" aria-hidden="true" tabindex="-1"></a>train_preds <span class="ot">&lt;-</span> <span class="fu">predict</span>(model, train <span class="sc">%&gt;%</span> <span class="fu">select</span>(Week, cases_lag1, cases_lag2))<span class="sc">$</span>predictions</span>
+<span id="cb9-122"><a href="#cb9-122" aria-hidden="true" tabindex="-1"></a>test_preds <span class="ot">&lt;-</span> <span class="fu">predict</span>(model, test <span class="sc">%&gt;%</span> <span class="fu">select</span>(Week, cases_lag1, cases_lag2))<span class="sc">$</span>predictions</span>
+<span id="cb9-123"><a href="#cb9-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-124"><a href="#cb9-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-125"><a href="#cb9-125" aria-hidden="true" tabindex="-1"></a><span class="co"># Asegurarse de que las columnas en los conjuntos de entrenamiento y prueba coincidan con las del modelo</span></span>
+<span id="cb9-126"><a href="#cb9-126" aria-hidden="true" tabindex="-1"></a>train_selected <span class="ot">&lt;-</span> train <span class="sc">%&gt;%</span> <span class="fu">select</span>(Week, cases_lag1, cases_lag2)</span>
+<span id="cb9-127"><a href="#cb9-127" aria-hidden="true" tabindex="-1"></a>test_selected <span class="ot">&lt;-</span> test <span class="sc">%&gt;%</span> <span class="fu">select</span>(Week, cases_lag1, cases_lag2)</span>
+<span id="cb9-128"><a href="#cb9-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-129"><a href="#cb9-129" aria-hidden="true" tabindex="-1"></a><span class="co"># Reconstruir el modelo con los mismos parámetros y entrenar con todo el conjunto de datos</span></span>
+<span id="cb9-130"><a href="#cb9-130" aria-hidden="true" tabindex="-1"></a>reconstructed_model <span class="ot">&lt;-</span> <span class="fu">ranger</span>(</span>
+<span id="cb9-131"><a href="#cb9-131" aria-hidden="true" tabindex="-1"></a>  <span class="at">formula =</span> cases <span class="sc">~</span> Week <span class="sc">+</span> cases_lag1 <span class="sc">+</span> cases_lag2,</span>
+<span id="cb9-132"><a href="#cb9-132" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> df,</span>
+<span id="cb9-133"><a href="#cb9-133" aria-hidden="true" tabindex="-1"></a>  <span class="at">num.trees =</span> <span class="dv">100</span>,</span>
+<span id="cb9-134"><a href="#cb9-134" aria-hidden="true" tabindex="-1"></a>  <span class="at">importance =</span> <span class="st">'permutation'</span></span>
+<span id="cb9-135"><a href="#cb9-135" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-136"><a href="#cb9-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-137"><a href="#cb9-137" aria-hidden="true" tabindex="-1"></a><span class="co"># Asegurarse de que las columnas en los conjuntos de entrenamiento y prueba coincidan con las del modelo</span></span>
+<span id="cb9-138"><a href="#cb9-138" aria-hidden="true" tabindex="-1"></a>train_selected <span class="ot">&lt;-</span> train <span class="sc">%&gt;%</span> <span class="fu">select</span>(Week, cases_lag1, cases_lag2)</span>
+<span id="cb9-139"><a href="#cb9-139" aria-hidden="true" tabindex="-1"></a>test_selected <span class="ot">&lt;-</span> test <span class="sc">%&gt;%</span> <span class="fu">select</span>(Week, cases_lag1, cases_lag2)</span>
+<span id="cb9-140"><a href="#cb9-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-141"><a href="#cb9-141" aria-hidden="true" tabindex="-1"></a><span class="co"># Hacer predicciones para los conjuntos de entrenamiento y prueba con el modelo reconstruido</span></span>
+<span id="cb9-142"><a href="#cb9-142" aria-hidden="true" tabindex="-1"></a>train_preds_reconstructed <span class="ot">&lt;-</span> <span class="fu">predict</span>(reconstructed_model, train_selected)<span class="sc">$</span>predictions</span>
+<span id="cb9-143"><a href="#cb9-143" aria-hidden="true" tabindex="-1"></a>test_preds_reconstructed <span class="ot">&lt;-</span> <span class="fu">predict</span>(reconstructed_model, test_selected)<span class="sc">$</span>predictions</span>
+<span id="cb9-144"><a href="#cb9-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-145"><a href="#cb9-145" aria-hidden="true" tabindex="-1"></a>train_preds <span class="ot">&lt;-</span> train_preds_reconstructed</span>
+<span id="cb9-146"><a href="#cb9-146" aria-hidden="true" tabindex="-1"></a>test_preds <span class="ot">&lt;-</span> test_preds_reconstructed</span>
+<span id="cb9-147"><a href="#cb9-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-148"><a href="#cb9-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-149"><a href="#cb9-149" aria-hidden="true" tabindex="-1"></a><span class="co"># Ahora grafiquemos todo</span></span>
+<span id="cb9-150"><a href="#cb9-150" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb9-151"><a href="#cb9-151" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> train, <span class="fu">aes</span>(<span class="at">x =</span> Date, <span class="at">y =</span> cases), <span class="at">color =</span> <span class="st">'blue'</span>, <span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb9-152"><a href="#cb9-152" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> train, <span class="fu">aes</span>(<span class="at">x =</span> Date, <span class="at">y =</span> train_preds), <span class="at">color =</span> <span class="st">'green'</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb9-153"><a href="#cb9-153" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> test, <span class="fu">aes</span>(<span class="at">x =</span> Date, <span class="at">y =</span> cases), <span class="at">color =</span> <span class="st">'orange'</span>, <span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb9-154"><a href="#cb9-154" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> test, <span class="fu">aes</span>(<span class="at">x =</span> Date, <span class="at">y =</span> test_preds), <span class="at">color =</span> <span class="st">'red'</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb9-155"><a href="#cb9-155" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> <span class="fu">data.frame</span>(<span class="at">Date =</span> <span class="fu">seq.Date</span>(<span class="fu">max</span>(test<span class="sc">$</span>Date), <span class="at">by =</span> <span class="st">"week"</span>, <span class="at">length.out =</span> <span class="dv">5</span>)[<span class="sc">-</span><span class="dv">1</span>], <span class="at">cases =</span> future_preds),</span>
+<span id="cb9-156"><a href="#cb9-156" aria-hidden="true" tabindex="-1"></a>            <span class="fu">aes</span>(<span class="at">x =</span> Date, <span class="at">y =</span> cases), <span class="at">color =</span> <span class="st">'purple'</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb9-157"><a href="#cb9-157" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">'COVID-19 Cases Prediction with Model'</span>, <span class="at">x =</span> <span class="st">'Date'</span>, <span class="at">y =</span> <span class="st">'Weekly Cases'</span>) <span class="sc">+</span></span>
+<span id="cb9-158"><a href="#cb9-158" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb9-159"><a href="#cb9-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-160"><a href="#cb9-160" aria-hidden="true" tabindex="-1"></a><span class="co"># Crear un DataFrame para las predicciones futuras con las fechas correspondientes</span></span>
+<span id="cb9-161"><a href="#cb9-161" aria-hidden="true" tabindex="-1"></a>future_dates <span class="ot">&lt;-</span> <span class="fu">seq.Date</span>(<span class="fu">max</span>(test<span class="sc">$</span>Date), <span class="at">by =</span> <span class="st">"week"</span>, <span class="at">length.out =</span> <span class="dv">5</span>)[<span class="sc">-</span><span class="dv">1</span>]</span>
+<span id="cb9-162"><a href="#cb9-162" aria-hidden="true" tabindex="-1"></a>future_cases_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb9-163"><a href="#cb9-163" aria-hidden="true" tabindex="-1"></a>  <span class="at">Date =</span> future_dates,</span>
+<span id="cb9-164"><a href="#cb9-164" aria-hidden="true" tabindex="-1"></a>  <span class="at">Predicted_Cases =</span> future_preds</span>
+<span id="cb9-165"><a href="#cb9-165" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-166"><a href="#cb9-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-167"><a href="#cb9-167" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(future_cases_df)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+
+
+</section>
+
+</main> <!-- /main -->
+<footer class="pie-ucr" role="contentinfo" aria-label="Pie de sitio oficial Universidad de Costa Rica">
+  <div class="pie-ucr-inner">
+    <div class="pie-ucr-firma">
+      <a href="https://www.ucr.ac.cr/" target="_blank" rel="noopener noreferrer" aria-label="Universidad de Costa Rica">
+        <img src="assets/identidad-ucr/firma-promocional-blanco.png" alt="UCR — Universidad de Costa Rica">
+      </a>
+      <span data-i18n="footer.addr">Ciudad Universitaria Rodrigo Facio · San Pedro de Montes de Oca, San José</span>
+    </div>
+    <div class="pie-ucr-col">
+      <strong data-i18n="footer.col1.title">Centro de Investigación Observatorio del Desarrollo (CIOdD)</strong><br>
+      <span data-i18n="footer.col1.proj">Proyecto UCR 748-C0-245 · MEGAREPOSITORIO COVID-19 Costa Rica</span><br>
+      <span data-i18n="footer.col1.tel">Teléfono: (506) 2511-2870 · Sitio institucional:</span> <a href="https://odd.ucr.ac.cr/" target="_blank" rel="noopener noreferrer">www.odd.ucr.ac.cr</a>
+    </div>
+    <div class="pie-ucr-col">
+      <strong data-i18n="footer.col2.title">Licenciamiento Dual de Ciencia Abierta</strong><br>
+      <span data-i18n="footer.col2.code">Sistema y portal (A. Gómez Meléndez):</span> <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL v3.0 (GPL-3.0-only)</a><br>
+      <span data-i18n="footer.col2.data">Datos abiertos, mapas y materiales:</span> <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer" data-i18n="footer.col2.cc">CC BY 4.0 Internacional</a>
+    </div>
+    <div class="pie-ucr-col">
+      <strong data-i18n="footer.col3.title">Gobernanza y Accesibilidad</strong><br>
+      <a href="accesibilidad.html" data-i18n="footer.col3.a11y">Declaración de Accesibilidad (CI-10-2025 · WCAG 2.2 AA)</a><br>
+      <a href="glosario.html" data-i18n="footer.col3.meth">Metodología, Privacidad (Ley 8968) y Ciberseguridad</a><br>
+      <a href="proyecto-historia.html" data-i18n="footer.col3.net">Red de Colaboración, Equipo y Premios</a>
+    </div>
+  </div>
+  <div class="pie-ucr-legal">
+    <span data-i18n="footer.copy">© 2026 Agustín Gómez Meléndez (Sistema y Portal · CIOdD-UCR) · Acervo 2020–2024 Proyecto UCR 748-C0-245 · Identidad ODI-UCR (2019)</span>
+    <span data-i18n="footer.version">v1.5 · Bilingüe ES/EN · WCAG 2.2 AA · Auditoría 8/8 PASS</span>
+  </div>
+</footer>
+<script src="assets/ucr-a11y.js" defer=""></script>
+<script src="assets/ucr-i18n.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/agmelendez\.github\.io\/portalcovid19ciodducr");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
