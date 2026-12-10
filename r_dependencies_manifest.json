@@ -1,0 +1,93 @@
+{
+  "schema": "FAIR4RS-R-Dependencies-v1",
+  "generated_at": "2026-12-08T08:56:11-0600",
+  "r_version": "R version 4.0.2 (2020-06-22)",
+  "platform": "x86_64-apple-darwin17.0",
+  "packages": [
+    {
+      "package": "readxl",
+      "version": "1.4.1",
+      "installed": true
+    },
+    {
+      "package": "readr",
+      "version": "2.1.3",
+      "installed": true
+    },
+    {
+      "package": "dplyr",
+      "version": "1.0.10",
+      "installed": true
+    },
+    {
+      "package": "tidyr",
+      "version": "1.2.1",
+      "installed": true
+    },
+    {
+      "package": "lubridate",
+      "version": "1.9.0",
+      "installed": true
+    },
+    {
+      "package": "haven",
+      "version": "2.5.1",
+      "installed": true
+    },
+    {
+      "package": "sf",
+      "version": "1.0-9",
+      "installed": true
+    },
+    {
+      "package": "rmapshaper",
+      "version": "0.4.6",
+      "installed": true
+    },
+    {
+      "package": "jsonlite",
+      "version": "1.8.4",
+      "installed": true
+    },
+    {
+      "package": "htmltools",
+      "version": "0.5.4",
+      "installed": true
+    },
+    {
+      "package": "stringr",
+      "version": "1.5.0",
+      "installed": true
+    },
+    {
+      "package": "purrr",
+      "version": "1.0.1",
+      "installed": true
+    },
+    {
+      "package": "EpiEstim",
+      "version": "2.2-4",
+      "installed": true
+    },
+    {
+      "package": "deSolve",
+      "version": "1.30",
+      "installed": true
+    },
+    {
+      "package": "shiny",
+      "version": "1.7.4",
+      "installed": true
+    },
+    {
+      "package": "knitr",
+      "version": "1.41",
+      "installed": true
+    },
+    {
+      "package": "rmarkdown",
+      "version": "2.19",
+      "installed": true
+    }
+  ]
+}

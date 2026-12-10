@@ -1,0 +1,50 @@
+---
+title: "About the Project, Privacy, Cybersecurity & WCAG 2.2 AA"
+subtitle: "Institutional Governance, Law No. 8968 Disclosure Control, Security Audit (8/8 PASS) & Accessibility Statement · CIOdD-UCR"
+lang: en
+toc: true
+---
+
+<div class="manual-breadcrumb">
+  <a class="btn-ucr-sec" href="en-index.html">&larr; Back to English Portal</a>
+  <a class="btn-ucr-sec" href="en-open-data.html">Open Data Catalog (16 Products)</a>
+  <a class="btn-ucr-sec" href="proyecto-historia.html">Ver Historia y Red en Español (ES)</a>
+</div>
+
+## 1. Project Overview & Inter-institutional Network {#project}
+
+The **COVID-19 Costa Rica MEGAREPOSITORY** preserves the scientific, statistical, geospatial, and computational legacy of **University of Costa Rica Project `748-C0-245`**, led by the **Development Observatory Research Center (CIOdD-UCR)** between March 2020 and August 2024.
+
+- **UCR Academic Units (8):** Development Observatory (CIOdD), School of Public Administration (EAP), School of Statistics (EEs), School of Geography (EG), Psychological Research Institute (IIP), Central American Population Center (CCP), Western Campus–Industrial Engineering, and Health Research Institute (INISA).
+- **National Public & Inter-University Partners:** Ministry of Health of Costa Rica (MINSA), Ministry of National Planning and Economic Policy (MIDEPLAN), Costa Rican Social Security Fund (CCSS), National Institute of Statistics and Censuses (INEC), Joint Institute for Social Aid (IMAS), Ministry of Science, Innovation, Technology and Telecommunications (MICITT), National University (UNA), State Distance University (UNED), and National Council of Rectors (CONARE).
+- **Dual Open Science Licensing &amp; Differentiated Authorship:**
+  - **MEGAREPOSITORY System, reproducible ETL pipelines &amp; Quarto web portal (2026):** `GNU GPL-3.0-only` (`LICENSE`), sole authorship and Copyright &copy; 2026 **Agustín Gómez Meléndez** (institutional affiliation: CIOdD-UCR).
+  - **Open datasets, WGS84 cartography, reports, anonymized surveys &amp; historical project models (2020–2024):** Free use under `CC BY 4.0 International` (data &amp; materials, `LICENSE-DATA-CC-BY-4.0.txt`) and `GNU GPL-3.0-only` (historical models), collective authorship of **UCR Project 748-C0-245** (Gómez Meléndez, A., Rojas Rojas, G., Romero Redondo, R., &amp; CIOdD-UCR Interdisciplinary Team).
+- **Technological Acknowledgment:** Developed with the support of a special **Google Antigravity** license for engineering, scientific curation, and portal development.
+
+## 2. Methodology, Privacy (Law No. 8968) & Cybersecurity {#methodology-privacy}
+
+### Epidemiological Data Continuity
+Following the ransomware cyberattack against CCSS institutional systems on **May 30–31, 2022**, Costa Rica's continuous daily epidemiological time series was interrupted. To maintain full scientific integrity, this portal explicitly separates:
+
+1. **Continuous Daily Series (`archived` · 816 consecutive days):** March 6, 2020 through May 30, 2022 (904,934 cumulative cases and 8,525 deaths verified identically across national, cantonal, and district products).
+2. **Extended Weekly Post-Cyberattack Series (`post-apagón` · 235 Epidemiological Weeks):** March 2020 through August 2024 (`producto04_serie_semanal_post_apagon`), plus 707 daily pediatric hospitalization records from the National Children's Hospital (HNN).
+
+### Personal Data Protection (Costa Rica Law No. 8968)
+- **Zero PII in public products:** All 4 national survey datasets (5,883 respondents) were stripped of direct identifiers (names, phone numbers, national IDs) and verified programmatically (`00_protocolo_anonimizacion_ley8968.R`).
+- **Verified *k*-anonymity (*k* ≥ 5):** All 4 public MINSA contingency tables (14,767 cells) suppress any cell with `1 <= n < 5` to prevent indirect re-identification.
+- **Strict Quarantine:** Sensitive source files remain isolated in `99_CUARENTENA_AUDITORIA_PRIVACIDAD/` and are blocked from publication and version control via hardened `.gitignore` rules.
+
+### Automated Cybersecurity Gate (`SEC-01`–`SEC-08` · 8/8 PASS)
+Every release of this static portal passes `03_auditoria_seguridad_prepublicacion.py` verifying: zero secrets/tokens in code, zero legacy jQuery or unpinned CDN scripts, zero unsafe raw HTML DOM injection sinks (CWE-79 safe), zero hardcoded local user paths, zero CSV formula-injection characters, and strict security header templates (`_headers`, `.htaccess.example`, `SECURITY.md`, `.well-known/security.txt`).
+
+## 3. Web Accessibility Statement (WCAG 2.2 Level AA) {#accessibility}
+
+The **CIOdD-UCR** commits to maintaining full digital accessibility across the **COVID-19 Costa Rica MEGAREPOSITORY** in compliance with **Costa Rica Law No. 7600**, **UCR Institutional Guideline CI-10-2025**, and **W3C WCAG 2.2 Level AA**:
+
+- **Verified High-Contrast Flat Identity (ODI-UCR Manual, 3rd ed., 2019):** UCR Blue top banner `#005da4` with white text (**6.77:1 AA**), body text `#1A1A1A` on `#FFFFFF` (**17.40:1 AAA**), headings `#004488` (**9.62:1 AAA**), official dark-gray footer `#323232` (**12.82:1 AAA**), and all status badges verified above **6.59:1**.
+- **Interactive Accessibility Bar (`ucr-a11y.js`):** Available on every page via mouse, touch, or keyboard (`Tab`/`Shift+Tab` modal focus trap, `Escape` to close), offering text scaling (90%–135%), **WCAG AAA High Contrast mode (21:1)**, grayscale, generous reading spacing (WCAG 1.4.12), permanent link underlining, horizontal reading guide, and reduced motion.
+- **CVD-Safe Visualizations & Tabular Equivalence:** All charts and choropleth maps use color-vision-deficiency-safe palettes (**Paul Tol**, **Okabe-Ito**, **Viridis**) paired with semantic HTML data tables (`scope="col"`) and direct CSV/GeoJSON downloads.
+- **Keyboard & Touch Targets:** Minimum **44 × 44 px** touch targets (WCAG 2.5.8), visible high-contrast focus outlines (`3px solid #005da4`), sequential heading hierarchy (`H1 → H2 → H3`), and native `<dialog>` lightbox controls.
+- **Last Accessibility & QA Audit:** **Local MVP v1.4 — Phase 4 Integral QA & WCAG 2.2 AA Audit (December 3, 2026)**.
+- **Contact:** Development Observatory Research Center (CIOdD), University of Costa Rica · [odd.ucr.ac.cr](https://odd.ucr.ac.cr/) · Phone: +506 2511-2870.

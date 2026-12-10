@@ -1,0 +1,323 @@
+{
+  "profile": "tabular-data-package",
+  "name": "ciodd-ucr-covid19-costa-rica-completo",
+  "title": "MEGAREPOSITORIO COVID-19 Costa Rica — Paquete Completo de Datos Abiertos (Productos 01–16)",
+  "version": "1.3.0-fase3",
+  "created": "2026-12-02T14:31:09.729935",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ministerio de Salud de Costa Rica — Reportes diarios COVID-19 y vigilancia IRAG/ETIS"
+    },
+    {
+      "title": "Caja Costarricense de Seguro Social (CCSS) — Hospitalización, HNN y Vacunación"
+    },
+    {
+      "title": "Instituto Geográfico Nacional (IGN / SNIT), INEC, IMN, MEP, BCCR y MEIC"
+    }
+  ],
+  "resources": [
+    {
+      "name": "producto01_serie_nacional_diaria",
+      "title": "Producto 01: Serie Nacional Diaria COVID-19 Costa Rica (2020–2022)",
+      "path": "producto01_serie_nacional_diaria/nacional_diario.csv",
+      "files": [
+        "bitacora_ajustes_metodologicos.csv",
+        "diccionario_314_variables_original.csv",
+        "nacional_diario.csv"
+      ],
+      "size_kb": 181.4,
+      "format": "csv",
+      "encoding": "utf-8",
+      "mediatype": "text/csv",
+      "license": "CC-BY-4.0",
+      "estado_serie": "archived",
+      "cobertura_temporal": "2020-03-06/2022-05-30",
+      "eje_tematico": "Eje 1 · Vigilancia y Escenarios Epidemiológicos"
+    },
+    {
+      "name": "producto02_serie_cantonal_diaria",
+      "title": "Producto 02: Serie Cantonal Diaria y Resumen (82 Cantones)",
+      "path": "producto02_serie_cantonal_diaria/cantonal_resumen_ultimo_corte.csv",
+      "files": [
+        "cantonal_diario.csv",
+        "cantonal_resumen_ultimo_corte.csv"
+      ],
+      "size_kb": 4451.2,
+      "format": "csv",
+      "encoding": "utf-8",
+      "mediatype": "text/csv",
+      "license": "CC-BY-4.0",
+      "estado_serie": "archived",
+      "cobertura_temporal": "2020-03-15/2022-05-30",
+      "eje_tematico": "Eje 2 · Dinámica Espacial y Territorial"
+    },
+    {
+      "name": "producto03_serie_distrital_diaria",
+      "title": "Producto 03: Serie Distrital Diaria y Resumen (487+ Distritos)",
+      "path": "producto03_serie_distrital_diaria/distrital_resumen_ultimo_corte.csv",
+      "files": [
+        "distrital_diario_completo.csv.gz",
+        "distrital_resumen_ultimo_corte.csv"
+      ],
+      "size_kb": 2562.8,
+      "format": "csv",
+      "encoding": "utf-8",
+      "mediatype": "text/csv",
+      "license": "CC-BY-4.0",
+      "estado_serie": "archived",
+      "cobertura_temporal": "2020-06-24/2022-05-30",
+      "eje_tematico": "Eje 2 · Dinámica Espacial y Territorial"
+    },
+    {
+      "name": "producto04_serie_semanal_post_apagon",
+      "title": "Producto 04: Serie Semanal Epidemiológica y Continuidad Post-Apagón CCSS + HNN",
+      "path": "producto04_serie_semanal_post_apagon/semanal_covid19_cr.csv",
+      "files": [
+        "hospitalizacion_pediatrica_hnn.csv",
+        "semanal_covid19_cr.csv"
+      ],
+      "size_kb": 55.3,
+      "format": "csv",
+      "encoding": "utf-8",
+      "mediatype": "text/csv",
+      "license": "CC-BY-4.0",
+      "estado_serie": "post-apagon",
+      "cobertura_temporal": "2020-03-06/2024-09-30",
+      "eje_tematico": "Eje 1 · Vigilancia y Escenarios Epidemiológicos"
+    },
+    {
+      "name": "producto05_olas_pandemicas",
+      "title": "Producto 05: Olas Pandémicas (Evento 0 a Quinta Ola) y Cronología de Lineamientos",
+      "path": "producto05_olas_pandemicas/resumen_olas.csv",
+      "files": [
+        "lineamientos_medidas.csv",
+        "olas_diario.csv",
+        "resumen_olas.csv"
+      ],
+      "size_kb": 187.7,
+      "format": "csv",
+      "encoding": "utf-8",
+      "mediatype": "text/csv",
+      "license": "CC-BY-4.0",
+      "estado_serie": "archived",
+      "cobertura_temporal": "2020-03-06/2022-05-30",
+      "eje_tematico": "Eje 1 · Vigilancia y Escenarios Epidemiológicos"
+    },
+    {
+      "name": "producto06_tasa_reproduccion_rt",
+      "title": "Producto 06: Tasa de Reproducción Efectiva (Rt) Nacional, Cantonal y Hospitalaria",
+      "path": "producto06_tasa_reproduccion_rt/rt_nacional_diario.csv",
+      "files": [
+        "rt_cantonal_diario.csv.gz",
+        "rt_cantonal_ultimo_corte.csv",
+        "rt_hospitalario_semanal.csv",
+        "rt_nacional_diario.csv"
+      ],
+      "size_kb": 365.2,
+      "format": "csv",
+      "encoding": "utf-8",
+      "mediatype": "text/csv",
+      "license": "CC-BY-4.0",
+      "estado_serie": "archived",
+      "cobertura_temporal": "2020-03-13/2022-09-23",
+      "eje_tematico": "Eje 1 · Vigilancia y Escenarios Epidemiológicos"
+    },
+    {
+      "name": "producto07_vacunacion_covid",
+      "title": "Producto 07: Avance Semanal de Vacunación COVID-19 (1ra a 4ta Dosis por Edad)",
+      "path": "producto07_vacunacion_covid/vacunacion_semanal_total.csv",
+      "files": [
+        "vacunacion_semanal_grupos_edad.csv",
+        "vacunacion_semanal_total.csv"
+      ],
+      "size_kb": 18.7,
+      "format": "csv",
+      "encoding": "utf-8",
+      "mediatype": "text/csv",
+      "license": "CC-BY-4.0",
+      "estado_serie": "archived",
+      "cobertura_temporal": "2020-12-24/2022-09-12",
+      "eje_tematico": "Eje 3 · Vacunación, Mortalidad y Respuesta Sanitaria"
+    },
+    {
+      "name": "producto08_indice_riesgo_sociosanitario",
+      "title": "Producto 08: Índice Sociosanitario y Factores de Riesgo Territorial",
+      "path": "producto08_indice_riesgo_sociosanitario/indice_sociosanitario_cantonal.csv",
+      "files": [
+        "factores_riesgo_territorial_distrital.csv",
+        "indice_sociosanitario_cantonal.csv",
+        "indice_sociosanitario_distrital.csv"
+      ],
+      "size_kb": 7261.9,
+      "format": "csv",
+      "encoding": "utf-8",
+      "mediatype": "text/csv",
+      "license": "CC-BY-4.0",
+      "estado_serie": "archived",
+      "cobertura_temporal": "2020-07-01/2022-06-15",
+      "eje_tematico": "Eje 2 · Dinámica Espacial y Territorial"
+    },
+    {
+      "name": "producto09_vigilancia_respiratoria_irag_etis",
+      "title": "Producto 09: Vigilancia Respiratoria Histórica (IRAG 2018–2020 y ETIS/IRAS 2015–2020)",
+      "path": "producto09_vigilancia_respiratoria_irag_etis/irag_semanal_nacional_2018_2020.csv",
+      "files": [
+        "ccss_egresos_irag_2019_resumen.csv",
+        "etis_iras_anual_provincia_2015_2020.csv",
+        "etis_iras_semanal_nacional_2015_2020.csv",
+        "irag_semanal_nacional_2018_2020.csv",
+        "irag_semanal_provincia_2018_2020.csv"
+      ],
+      "size_kb": 65.1,
+      "format": "csv",
+      "encoding": "utf-8",
+      "mediatype": "text/csv",
+      "license": "CC-BY-4.0",
+      "estado_serie": "archived",
+      "cobertura_temporal": "2015-01-01/2020-12-31",
+      "eje_tematico": "Eje 3 · Vacunación, Mortalidad y Respuesta Sanitaria"
+    },
+    {
+      "name": "producto10_medidas_sanitarias_movilidad_escenarios",
+      "title": "Producto 10: Medidas Sanitarias, Movilidad (Google/INCAE) y Escenarios Contrafactuales",
+      "path": "producto10_medidas_sanitarias_movilidad_escenarios/movilidad_diaria_google_2021.csv",
+      "files": [
+        "cronologia_medidas_sanitarias_2020_2021.csv",
+        "escenarios_contrafactuales_medidas_jul2020.csv",
+        "movilidad_diaria_facebook_incae_2020_2021.csv",
+        "movilidad_diaria_google_2021.csv"
+      ],
+      "size_kb": 218.1,
+      "format": "csv",
+      "encoding": "utf-8",
+      "mediatype": "text/csv",
+      "license": "CC-BY-4.0",
+      "estado_serie": "archived",
+      "cobertura_temporal": "2020-03-06/2021-12-31",
+      "eje_tematico": "Eje 1 · Vigilancia y Escenarios Epidemiológicos"
+    },
+    {
+      "name": "producto11_cortes_diarios_minsa_auditoria",
+      "title": "Producto 11: Auditoría de Cortes Diarios Históricos MINSA/CCSS (686 libros)",
+      "path": "producto11_cortes_diarios_minsa_auditoria/resumen_cobertura_cortes_minsa.csv",
+      "files": [
+        "auditoria_cortes_diarios_minsa.csv",
+        "resumen_cobertura_cortes_minsa.csv"
+      ],
+      "size_kb": 125.4,
+      "format": "csv",
+      "encoding": "utf-8",
+      "mediatype": "text/csv",
+      "license": "CC-BY-4.0",
+      "estado_serie": "archived",
+      "cobertura_temporal": "2020-04-01/2022-09-12",
+      "eje_tematico": "Eje 1 · Vigilancia y Escenarios Epidemiológicos"
+    },
+    {
+      "name": "producto12_clima_imn_y_educacion_mep",
+      "title": "Producto 12: Clima Diario IMN (28 Estaciones) y Vigilancia Escolar MEP por DRE",
+      "path": "producto12_clima_imn_y_educacion_mep/clima_imn_resumen_estaciones.csv",
+      "files": [
+        "clima_imn_diario_estaciones.csv",
+        "clima_imn_resumen_estaciones.csv",
+        "mep_casos_semanales_por_dre_2021.csv",
+        "mep_centros_educativos_resumen_dre_canton.csv"
+      ],
+      "size_kb": 1097.9,
+      "format": "csv",
+      "encoding": "utf-8",
+      "mediatype": "text/csv",
+      "license": "CC-BY-4.0",
+      "estado_serie": "archived",
+      "cobertura_temporal": "2020-01-01/2021-05-20",
+      "eje_tematico": "Eje 4 · Impactos Socioeconómicos, Demográficos y Percepción"
+    },
+    {
+      "name": "producto13_encuestas_nacionales_covid_2022",
+      "title": "Producto 13: Cuatro Encuestas Nacionales COVID-19, Mascarillas y PYMES (Anonimizadas Ley 8968)",
+      "path": "producto13_encuestas_nacionales_covid_2022/encuestas_resumen_interactivo.json",
+      "files": [
+        "Actualidades_2021_anonimizada.csv",
+        "Encuesta_Impacto_COVID19_PYMES_MEIC_Abr2020_anonimizada.csv",
+        "Encuesta_Uso_Mascarillas_Jun2022_anonimizada.csv",
+        "II_Encuesta_Nacional_COVID19_Oct2022_anonimizada.csv",
+        "diccionario_Actualidades_2021.csv",
+        "diccionario_Encuesta_Impacto_COVID19_PYMES_MEIC.csv",
+        "diccionario_Encuesta_Uso_Mascarillas_Jun2022.csv",
+        "diccionario_II_Encuesta_Nacional_COVID19_Oct2022.csv",
+        "encuestas_resumen_interactivo.json"
+      ],
+      "size_kb": 7071.5,
+      "format": "json",
+      "encoding": "utf-8",
+      "mediatype": "application/json",
+      "license": "CC-BY-4.0",
+      "estado_serie": "archived",
+      "cobertura_temporal": "2020-04-01/2022-10-31",
+      "eje_tematico": "Eje 4 · Impactos Socioeconómicos, Demográficos y Percepción"
+    },
+    {
+      "name": "producto14_impacto_economico_meic_y_avpp",
+      "title": "Producto 14: Impacto Económico Sectorial (BCCR/MEIC) y AVPP Cantonal/Nacional",
+      "path": "producto14_impacto_economico_meic_y_avpp/avpp_cantonal_2020_2021.csv",
+      "files": [
+        "avpp_cantonal_2020_2021.csv",
+        "avpp_nacional_resumen.csv",
+        "bccr_meic_actividades_ciiu_canton.csv",
+        "indicadores_macro_afectacion_economica.csv"
+      ],
+      "size_kb": 1383.0,
+      "format": "csv",
+      "encoding": "utf-8",
+      "mediatype": "text/csv",
+      "license": "CC-BY-4.0",
+      "estado_serie": "archived",
+      "cobertura_temporal": "2020-01-01/2021-12-31",
+      "eje_tematico": "Eje 4 · Impactos Socioeconómicos, Demográficos y Percepción"
+    },
+    {
+      "name": "producto15_cartografia_wgs84",
+      "title": "Producto 15: Cartografía Base Simplificada WGS84 (82 Cantones y 487 Distritos)",
+      "path": "producto15_cartografia_wgs84/cantones_covid_resumen.geojson",
+      "files": [
+        "cantones_covid_resumen.geojson",
+        "cantones_cr_wgs84.geojson",
+        "distritos_covid_resumen.geojson",
+        "distritos_cr_wgs84.geojson"
+      ],
+      "size_kb": 2363.7,
+      "format": "geojson",
+      "encoding": "utf-8",
+      "mediatype": "application/geo+json",
+      "license": "CC-BY-4.0",
+      "estado_serie": "vigente",
+      "cobertura_temporal": "2020-2022",
+      "eje_tematico": "Eje 2 · Dinámica Espacial y Territorial"
+    },
+    {
+      "name": "producto16_opinion_publica_redes_agregado",
+      "title": "Producto 16: Opinión Pública en Redes Sociales — Agregados No Nominales (Ley 8968)",
+      "path": "producto16_opinion_publica_redes_agregado/redes_resumen_consolidado.csv",
+      "files": [
+        "redes_facebook_agregado_tematico.csv",
+        "redes_resumen_consolidado.csv",
+        "redes_twitter_agregado_diario.csv"
+      ],
+      "size_kb": 0.9,
+      "format": "csv",
+      "encoding": "utf-8",
+      "mediatype": "text/csv",
+      "license": "CC-BY-4.0",
+      "estado_serie": "archived",
+      "cobertura_temporal": "2020-03-01/2023-12-31",
+      "eje_tematico": "Eje 4 · Impactos Socioeconómicos, Demográficos y Percepción"
+    }
+  ]
+}

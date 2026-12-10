@@ -1,0 +1,250 @@
+---
+title: "Biblioteca Interactiva de Presentaciones y Recursos Explicativos"
+subtitle: "68 presentaciones (.pptx / .odp), manuales técnicos R Markdown, visores Power BI, anexos metodológicos y animaciones GIF"
+toc: false
+---
+
+```{r setup-bib}
+library(jsonlite)
+library(dplyr)
+library(htmltools)
+
+recs <- fromJSON("data/biblioteca_recursos.json")
+by_tipo <- recs %>% count(tipo, sort = TRUE)
+h <- function(x) htmlEscape(as.character(x), attribute = TRUE)
+```
+
+::: {.banner-historico}
+**Centro de recursos y materiales explicativos:** Esta biblioteca reúne los materiales creados para explicar la innovación metodológica del sistema de monitoreo, los modelos estadísticos, los visores territoriales y la capacitación de tomadores de decisión del Ministerio de Salud, CCSS, MIDEPLAN y el ámbito académico. Todos los archivos se abren directamente en local desde `PortalWebCOVID_CR/`.
+:::
+
+## Colecciones disponibles (`r nrow(recs)` recursos curados)
+
+<div class="kpi-grid" role="region" aria-label="Resumen de colecciones de la biblioteca de recursos">
+```{r kpi-bib, results='asis'}
+cards <- apply(by_tipo, 1, function(r) {
+  sprintf('<div class="kpi-card"><div class="kpi-label">%s</div><div class="kpi-value">%s</div><div class="kpi-meta">Recursos listos para consulta local</div></div>',
+          h(r[["tipo"]]), h(r[["n"]]))
+})
+cat('\n```{=html}\n', paste(cards, collapse = "\n"), '\n```\n', sep = "")
+```
+</div>
+
+## Presentaciones y materiales clave recomendados
+
+<div class="cards-grid">
+  <div class="portal-card">
+<div>
+<span class="badge-estado badge-vigente">Capacitación MS–UCR</span>
+<h3>Módulos 1, 2 y 3: Uso de la Plataforma de Información Territorial</h3>
+<p>Presentaciones completas (15 a 21 diapositivas) utilizadas para capacitar a equipos regionales del Ministerio de Salud en el uso de indicadores sociosanitarios, corredores y tableros.</p>
+</div>
+<button type="button" class="btn-ucr-sec" data-quick-tema="Capacitación MS–UCR">Filtrar capacitación MS–UCR</button>
+  </div>
+  <div class="portal-card">
+<div>
+<span class="badge-estado badge-archived">Innovación y Modelos</span>
+<h3>Avances MS–UCR, Modelo P y Q, Mes de la Ciencia y Esri 2021</h3>
+<p>Diapositivas ejecutivas presentadas ante la Rectoría UCR, CCSS, Reunión de Usuarios Esri Geotecnologías 2021, Día Mundial de la Estadística y conferencias de prensa.</p>
+</div>
+<button type="button" class="btn-ucr-sec" data-quick-tema="Plataforma y Modelos">Filtrar plataforma y modelos</button>
+  </div>
+  <div class="portal-card">
+<div>
+<span class="badge-estado badge-kanon">Visualización Dinámica</span>
+<h3>Animaciones Cartográficas y Evolución Temporal (GIF)</h3>
+<p>Animaciones de la evolución de <i>R</i><sub>t</sub>, índice de riesgo cantonal/distrital, corredores epidémicos y gráficos animados generados desde R.</p>
+</div>
+<button type="button" class="btn-ucr-sec" data-quick-tipo="Infografía / Animación GIF">Filtrar animaciones GIF</button>
+  </div>
+</div>
+
+## Buscador interactivo de presentaciones y recursos
+
+<div class="buscador-controles" role="search" aria-label="Filtros de la biblioteca de recursos y presentaciones">
+  <div>
+<label for="bib-q">Buscar por título, contenido o herramienta</label>
+<input id="bib-q" type="search" placeholder="Ej.: Módulo, SEAIHR, Esri, Rector, PYME, P y Q, Lecciones, Visor..." autocomplete="off">
+  </div>
+  <div>
+<label for="bib-tipo">Tipo de recurso</label>
+<select id="bib-tipo">
+<option value="">Todos los tipos (`r nrow(recs)` recursos)</option>
+</select>
+  </div>
+  <div>
+<label for="bib-tema">Eje de uso</label>
+<select id="bib-tema">
+<option value="">Todos los temas</option>
+</select>
+  </div>
+  <div>
+<label for="bib-yr">Año</label>
+<select id="bib-yr">
+<option value="">Todos los años</option>
+</select>
+  </div>
+</div>
+
+<div class="buscador-status-bar">
+  <p id="bib-status" role="status" aria-live="polite" class="buscador-status-text">Cargando biblioteca...</p>
+  <button id="bib-clear" type="button" class="btn-ucr-sec">Limpiar filtros</button>
+</div>
+
+<div class="table-scroll" style="max-height: 540px;">
+  <table class="tabla-ucr" aria-describedby="bib-status">
+<thead>
+<tr>
+<th scope="col">Recurso / Título extraído</th>
+<th scope="col">Tipo</th>
+<th scope="col">Detalle</th>
+<th scope="col">Fecha</th>
+<th scope="col">Tamaño</th>
+<th scope="col">Acceso local</th>
+</tr>
+</thead>
+<tbody id="bib-tbody"></tbody>
+  </table>
+</div>
+
+```{r embed-bib-json, results='asis'}
+raw_b <- paste(readLines("data/biblioteca_recursos.json", warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+safe_b <- gsub("&", "\\u0026", gsub(">", "\\u003e", gsub("<", "\\u003c", raw_b, fixed = TRUE), fixed = TRUE), fixed = TRUE)
+cat('\n```{=html}\n<script id="biblioteca-data" type="application/json">', safe_b, '</script>\n```\n', sep = "")
+```
+
+```{=html}
+<script>
+(function() {
+  "use strict";
+  const el = document.getElementById("biblioteca-data");
+  if (!el) return;
+  const items = JSON.parse(el.textContent);
+
+  const qIn = document.getElementById("bib-q");
+  const sTipo = document.getElementById("bib-tipo");
+  const sTema = document.getElementById("bib-tema");
+  const sYr = document.getElementById("bib-yr");
+  const tbody = document.getElementById("bib-tbody");
+  const st = document.getElementById("bib-status");
+  const btnClr = document.getElementById("bib-clear");
+
+  function fill(sel, vals) {
+    vals.forEach(v => {
+      const o = document.createElement("option");
+      o.value = v; o.textContent = v;
+      sel.appendChild(o);
+    });
+  }
+  fill(sTipo, [...new Set(items.map(x => x.tipo))].sort());
+  fill(sTema, [...new Set(items.map(x => x.tema))].sort());
+  fill(sYr,   [...new Set(items.map(x => x.y).filter(Boolean))].sort().reverse());
+
+  function localHref(rel) {
+    return "../../../" + String(rel).split("/").map(encodeURIComponent).join("/");
+  }
+
+  function render(list) {
+    tbody.textContent = "";
+    const frag = document.createDocumentFragment();
+    for (const x of list) {
+      const tr = document.createElement("tr");
+
+      const tdT = document.createElement("td");
+      const strong = document.createElement("strong");
+      strong.textContent = x.t;
+      tdT.appendChild(strong);
+      if (x.sub) {
+        tdT.appendChild(document.createElement("br"));
+        const sp = document.createElement("span");
+        sp.style.cssText = "font-size:0.82rem;color:#4A4A4A;";
+        sp.textContent = x.sub;
+        tdT.appendChild(sp);
+      }
+      tr.appendChild(tdT);
+
+      const tdTp = document.createElement("td");
+      const b = document.createElement("span");
+      b.className = x.tipo.includes("Presentación") ? "badge-estado badge-postapagon" : (x.tipo.includes("Manual") ? "badge-estado badge-archived" : "badge-estado badge-vigente");
+      b.textContent = x.tipo;
+      tdTp.appendChild(b);
+      tr.appendChild(tdTp);
+
+      const tdDet = document.createElement("td");
+      tdDet.textContent = x.det;
+      tr.appendChild(tdDet);
+
+      const tdD = document.createElement("td");
+      tdD.textContent = x.d;
+      tr.appendChild(tdD);
+
+      const tdM = document.createElement("td");
+      tdM.textContent = `${x.mb} MB`;
+      tr.appendChild(tdM);
+
+      const tdA = document.createElement("td");
+      const res = window.UCR_URLS
+        ? window.UCR_URLS.resolveAsset(x, "resource")
+        : { href: localHref(x.rel), label: "Abrir recurso", mode: "local" };
+      if (window.UCR_URLS) {
+        window.UCR_URLS.renderActionCell(tdA, res);
+      } else {
+        const a = document.createElement("a");
+        a.className = "btn-ucr-sec";
+        a.href = res.href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = res.label;
+        tdA.appendChild(a);
+      }
+      tr.appendChild(tdA);
+
+      frag.appendChild(tr);
+    }
+    tbody.appendChild(frag);
+    st.textContent = `Mostrando ${list.length.toLocaleString("es-CR")} de ${items.length.toLocaleString("es-CR")} recursos explicativos y presentaciones.`;
+  }
+
+  function apply() {
+    const q = (qIn.value || "").trim().toLowerCase();
+    const tp = sTipo.value;
+    const tm = sTema.value;
+    const yr = sYr.value;
+    const filtered = items.filter(x => {
+      if (tp && x.tipo !== tp) return false;
+      if (tm && x.tema !== tm) return false;
+      if (yr && x.y !== yr) return false;
+      if (q && !(x.t + " " + (x.sub || "") + " " + x.tipo + " " + x.tema).toLowerCase().includes(q)) return false;
+      return true;
+    });
+    render(filtered);
+  }
+
+  qIn.addEventListener("input", apply);
+  sTipo.addEventListener("change", apply);
+  sTema.addEventListener("change", apply);
+  sYr.addEventListener("change", apply);
+  btnClr.addEventListener("click", () => { qIn.value = ""; sTipo.value = ""; sTema.value = ""; sYr.value = ""; apply(); });
+
+  document.querySelectorAll("[data-quick-tema]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      sTipo.value = "";
+      sTema.value = btn.getAttribute("data-quick-tema");
+      apply();
+      qIn.scrollIntoView();
+    });
+  });
+  document.querySelectorAll("[data-quick-tipo]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      sTema.value = "";
+      sTipo.value = btn.getAttribute("data-quick-tipo");
+      apply();
+      qIn.scrollIntoView();
+    });
+  });
+
+  render(items);
+  if (window.UCR_URLS) window.UCR_URLS.onReady(apply);
+})();
+</script>
+```

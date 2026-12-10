@@ -1,0 +1,339 @@
+---
+title: "Pediatría HNN, Vigilancia Respiratoria e Impactos Sectoriales"
+subtitle: "Hospitalización pediátrica HNN (2020–2022) · Productos 09, 10, 12, 14 y 16 (IRAG/ETIS, Movilidad, Escenarios, Clima IMN, MEP, AVPP y Redes)"
+toc: true
+---
+
+```{r setup-hnn-f3}
+library(readr)
+library(dplyr)
+library(tidyr)
+library(jsonlite)
+library(htmltools)
+
+hnn  <- read_csv("data/hospitalizacion_pediatrica_hnn.csv", show_col_types = FALSE) %>%
+  filter(!is.na(hnn_total) | !is.na(hnn_uci) | !is.na(hnn_salon)) %>%
+  mutate(fecha = as.character(as.Date(fecha)))
+
+irag <- read_csv("data/irag_semanal_nacional_2018_2020.csv", show_col_types = FALSE)
+etis <- read_csv("data/etis_iras_semanal_nacional_2015_2020.csv", show_col_types = FALSE)
+mov  <- read_csv("data/movilidad_diaria_google_2021.csv", show_col_types = FALSE) %>%
+  mutate(fecha = as.character(as.Date(fecha)))
+esc  <- read_csv("data/escenarios_contrafactuales_medidas_jul2020.csv", show_col_types = FALSE) %>%
+  mutate(fecha = as.character(as.Date(fecha)))
+avpp <- read_csv("data/avpp_cantonal_2020_2021.csv", show_col_types = FALSE)
+imn  <- read_csv("data/clima_imn_resumen_estaciones.csv", show_col_types = FALSE)
+mep  <- read_csv("data/mep_casos_semanales_por_dre_2021.csv", show_col_types = FALSE)
+red  <- read_csv("data/redes_resumen_consolidado.csv", show_col_types = FALSE)
+
+fmt_int <- function(x) ifelse(is.na(x), "—", format(round(as.numeric(x)), big.mark = ",", scientific = FALSE))
+fmt_dec <- function(x, d = 1) ifelse(is.na(x), "—", format(round(as.numeric(x), d), nsmall = d, big.mark = ",", scientific = FALSE))
+h <- function(x) htmlEscape(as.character(x), attribute = TRUE)
+safe_json <- function(obj) {
+  s <- toJSON(obj, auto_unbox = TRUE, na = "null")
+  s <- gsub("<", "\\u003c", s, fixed = TRUE)
+  s <- gsub(">", "\\u003e", s, fixed = TRUE)
+  gsub("&", "\\u0026", s, fixed = TRUE)
+}
+
+pico_hnn_tot <- max(hnn$hnn_total, na.rm = TRUE)
+fecha_pico_hnn <- hnn$fecha[which.max(hnn$hnn_total)]
+pico_hnn_uci <- max(hnn$hnn_uci, na.rm = TRUE)
+fecha_pico_hnn_uci <- hnn$fecha[which.max(hnn$hnn_uci)]
+max_pct_hnn <- max(hnn$pct_hnn_del_total, na.rm = TRUE)
+```
+
+## 1. Hospitalización pediátrica — Hospital Nacional de Niños (HNN) {#hnn}
+
+Serie diaria verificada de ocupación pediátrica COVID-19 en el **Hospital Nacional de Niños Dr. Carlos Sáenz Herrera (CCSS)** entre junio de 2020 y mayo de 2022 (`producto04_serie_semanal_post_apagon`), diferenciando camas en **Salón pediátrico** y **Unidad de Cuidados Intensivos (UCI)**.
+
+<div class="kpi-grid" role="region" aria-label="Indicadores clave de hospitalización pediátrica HNN">
+<div class="kpi-card">
+<div class="kpi-label">Días con registro HNN</div>
+<div class="kpi-value">`r fmt_int(nrow(hnn))`</div>
+<div class="kpi-meta">`r min(hnn$fecha)` al `r max(hnn$fecha)`</div>
+</div>
+<div class="kpi-card kpi-alerta">
+<div class="kpi-label">Pico total en HNN</div>
+<div class="kpi-value">`r fmt_int(pico_hnn_tot)` menores</div>
+<div class="kpi-meta">Registrado el `r fecha_pico_hnn` (ola Ómicron)</div>
+</div>
+<div class="kpi-card kpi-purpura">
+<div class="kpi-label">Pico en UCI pediátrica HNN</div>
+<div class="kpi-value">`r fmt_int(pico_hnn_uci)` camas</div>
+<div class="kpi-meta">Registrado el `r fecha_pico_hnn_uci`</div>
+</div>
+<div class="kpi-card kpi-verde">
+<div class="kpi-label">Peso máximo sobre hospitalización nacional</div>
+<div class="kpi-value">`r fmt_dec(max_pct_hnn, 1)`%</div>
+<div class="kpi-meta">Proporción diaria HNN / total hospitalizado país</div>
+</div>
+</div>
+
+::: {.panel-tabset}
+
+### Gráfico interactivo (HNN Total, Salón y UCI)
+
+```{=html}
+<div id="chart-hnn-ocupacion"></div>
+```
+
+### Peso relativo HNN (% del total país)
+
+```{=html}
+<div id="chart-hnn-pct"></div>
+```
+
+### Tabla resumen trimestral HNN
+
+```{r tab-hnn-trim, results='asis'}
+hnn_q <- hnn %>%
+  mutate(
+    anio = substr(fecha, 1, 4),
+    trim = paste0(anio, "-T", ceiling(as.integer(substr(fecha, 6, 7)) / 3))
+  ) %>%
+  group_by(trim) %>%
+  summarise(
+    dias = n(),
+    prom_hnn = round(mean(hnn_total, na.rm = TRUE), 1),
+    pico_hnn = max(hnn_total, na.rm = TRUE),
+    pico_salon = max(hnn_salon, na.rm = TRUE),
+    pico_uci = max(hnn_uci, na.rm = TRUE),
+    pct_medio = round(mean(pct_hnn_del_total, na.rm = TRUE), 2),
+    .groups = "drop"
+  )
+rows <- apply(hnn_q, 1, function(r) {
+  sprintf("<tr><td><strong>%s</strong></td><td>%s</td><td>%s</td><td><strong>%s</strong></td><td>%s</td><td><strong>%s</strong></td><td>%s%%</td></tr>",
+          h(r[["trim"]]), h(r[["dias"]]), h(r[["prom_hnn"]]), h(r[["pico_hnn"]]),
+          h(r[["pico_salon"]]), h(r[["pico_uci"]]), h(r[["pct_medio"]]))
+})
+cat('\n```{=html}\n<div class="table-scroll"><table class="tabla-ucr"><thead><tr>')
+cat('<th scope="col">Trimestre</th><th scope="col">Días</th><th scope="col">Promedio HNN</th><th scope="col">Pico HNN Total</th><th scope="col">Pico Salón</th><th scope="col">Pico UCI</th><th scope="col">% medio del país</th>')
+cat('</tr></thead><tbody>', paste(rows, collapse = "\n"), '</tbody></table></div>\n```\n')
+```
+
+### Descargar CSV
+
+- [Descargar serie diaria completa de hospitalización pediátrica HNN (`hospitalizacion_pediatrica_hnn.csv`)](data/hospitalizacion_pediatrica_hnn.csv)
+
+:::
+
+---
+
+## 2. Vigilancia respiratoria histórica: IRAG (2018–2020) y ETIS/IRAS (2015–2020) {#irag-etis}
+
+Comparativa de las **Infecciones Respiratorias Agudas Graves (IRAG)** por Semana Epidemiológica (SE 1–52) entre 2018, 2019 y el primer año pandémico 2020 (`producto09_vigilancia_respiratoria_irag_etis`).
+
+::: {.panel-tabset}
+
+### Curvas estacionales IRAG (2018 vs. 2019 vs. 2020)
+
+```{=html}
+<div id="chart-irag-anual"></div>
+```
+
+### Resumen anual ETIS / IRAS (2015–2020)
+
+```{r tab-etis-anual, results='asis'}
+etis_yr <- etis %>%
+  group_by(anio, evento) %>%
+  summarise(
+    semanas = n(),
+    total = sum(total_casos, na.rm = TRUE),
+    menores_5 = sum(menores_5, na.rm = TRUE),
+    mayores_60 = sum(mayores_60, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  arrange(anio, desc(total))
+
+rows <- apply(etis_yr, 1, function(r) {
+  sprintf("<tr><td><strong>%s</strong></td><td>%s</td><td>%s</td><td><strong>%s</strong></td><td>%s</td><td>%s</td></tr>",
+          h(r[["anio"]]), h(r[["evento"]]), h(r[["semanas"]]),
+          h(fmt_int(r[["total"]])), h(fmt_int(r[["menores_5"]])), h(fmt_int(r[["mayores_60"]])))
+})
+cat('\n```{=html}\n<div class="table-scroll"><table class="tabla-ucr"><thead><tr>')
+cat('<th scope="col">Año</th><th scope="col">Evento respiratorio</th><th scope="col">Semanas</th><th scope="col">Casos totales</th><th scope="col">Menores de 5 años</th><th scope="col">Mayores de 60 años</th>')
+cat('</tr></thead><tbody>', paste(rows, collapse = "\n"), '</tbody></table></div>\n```\n')
+```
+
+### Descargar CSV (Producto 09)
+
+- [Descargar IRAG semanal nacional 2018–2020 (`irag_semanal_nacional_2018_2020.csv`)](data/irag_semanal_nacional_2018_2020.csv)
+- [Descargar ETIS/IRAS semanal nacional 2015–2020 (`etis_iras_semanal_nacional_2015_2020.csv`)](data/etis_iras_semanal_nacional_2015_2020.csv)
+
+:::
+
+---
+
+## 3. Escenarios contrafactuales (Julio 2020) y Movilidad Google (2021) {#escenarios-movilidad}
+
+Proyecciones comparativas **con acatamiento vs. sin acatamiento de medidas sanitarias** elaboradas al corte del 1 de julio de 2020 y evolución diaria de la movilidad ciudadana en Costa Rica (`producto10_medidas_sanitarias_movilidad_escenarios`).
+
+::: {.panel-tabset}
+
+### Escenarios contrafactuales (Casos activos proyectados)
+
+```{=html}
+<div id="chart-escenarios"></div>
+```
+
+### Movilidad ciudadana Google (2021 · % cambio vs. línea base)
+
+```{=html}
+<div id="chart-movilidad"></div>
+```
+
+### Descargar CSV (Producto 10)
+
+- [Descargar escenarios contrafactuales con/sin medidas (`escenarios_contrafactuales_medidas_jul2020.csv`)](data/escenarios_contrafactuales_medidas_jul2020.csv)
+- [Descargar movilidad diaria Google Costa Rica 2021 (`movilidad_diaria_google_2021.csv`)](data/movilidad_diaria_google_2021.csv)
+
+:::
+
+---
+
+## 4. Impacto territorial en mortalidad prematura (AVPP), Clima IMN, Educación MEP y Redes {#sectoriales}
+
+::: {.panel-tabset}
+
+### Top 15 Cantones por Tasa de AVPP (Producto 14)
+
+Años de Vida Potencialmente Perdidos (AVPP) por cada 100,000 habitantes en el período acumulado 2020–2021 (`producto14_impacto_economico_meic_y_avpp`).
+
+```{r tab-avpp, results='asis'}
+avpp_top <- avpp %>%
+  filter(periodo == "TOTAL") %>%
+  arrange(desc(tasa_avpp_100k)) %>%
+  head(15)
+rows <- apply(avpp_top, 1, function(r) {
+  sprintf("<tr><td><strong>%s</strong></td><td>%s</td><td><strong>%s</strong></td><td>%s años</td><td>%s</td></tr>",
+          h(r[["canton"]]), h(fmt_int(r[["avpp_total"]])), h(fmt_dec(r[["tasa_avpp_100k"]], 1)),
+          h(fmt_dec(r[["media_avpp_defuncion"]], 1)), h(fmt_int(r[["defunciones"]])))
+})
+cat('\n```{=html}\n<div class="table-scroll"><table class="tabla-ucr"><thead><tr>')
+cat('<th scope="col">Cantón</th><th scope="col">AVPP totales</th><th scope="col">Tasa AVPP / 100k hab.</th><th scope="col">Media AVPP por defunción</th><th scope="col">Defunciones</th>')
+cat('</tr></thead><tbody>', paste(rows, collapse = "\n"), '</tbody></table></div>\n```\n')
+```
+
+- [Descargar tabla cantonal completa de AVPP (`avpp_cantonal_2020_2021.csv`)](data/avpp_cantonal_2020_2021.csv)
+
+### Vigilancia Escolar MEP — 27 DRE (Producto 12)
+
+Casos positivos acumulados en centros educativos reportados por Dirección Regional de Educación (12 de marzo al 20 de mayo de 2021, 100% agregado sin registros nominales).
+
+```{r tab-mep, results='asis'}
+mep_ord <- mep %>% arrange(desc(acumulado_12mar_20may))
+rows <- apply(mep_ord, 1, function(r) {
+  sprintf("<tr><td><strong>%s</strong></td><td>%s</td><td>%s</td><td>%s</td><td><strong>%s</strong></td></tr>",
+          h(r[["dre"]]), h(fmt_int(r[["sem_16_22_abr"]])), h(fmt_int(r[["sem_07_13_may"]])),
+          h(fmt_int(r[["sem_14_20_may"]])), h(fmt_int(r[["acumulado_12mar_20may"]])))
+})
+cat('\n```{=html}\n<div class="table-scroll" style="max-height: 440px;"><table class="tabla-ucr"><thead><tr>')
+cat('<th scope="col">Dirección Regional (DRE)</th><th scope="col">16–22 abr</th><th scope="col">7–13 may</th><th scope="col">14–20 may</th><th scope="col">Acumulado (12 mar–20 may)</th>')
+cat('</tr></thead><tbody>', paste(rows, collapse = "\n"), '</tbody></table></div>\n```\n')
+```
+
+- [Descargar serie semanal por DRE (`mep_casos_semanales_por_dre_2021.csv`)](data/mep_casos_semanales_por_dre_2021.csv)
+
+### Red Climática IMN — 28 Estaciones (Producto 12)
+
+```{r tab-imn, results='asis'}
+rows <- apply(imn, 1, function(r) {
+  sprintf("<tr><td><strong>%s</strong></td><td>%s</td><td>%s</td><td>%s</td><td>%s °C</td><td>%s%%</td><td>%s mm</td></tr>",
+          h(r[["estacion"]]), h(r[["provincia"]]), h(r[["canton"]]), h(fmt_int(r[["registros_diarios"]])),
+          h(fmt_dec(r[["temp_media_c"]], 1)), h(fmt_dec(r[["humedad_media_pct"]], 1)), h(fmt_dec(r[["lluvia_acumulada_mm"]], 0)))
+})
+cat('\n```{=html}\n<div class="table-scroll" style="max-height: 440px;"><table class="tabla-ucr"><thead><tr>')
+cat('<th scope="col">Estación IMN</th><th scope="col">Provincia</th><th scope="col">Cantón</th><th scope="col">Días</th><th scope="col">Temp. media</th><th scope="col">Humedad media</th><th scope="col">Lluvia acum.</th>')
+cat('</tr></thead><tbody>', paste(rows, collapse = "\n"), '</tbody></table></div>\n```\n')
+```
+
+- [Descargar resumen de 28 estaciones IMN (`clima_imn_resumen_estaciones.csv`)](data/clima_imn_resumen_estaciones.csv)
+
+### Opinión Pública en Redes — Agregado No Nominal (Producto 16)
+
+```{r tab-redes, results='asis'}
+rows <- apply(red, 1, function(r) {
+  sprintf("<tr><td><strong>%s</strong></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>",
+          h(r[["plataforma"]]), h(fmt_int(r[["registros_fuente"]])), h(fmt_int(r[["publicaciones_unicas"]])),
+          h(fmt_int(r[["interacciones_totales"]])), h(r[["tratamiento_privacidad"]]))
+})
+cat('\n```{=html}\n<div class="table-scroll"><table class="tabla-ucr"><thead><tr>')
+cat('<th scope="col">Plataforma</th><th scope="col">Registros fuente</th><th scope="col">Publicaciones</th><th scope="col">Interacciones</th><th scope="col">Resguardo Ley N.º 8968</th>')
+cat('</tr></thead><tbody>', paste(rows, collapse = "\n"), '</tbody></table></div>\n```\n')
+```
+
+- [Descargar resumen no nominal de redes sociales (`redes_resumen_consolidado.csv`)](data/redes_resumen_consolidado.csv)
+
+:::
+
+```{r embed-hnn-f3-charts, results='asis'}
+irag_wide <- irag %>%
+  filter(anio %in% c(2018, 2019, 2020), semana >= 1, semana <= 52) %>%
+  select(anio, semana, casos_irag) %>%
+  pivot_wider(names_from = anio, values_from = casos_irag) %>%
+  arrange(semana)
+
+payload <- list(
+  hnn_occ = list(
+    dates = hnn$fecha,
+    yTitle = "Pacientes pediátricos hospitalizados",
+    ariaLabel = "Ocupación hospitalaria diaria en el Hospital Nacional de Niños: Total, Salón y UCI",
+    series = list(
+      list(name = "Total HNN", type = "line", color = "#004488", width = 2.6, values = hnn$hnn_total, decimals = 0),
+      list(name = "HNN Salón", type = "line", color = "#0072B2", width = 2.2, dash = "5,3", values = hnn$hnn_salon, decimals = 0),
+      list(name = "HNN UCI", type = "line", color = "#D55E00", width = 2.5, values = hnn$hnn_uci, decimals = 0)
+    )
+  ),
+  hnn_pct = list(
+    dates = hnn$fecha,
+    yTitle = "Porcentaje del total hospitalizado (%)",
+    yDecimals = 2,
+    ariaLabel = "Porcentaje diario que representa la ocupación del HNN sobre el total hospitalizado del país",
+    series = list(
+      list(name = "% HNN sobre total hospitalizado país", type = "line", color = "#AA3377", width = 2.5, values = hnn$pct_hnn_del_total, decimals = 2),
+      list(name = "% HNN UCI sobre total UCI país", type = "line", color = "#009E73", width = 2.2, dash = "5,3", values = hnn$pct_hnn_uci_del_total, decimals = 2)
+    )
+  ),
+  irag = list(
+    dates = sprintf("SE %02d", irag_wide$semana),
+    yTitle = "Casos semanales IRAG",
+    ariaLabel = "Comparativa estacional de casos semanales IRAG en Costa Rica 2018, 2019 y 2020",
+    series = list(
+      list(name = "IRAG 2018", type = "line", color = "#0072B2", width = 2.1, dash = "5,3", values = irag_wide[["2018"]], decimals = 0),
+      list(name = "IRAG 2019", type = "line", color = "#009E73", width = 2.2, values = irag_wide[["2019"]], decimals = 0),
+      list(name = "IRAG 2020 (año pandémico)", type = "line", color = "#D55E00", width = 2.8, values = irag_wide[["2020"]], decimals = 0)
+    )
+  ),
+  escenarios = list(
+    dates = esc$fecha,
+    yTitle = "Casos activos proyectados",
+    ariaLabel = "Escenarios contrafactuales al 1 de julio 2020: casos activos proyectados sin medidas vs con acatamiento de medidas sanitarias",
+    series = list(
+      list(name = "Sin acatamiento de medidas", type = "line", color = "#D55E00", width = 2.6, values = esc$sin_medidas_activos, decimals = 0),
+      list(name = "Con acatamiento de medidas", type = "line", color = "#004488", width = 2.6, values = esc$con_medidas_activos, decimals = 0)
+    )
+  ),
+  movilidad = list(
+    dates = mov$fecha,
+    yTitle = "Cambio porcentual vs. línea base (%)",
+    yMin = -70, yMax = 50,
+    ariaLabel = "Movilidad diaria en Costa Rica 2021 según Google Community Mobility Reports",
+    hLine = list(value = 0, color = "#4A4A4A", label = "Línea base prepandemia (0%)"),
+    series = list(
+      list(name = "Tiendas y ocio", type = "line", color = "#004488", width = 2.4, values = mov$tiendas_y_ocio_pct, decimals = 0),
+      list(name = "Estaciones de transporte", type = "line", color = "#D55E00", width = 2.3, values = mov$estaciones_transporte_pct, decimals = 0),
+      list(name = "Zonas residenciales", type = "line", color = "#009E73", width = 2.3, dash = "5,3", values = mov$zonas_residenciales_pct, decimals = 0)
+    )
+  )
+)
+
+cat('\n```{=html}\n<script id="f3-hnn-charts-data" type="application/json">', safe_json(payload), '</script>\n',
+    '<script src="assets/ucr-charts.js"></script>\n',
+    '<script>(function(){const d=JSON.parse(document.getElementById("f3-hnn-charts-data").textContent);',
+    'UCRCharts.renderTimeChart("chart-hnn-ocupacion",d.hnn_occ);',
+    'UCRCharts.renderTimeChart("chart-hnn-pct",d.hnn_pct);',
+    'UCRCharts.renderTimeChart("chart-irag-anual",d.irag);',
+    'UCRCharts.renderTimeChart("chart-escenarios",d.escenarios);',
+    'UCRCharts.renderTimeChart("chart-movilidad",d.movilidad);})();</script>\n```\n', sep = "")
+```

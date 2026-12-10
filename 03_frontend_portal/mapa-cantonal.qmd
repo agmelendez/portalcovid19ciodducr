@@ -1,0 +1,98 @@
+---
+title: "Visor SIG Territorial: 82 Cantones y 487 Distritos"
+subtitle: "Eje 2 · Dinámica Espacial hasta escala distrital (WGS84 / EPSG:4326 · 100% Local · Escalas Viridis / Magma / Cividis)"
+---
+
+```{r setup-mapa}
+library(dplyr)
+library(readr)
+library(htmltools)
+
+tab_can <- read_csv("data/cantonal_resumen_ultimo_corte.csv", show_col_types = FALSE) %>%
+  filter(!is.na(cod_canton) & cod_canton != 999) %>%
+  arrange(desc(tasa_acum_100k))
+
+tab_dis <- read_csv("data/distrital_resumen_ultimo_corte.csv", show_col_types = FALSE) %>%
+  filter(!is.na(codigo_dta) & !grepl("Desconocido", distrito, ignore.case = TRUE)) %>%
+  arrange(desc(tasa_acum_100k))
+
+fmt_int <- function(x) ifelse(is.na(x), "—", format(round(as.numeric(x)), big.mark = ",", scientific = FALSE))
+fmt_dec <- function(x, d = 1) ifelse(is.na(x), "—", format(round(as.numeric(x), d), nsmall = d, big.mark = ","))
+h <- function(x) htmlEscape(as.character(x), attribute = TRUE)
+```
+
+::: {.banner-historico}
+**Cobertura territorial completa hasta escala distrital (487/487 distritos):** Uno de los hitos más innovadores del monitoreo del CIOdD-UCR fue alcanzar resolución diaria a nivel de **distrito** en todo Costa Rica, combinando casos, fallecimientos, activos e **Índice de Riesgo Territorial (RISK) / IDS de MIDEPLAN**. Alterne arriba entre **Nivel Cantonal (82)** y **Nivel Distrital (487)**, filtre por **Provincia o Cantón** para acercar automáticamente, y explore cada indicador con escalas aptas para daltonismo.
+:::
+
+::: {.panel-tabset}
+
+### Mapa SIG Dual (82 Cantones / 487 Distritos)
+
+```{=html}
+<div id="ucr-mapa-dual">Cargando cartografía vectorial cantonal y distrital de Costa Rica...</div>
+<p style="font-size:0.84rem;color:#4A4A4A;margin-top:8px;"><em>Nota cartográfica:</em> La vista continental excluye el polígono oceánico distante de Isla del Coco (cantón Puntarenas) para optimizar el detalle de los 487 distritos continentales; los archivos GeoJSON descargables conservan íntegra la geometría oficial del IGN/SNIT.</p>
+```
+
+### Tabla Cantonal (82 cantones)
+
+```{r tab-cantones, results='asis'}
+rows <- apply(tab_can, 1, function(r) {
+  sprintf(
+    "<tr><td>%s</td><td><strong>%s</strong></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s%%</td><td>%s</td></tr>",
+    h(r[["cod_canton"]]), h(r[["canton"]]), h(r[["provincia"]]),
+    h(fmt_int(r[["poblacion"]])), h(fmt_int(r[["casos_acumulados"]])),
+    h(fmt_dec(r[["tasa_acum_100k"]], 1)), h(fmt_int(r[["fallecidos_acum"]])),
+    h(fmt_dec(r[["letalidad_pct"]], 2)), h(fmt_dec(r[["tasa_mort_100k"]], 1))
+  )
+})
+cat('\n```{=html}\n<div class="table-scroll"><table class="tabla-ucr"><thead><tr>')
+cat('<th scope="col">Cód. DTA</th><th scope="col">Cantón</th><th scope="col">Provincia</th><th scope="col">Población</th><th scope="col">Casos acum.</th><th scope="col">Tasa / 100k</th><th scope="col">Fallecidos</th><th scope="col">Letalidad</th><th scope="col">Mort. / 100k</th>')
+cat('</tr></thead><tbody>', paste(rows, collapse = "\n"), '</tbody></table></div>\n```\n')
+```
+
+### Tabla Distrital (`r nrow(tab_dis)` distritos)
+
+```{r tab-distritos, results='asis'}
+rows_d <- apply(tab_dis, 1, function(r) {
+  sprintf(
+    "<tr><td>%s</td><td><strong>%s</strong></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>",
+    h(r[["codigo_dta"]]), h(r[["distrito"]]), h(r[["canton"]]), h(r[["provincia"]]),
+    h(fmt_int(r[["poblacion_dist"]])), h(fmt_int(r[["casos_acumulados"]])),
+    h(fmt_dec(r[["tasa_acum_100k"]], 1)), h(fmt_int(r[["fallecidos_acum"]])),
+    h(fmt_int(r[["activos"]]))
+  )
+})
+cat('\n```{=html}\n<div class="table-scroll" style="max-height:500px;"><table class="tabla-ucr"><thead><tr>')
+cat('<th scope="col">Cód. DTA</th><th scope="col">Distrito</th><th scope="col">Cantón</th><th scope="col">Provincia</th><th scope="col">Población</th><th scope="col">Casos acum.</th><th scope="col">Tasa / 100k</th><th scope="col">Fallecidos</th><th scope="col">Activos</th>')
+cat('</tr></thead><tbody>', paste(rows_d, collapse = "\n"), '</tbody></table></div>\n```\n')
+```
+
+### Fuentes y metodología
+
+::: {.citacion-box}
+- **Cartografía base:** Instituto Geográfico Nacional (IGN / SNIT) reproyectada de CRTM05 (`EPSG:5367`) a WGS84 (`EPSG:4326`) con simplificación topológica preservada (GEOS) tanto a nivel de **82 cantones** como de **487 distritos**.
+- **Indicadores epidemiológicos y riesgo territorial:** Ministerio de Salud de Costa Rica (corte diario consolidado nacional, cantonal y distrital al `2022-05-30`, suma exacta 904,934 casos), proyecciones poblacionales INEC e Índice de Desarrollo Social (IDS) de MIDEPLAN integrado en el Índice RISK (`producto08`).
+- **Productos asociados:** `producto02`, `producto03`, `producto06`, `producto08` y `producto15_cartografia_wgs84`.
+- **Licencia:** CC BY 4.0.
+:::
+
+### Descargar GeoJSON y CSV
+
+- [Descargar capa cantonal enriquecida (`cantones_covid_resumen.geojson`, 82 cantones, WGS84)](data/cantones_covid_resumen.geojson)
+- [Descargar capa distrital enriquecida (`distritos_covid_resumen.geojson`, 487 distritos + RISK/IDS, WGS84)](data/distritos_covid_resumen.geojson)
+- [Descargar resumen tabular cantonal (`cantonal_resumen_ultimo_corte.csv`)](data/cantonal_resumen_ultimo_corte.csv)
+- [Descargar resumen tabular distrital (`distrital_resumen_ultimo_corte.csv`)](data/distrital_resumen_ultimo_corte.csv)
+
+:::
+
+```{r embed-dual-geojson, results='asis'}
+esc_json <- function(path) {
+  raw <- paste(readLines(path, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+  gsub("&", "\\u0026", gsub(">", "\\u003e", gsub("<", "\\u003c", raw, fixed = TRUE), fixed = TRUE), fixed = TRUE)
+}
+cat('\n```{=html}\n<script id="cantones-geojson" type="application/json">', esc_json("data/cantones_covid_resumen.geojson"), '</script>\n',
+    '<script id="distritos-geojson" type="application/json">', esc_json("data/distritos_covid_resumen.geojson"), '</script>\n',
+    '<script src="assets/ucr-mapa.js"></script>\n',
+    '<script>UCRMapa.initDualMap("cantones-geojson","distritos-geojson","ucr-mapa-dual");</script>\n```\n', sep = "")
+```

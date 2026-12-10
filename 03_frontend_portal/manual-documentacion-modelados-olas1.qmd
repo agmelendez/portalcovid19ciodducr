@@ -1,0 +1,210 @@
+---
+title: "Documentación Modelados Olas1"
+subtitle: "Modelado de Olas y Curvas (Richards/Logística) · Manual técnico reproducible (Documentación Modelados Olas1.Rmd · 11 bloques de código R)"
+toc: true
+execute:
+  eval: false
+---
+
+<div class="manual-breadcrumb">
+<a class="btn-ucr-sec" href="modelos-y-sistema-r.html">&larr; Volver a Sistema en R y Laboratorio de Modelos</a>
+<a class="btn-ucr" href="../../../02_CODIGO_Y_MODELOS/03_manuales_codigo_rmd_qmd/Documentación Modelados Olas1.Rmd" data-repo-rel="02_CODIGO_Y_MODELOS/03_manuales_codigo_rmd_qmd/Documentación Modelados Olas1.Rmd" data-asset-kind="code" target="_blank" rel="noopener noreferrer">Abrir archivo fuente original (Documentación Modelados Olas1.Rmd)</a>
+</div>
+
+<div class="banner-historico">
+<strong>Manual histórico curado del CIOdD-UCR (GPL-3.0-only):</strong> Delimitación y ajuste no lineal (Richards, Logística, Gompertz) de las olas pandémicas.<br>
+<strong>Autoría registrada:</strong> MSI. Agustín Gómez Meléndez, Dr. Guaner Rojas Rojas & María Jesús Mora Vásquez · <strong>Bloques de código:</strong> 11 · <strong>Nota técnica:</strong> Este documento se renderiza en HTML de solo lectura preservando íntegramente el código R original (con rutas personales locales sustituidas por <code>&lt;RUTA_LOCAL&gt;</code> en cumplimiento de la auditoría de ciberseguridad SEC-07).
+</div>
+
+El objetivo de este documento es explicar el funcionamiento del código utilizado para el desarrollo de los modelos que permiten la estimación de las olas pandemicas por Covid-19.  
+
+## **1. Librerías y bases**
+
+Es necesario cargar algunas librerias con el fin de poder generar las funcionalidades del código. Estas liberias son necesarias para que las funciones que contiene cada una, se puedan utilizar en el código. A continuación se presenta el código para cargar todas las liberias utilizadas:
+
+```r
+library(shiny)
+library(flexdashboard)
+library(leaflet)
+library(leafpop)
+library(purrr)
+library(sf)
+library(shiny)
+library(ggplot2)
+library(reshape2)
+library(plotly)
+library(shinydashboard)
+library(readxl)
+library(dplyr)
+library(leaflet)
+library(leaflet.extras)
+library(RColorBrewer)
+library(ggplot2)
+library(shinydashboard)
+library(utf8)
+library(tidyverse)
+library(tables)
+library(haven)
+library(writexl)
+library(shiny)
+library(leaflet)
+library(RColorBrewer)
+library(rgdal)
+library(RCurl)
+library(plotly)
+library(viridis)
+library(tidyverse)
+```
+
+
+Después de cargar las librerias es necesario cargar el archivo de excel que contiene los datos a utilizar. Para ello se utiliza el siguiente código: 
+
+```r
+excel_sheets("COVID19CR.xlsx")
+```
+
+
+Se debe tomar del archivo de excel unicamente los datos de interés, en este caso es la hoja que se llama *"Datos"*. Se utiliza el siguiente código: 
+
+```r
+Datos <- read_excel("COVID19CR.xlsx", sheet = "Datos")
+Conteo <- read_excel("COVID19CR.xlsx", sheet = "Canton")
+Cantonales <- read_excel("COVID19CR.xlsx", sheet = "Codigo")
+```
+
+
+## **2. Planteamiento inicial**
+
+
+Antes de crear los modelos de estimación es necesario crear unas variables, un modelo y una función que van a ser indispensables para la programación de los modelos más adelante. Para ello se utiliza lo siguiente: 
+
+*a.* Renombrar algunas de las columnas o variables que interesan, en este caso se utilizan los casos acumulados y los días transcurridos. Con estas variables se crea una nueva base llamada *datos*. 
+
+```r
+y<-Datos$`Casos Acumulados`
+x<- Datos$Dias
+
+datos<-data.frame(x,y)
+
+summary(datos)
+```
+
+
+*b.* Es necesario preparar un buen estado inicial y así asegurar que las estimaciones futuras sean lo mejor posible. Para eso se crean las siguientes variables y el modelo correspondiente: 
+
+```r
+theta.0 <- max(datos$y) * 1.1
+model.0 <- lm(log(- y + theta.0) ~ x, data=datos)
+alpha.0 <- -exp(coef(model.0)[1])
+beta.0 <- coef(model.0)[2]
+start <- list(alpha = alpha.0, beta = beta.0, theta = theta.0)
+```
+
+
+*c.* Con lo anterior listo se crea la siquiente función:
+
+```r
+f <- function(x,a,b) {a * exp(b * x)}
+
+fm0 <- nls(log(y) ~ log(f(x, a, b)), datos, start = c(a = 4.96, b = 0.23))
+nls(y ~ f(x, a, b), datos, start = coef(fm0))
+```
+
+
+## **3. Generación de modelos**
+
+
+Se crean varios modelos que son utilizados para predecir diferentes situaciones. Estos modelos son los siguientes:
+
+```r
+mod0 <- nls(y ~ f(x, a, b), datos, start = coef(fm0))
+summary(mod0)
+
+mod11 <- nls(y ~ I(a * exp(b * x)), data = datos, start = list(a = 200, b = .23), trace = T) #166.96
+summary(mod11)
+
+#Exponencial tres parametros
+mod1 <- nls(y ~ alpha * exp(beta * x) + theta , data = datos, start = list(alpha = 4.96, beta = .23, theta=max(y)*1.1))
+summary(mod1)
+
+
+mod2 <- nls(y ~ alpha * exp(beta * x) + theta , data = datos, start = start)
+summary(mod2)
+
+#Gompertz. Caso particular de richards con m=.1. Si m=1 se deriva el logístico.
+mod3 <- nls(y ~  A / (1+ .1*exp(-k*(x-i)) )^(1/.1), start=c(A=820, i=21, k=0.15))
+summary(mod3)
+
+#Logistico de 3 parámentos
+mod4 <- nls(y ~  A/(1+exp(-(x-tau)/gamma)), start=c(A=720, gamma=5, tau=21))
+summary(mod4)
+
+# #Logistico 3 con Asintota superior fija
+mod5 <- nls(y ~  700/(1+exp(-(x-tau)/gamma)), start=c(gamma=5, tau=21))
+summary(mod5)
+
+# #Logistico de 4 parámentos
+mod6 <- nls(y ~  (A-S)/(1+exp(-gamma*(x-tau))) + S, start=c(A=750, gamma=4, tau=21, S=50))
+summary(mod6)
+
+# #Richards Este modelo subsume el logistico y gompertz por lo que se ira adaptando mejor en el futuro.
+mod7 <- nls(y ~  A / (1+ m*exp(-k*(x-i)) )^(1/m) , start=c(A=720, i=21, k=0.15,m=.09))
+summary(mod7)
+```
+
+
+Se hace un summary de cada modelo 
+
+```r
+summary(mod0)$parameters[,1]
+summary(mod11)$parameters[,1]
+summary(mod1)$parameters[,1]
+summary(mod2)$parameters[,1]
+summary(mod3)$parameters[,1]
+summary(mod4)$parameters[,1]
+summary(mod5)$parameters[,1]
+summary(mod6)$parameters[,1]
+summary(mod7)$parameters[,1]
+```
+
+
+Se crea una nueva variable *xc* que se utiliza para crear una base *datc*. Esto se hace de la siguiente forma:
+
+```r
+xc <- seq(length(Datos$`Casos por Día`)-4,length(Datos$`Casos por Día`)+21, by=1)
+datc <- data.frame(x=xc)
+```
+
+
+En la base anterior se crean columnas nuevas con los valores para cada modelo de la siguiente manera: 
+
+```r
+#datc$mod1 <- predE(xc,summary(mod1)$parameters[1,1],summary(mod1)$parameters[2,1])
+datc$mod0 <- predict(mod1, newdata=datc)
+datc$mod11 <- predict(mod1, newdata=datc)
+datc$mod1 <- predict(mod1, newdata=datc)
+
+datc$mod2 <- predict(mod2, newdata=datc)
+datc$mod3 <- predict(mod3, newdata=datc)
+datc$mod4 <- predict(mod4, newdata=datc)
+datc$mod5 <- predict(mod5, newdata=datc)
+datc$mod6 <- predict(mod6, newdata=datc)
+datc$mod7 <- predict(mod7, newdata=datc)
+```
+
+
+## **4. Exportación de datos**
+
+
+Para exportar los datos se crea una nueva variable *exporthoy*, se incluyen los modelos, se nombran las columnas y se exporta la base: 
+
+```r
+exporthoy<-data.frame(datc$mod0,datc$mod11,datc$mod1,datc$mod2,datc$mod3,datc$mod4,datc$mod5,datc$mod6,datc$mod7)
+colnames(exporthoy)<-c("pes","inter1","inter2","opt")#
+write.csv(exporthoy,"pronost_14_05_20.csv")
+
+exporthoy<-data.frame(datc$mod0,datc$mod11,datc$mod1,datc$mod2,datc$mod3,datc$mod4,datc$mod5,datc$mod6,datc$mod7)
+colnames(exporthoy)<-c("pes","inter1","inter2","opt")#
+
+exporthoy<-data.frame(datc$mod5)
+```

@@ -1,0 +1,770 @@
+---
+title: "Modelos Covid-19 para CONECTAR"
+subtitle: "Ponencia Reproducible (ConectaR 2024) · Manual técnico reproducible (ConectaR 2024.qmd · 9 bloques de código R)"
+toc: true
+execute:
+  eval: false
+---
+
+<div class="manual-breadcrumb">
+<a class="btn-ucr-sec" href="modelos-y-sistema-r.html">&larr; Volver a Sistema en R y Laboratorio de Modelos</a>
+<a class="btn-ucr" href="../../../02_CODIGO_Y_MODELOS/03_manuales_codigo_rmd_qmd/ConectaR 2024.qmd" data-repo-rel="02_CODIGO_Y_MODELOS/03_manuales_codigo_rmd_qmd/ConectaR 2024.qmd" data-asset-kind="code" target="_blank" rel="noopener noreferrer">Abrir archivo fuente original (ConectaR 2024.qmd)</a>
+</div>
+
+<div class="banner-historico">
+<strong>Manual histórico curado del CIOdD-UCR (GPL-3.0-only):</strong> Síntesis integral del ecosistema de modelado COVID-19 presentada en ConectaR 2024.<br>
+<strong>Autoría registrada:</strong> Agustín Gómez Meléndez · <strong>Bloques de código:</strong> 9 · <strong>Nota técnica:</strong> Este documento se renderiza en HTML de solo lectura preservando íntegramente el código R original (con rutas personales locales sustituidas por <code>&lt;RUTA_LOCAL&gt;</code> en cumplimiento de la auditoría de ciberseguridad SEC-07).
+</div>
+
+## Evento ConectaR 2024
+
+
+Esta presentación tiene como objetivo presentar los principales modelos SIER que pueden ser desarrollados para analizar el comportamiento de una pandemia por Covid-19 para un país en específico.
+
+## Modelos SIR
+
+
+El modelo SIR es un modelo matemático utilizado para modelar la propagación de enfermedades infecciosas. Supone que la población se divide en tres categorías: susceptibles (S), infectados (I) y recuperados (R).
+
+El modelo se basa en las siguientes ecuaciones:
+
+1.  dS/dt = -beta \* S \* I / N
+
+2.  dI/dt = beta \* S \* I / N - gamma \* I
+
+3.  dR/dt = gamma \* I
+
+Donde:
+
+-   dS/dt, dI/dt y dR/dt son las tasas de cambio de las poblaciones susceptible, infectada y recuperada, respectivamente.
+
+-   S, I y R son las poblaciones susceptible, infectada y recuperada, respectivamente.
+
+-   beta es la tasa de contacto efectivo entre individuos, que representa la probabilidad de que un individuo infectado infecte a otro individuo susceptible.
+
+-   gamma es la tasa de recuperación, que representa la probabilidad de que un individuo infectado recupere y pase a ser recuperado.
+
+-   N es la población total.
+
+Modelo SIR
+
+```r
+library(deSolve)
+SIR <- function(time, state, parameters) {
+  with(as.list(c(state, parameters)), {
+    dS <- -beta * S * I / N
+    dI <- beta * S * I / N - gamma * I
+    dR <- gamma * I
+    list(c(dS, dI, dR))
+  })
+}
+```
+
+
+Definición del modelo y conceptos básicos
+
+```r
+N= 1000
+# Initial conditions
+state <- c(S = 9999, I = 1, R = 0)
+
+# Parameters
+parameters <- c(beta = 0.5, gamma = 0.1)
+
+# Time points
+times <- seq(0, 365, by = 1)
+
+```
+
+
+Salidas básicas
+
+```r
+N= 1000
+# Solve the ODEs
+out <- ode(y = state, times = times, func = SIR, parms = parameters)
+
+# Plot the results
+plot(out, main = "SIR model for COVID-19", xlab = "Time (days)", ylab = "Number of individuals")
+legend("topright", legend = c("Susceptible", "Infected", "Recovered"), col = 1:3, lty = 1:3, cex = 0.8)
+```
+
+
+Código completo
+
+```r
+library(deSolve)
+N= 1000
+# Definir la función de las ecuaciones del modelo SIR
+SIR <- function(time, state, parameters) {
+  with(as.list(c(state, parameters)), {
+    dS <- -beta * S * I / N
+    dI <- beta * S * I / N - gamma * I
+    dR <- gamma * I
+    list(c(dS, dI, dR))
+  })
+}
+# Parámetros del modelo
+parameters <- c(beta = 0.5, gamma = 0.1)
+# Poblaciones iniciales
+state <- c(S = 9999, I = 1, R = 0)
+# Tiempos
+times <- seq(0, 365, by = 1)
+# Resolver el modelo
+out <- ode(y = state, times = times, func = SIR, parms = parameters)
+# Graficar los resultados
+plot(out, main = "SIR model for COVID-19", xlab = "Time (days)", ylab = "Number of individuals")
+legend("topright", legend = c("Susceptible", "Infected", "Recovered"), col = 1:3, lty = 1:3, cex = 0.8)
+```
+
+
+## Variaciones para Costa Rica
+
+
+### Primer modelo SEIARH
+
+
+*SEIARH (Susceptible, Expuestos, Asintomáticos, Infectados, Hospitalizados, Recuperados/Removidos) de COVID-19 usando la librería deSolve en R.*
+
+*Primero, se carga la librería deSolve usando library(deSolve).*
+
+*La función sier_model define las ecuaciones diferenciales del modelo SEIARH. Las variables de estado son S, E, A, I, H, y R, representando a los susceptibles, expuestos, asintomáticos, infectados, hospitalizados, y recuperados/removidos, respectivamente. Los parámetros incluyen la tasa de transmisión (beta), la tasa de incubación (sigma), la proporción de expuestos que se infectan (gamma), la tasa de ir al estado hospitalizado (lambda), la tasa de salida de asintomáticos y hospitalizados (k), la tasa de mortalidad natural (d), la tasa de mortalidad por enfermedad (delta), la tasa de pérdida de inmunidad (l), y la población total (N).*
+
+*Después, se definen los parámetros y las condiciones iniciales. El vector initial_state contiene las poblaciones iniciales de cada estado. El vector times define el tiempo de simulación.*
+
+*La función ode se usa para resolver el sistema de ecuaciones diferenciales. Los argumentos y, times, func, y parms especifican las condiciones iniciales, el tiempo de simulación, la función que define las ecuaciones diferenciales, y los parámetros, respectivamente.*
+
+*El resultado es un objeto de clase matrix que se convierte a un data.frame para un fácil manejo.*
+
+*El código final muestra un ejemplo de cómo realizar un análisis de sensibilidad para la tasa de transmisión, iterando sobre un rango de valores de beta y resolviendo el modelo para cada uno.*
+
+*Finalmente, se grafican los resultados usando la librería ggplot2. Se crea un gráfico de líneas donde cada línea representa una de las poblaciones iniciales.*
+
+```r
+  library(deSolve)
+  # Definir las ecuaciones diferenciales
+  sier_model <- function(time, variables, parameters) {
+    with(as.list(c(variables, parameters)), {
+      # Tasas de transición según el diagrama
+      lambda_A <- (k + d) * A
+      lambda_I <- 0.10 * lambda * I
+      lambda_H <- (k + d) * H
+      lambda_R <- 0.90 * (k + d) * I + delta * H
+      
+      # Ecuaciones diferenciales
+      dS <- -l * beta * S * (A + I + H) / N
+      dE <- l * beta * S * (A + I + H) / N - sigma * E
+      dA <- sigma * (1 - gamma) * E - lambda_A
+      dI <- sigma * gamma * E - lambda_I - lambda_R
+      dH <- lambda_I - lambda_H
+      dR <- lambda_A + lambda_H + lambda_R
+      
+      # Retornar la lista de cambios en las variables
+      list(c(dS, dE, dA, dI, dH, dR))
+    })
+  }
+  
+  # Definir parámetros (ajuste según la información del diagrama y otras fuentes)
+  parameters <- c(beta = 0.20, # tasa de transmisión
+                  sigma = 1/5.2, # tasa de incubación
+                  gamma = 0.50, # proporción de expuestos que se infectan
+                  lambda = 1/5, # tasa de ir al estado hospitalizado
+                  k = 1/8, # tasa de salida de asintomáticos y hospitalizados
+                  d = 1/1000, # tasa de mortalidad natural
+                  delta = 1/100, # tasa de mortalidad por enfermedad
+                  l = 1/100, # tasa de pérdida de inmunidad
+                  N = 5e6) # población total
+  
+  # Condiciones iniciales
+  initial_state <- c(S = 5e6 - 1, E = 5000000, A = 250000, I = 35000, H = 800, R = 100000)
+  
+  # Definir el tiempo de simulación
+  times <- seq(0, 80, by = 1) # Simular por un año
+  
+  # Resolver el sistema de ecuaciones diferenciales
+  results <- ode(y = initial_state, times = times, func = sier_model, parms = parameters)
+  
+  # Convertir resultados a un data.frame para fácil manejo
+results_as_df <- as.data.frame(results)
+
+# Ejemplo de cómo realizar un análisis de sensibilidad para la tasa de transmisión
+tasas_transmision <- seq(from = 0.1, to = 0.5, by = 0.05)
+for(beta in tasas_transmision) {
+  parameters["beta"] <- beta
+  results <- ode(y = initial_state, times = times, func = sier_model, parms = parameters)
+  # Analizar y guardar los resultados
+}
+tasas_transmision
+
+# Graficar los resultados
+library(ggplot2)
+
+ggplot(data = results_as_df, aes(x = time)) +
+  geom_line(aes(y = S, color = "Susceptible")) +
+  geom_line(aes(y = E, color = "Exposed")) +
+  geom_line(aes(y = A, color = "Asymptomatic")) +
+  geom_line(aes(y = I, color = "Infected")) +
+  geom_line(aes(y = H, color = "Hospitalized")) +
+  geom_line(aes(y = R, color = "Removed")) +
+  labs(title = "SEIARH COVID-19 Model", x = "Time (days)", y = "Number of Individuals") +
+  scale_color_manual(values = c("Susceptible" = "blue", 
+                                "Exposed" = "yellow", 
+                                "Asymptomatic" = "grey", 
+                                "Infected" = "red", 
+                                "Hospitalized" = "purple", 
+                                "Removed" = "green")) +
+  theme_minimal()
+```
+
+
+#### **Análisis de sensibilidad**
+
+
+**Un análisis de sensibilidad puede ayudarte a comprender cómo los cambios en los parámetros y las condiciones iniciales afectan la dinámica del modelo. Puedes realizar un análisis de sensibilidad al variar los parámetros y observar cómo cambia la salida del modelo.**
+
+*El código define un modelo SEIARH (Susceptible-Exposed-Asymptomatic-Infected-Hospitalized-Recovered) de COVID-19 usando la librería deSolve en R.*
+
+*Primero, se carga la librería deSolve usando library(deSolve).*
+
+*La función sier_model define las ecuaciones diferenciales del modelo SEIARH. Las variables de estado son S, E, A, I, H, y R, representando a los susceptibles, expuestos, asintomáticos, infectados, hospitalizados, y recuperados/removidos, respectivamente. Los parámetros incluyen la tasa de transmisión (beta), la tasa de incubación (sigma), la proporción de expuestos que se infectan (gamma), la tasa de ir al estado hospitalizado (lambda), la tasa de salida de asintomáticos y hospitalizados (k), la tasa de mortalidad natural (d), la tasa de mortalidad por enfermedad (delta), y la tasa de pérdida de inmunidad (l).*
+
+*Después, se definen los parámetros y las condiciones iniciales. El vector initial_state contiene las poblaciones iniciales de cada estado. El vector times define el tiempo de simulación.*
+
+*La función ode se usa para resolver el sistema de ecuaciones diferenciales. Los argumentos y, times, func, y parms especifican las condiciones iniciales, el tiempo de simulación, la función que define las ecuaciones diferenciales, y los parámetros, respectivamente.*
+
+*El código luego realiza un análisis de sensibilidad para la tasa de transmisión (beta). Se itera sobre un rango de valores de beta y se resuelve el modelo para cada uno. Los resultados se guardan en el data frame results_sensitivity.*
+
+*Finalmente, se grafican los resultados usando la librería ggplot2. Se crea un gráfico de líneas donde cada línea representa el número de infectados o hospitalizados para un valor específico de beta.*
+
+*El gráfico muestra cómo el número de infectados y hospitalizados cambia al variar la tasa de transmisión. Esto puede ser útil para evaluar el impacto de diferentes estrategias de mitigación en la propagación de la enfermedad.*
+
+```r
+library(deSolve)
+
+# Definir las ecuaciones diferenciales del modelo SEIARH
+sier_model <- function(time, state, parameters) {
+  with(as.list(c(state, parameters)), {
+    dS <- -beta * S * (I + A + H) / N
+    dE <- beta * S * (I + A + H) / N - sigma * E
+    dA <- sigma * (1 - gamma) * E - (k + d) * A
+    dI <- sigma * gamma * E - lambda * I - (k + d) * I
+    dH <- lambda * I - (delta + d) * H
+    dR <- k * (I + A + H) + delta * H
+    list(c(dS, dE, dA, dI, dH, dR))
+  })
+}
+
+# Parámetros base del modelo
+parameters <- list(
+  beta = 1.75,   # tasa de transmisión
+  sigma = 1/5.2, # tasa de incubación
+  gamma = 0.25,  # proporción de expuestos que se infectan
+  lambda = 1/10, # tasa de ir al estado hospitalizado
+  k = 1/21,      # tasa de salida de asintomáticos y hospitalizados
+  d = 1/10000,   # tasa de mortalidad natural
+  delta = 1/15,  # tasa de mortalidad por enfermedad
+  l = 1/180,     # tasa de pérdida de inmunidad
+  N = 1e6        # población total
+)
+
+# Condiciones iniciales
+initial_state <- c(S = parameters$N - 1, E = 1, A = 0, I = 0, H = 0, R = 0)
+
+# Tiempo de simulación (días)
+times <- seq(0, 160, by = 1)
+
+# Análisis de sensibilidad para la tasa de transmisión (beta)
+tasas_transmision <- seq(from = 0.1, to = 0.5, by = 0.05)
+results_sensitivity <- data.frame()
+
+for(beta in tasas_transmision) {
+  parameters["beta"] <- beta
+  result <- ode(y = initial_state, times = times, func = sier_model, parms = parameters)
+  results_sensitivity <- rbind(results_sensitivity, data.frame(beta = beta, Infectados = result[nrow(result), "I"], Hospitalizados = result[nrow(result), "H"]))
+}
+
+# Graficar los resultados del análisis de sensibilidad
+library(ggplot2)
+
+ggplot(data = results_sensitivity, aes(x = beta)) +
+  geom_line(aes(y = Infectados, color = "Infectados")) +
+  geom_line(aes(y = Hospitalizados, color = "Hospitalizados")) +
+  labs(title = "Sensibilidad de los resultados finales a la tasa de transmisión",
+       x = "Tasa de transmisión (beta)", y = "Número de individuos") +
+  scale_color_manual(values = c("Infectados" = "blue", "Hospitalizados" = "red")) +
+  theme_minimal()
+```
+
+
+## Segunda propuesta de modelo
+
+
+El modelo SEIRHVF (Susceptible, Expuesto, Infeccioso, Recuperado, Hospitalizado, Vacunado, Fallecido) compartimental para simular la propagación de COVID-19.
+
+El modelo está representado como un sistema de ecuaciones diferenciales ordinarias (ODE), y está definido por la función seirhvf_model. La función toma tres argumentos: t, y, y parms, que representan el tiempo, las variables de estado y los parámetros del modelo, respectivamente.
+
+Las variables de estado del modelo son:
+
+**S:** Individuos susceptibles **E**: Individuos expuestos **A**: Individuos asintomáticos **I**: Individuos infecciosos **H**: Individuos hospitalizados **R**: Individuos recuperados **V**: Individuos vacunados **F**: Individuos fallecidos
+
+La función seirhvf_model calcula las tasas de cambio (derivadas) para cada variable de estado como función del tiempo y el estado actual del sistema.
+
+Las ecuaciones son las siguientes:
+
+-   dSdt: Cambio en los individuos susceptibles en el tiempo
+
+-   dEdt: Cambio en los individuos expuestos en el tiempo
+
+-   dAdt: Cambio en los individuos asintomáticos en el tiempo
+
+-   dIdt: Cambio en los individuos infecciosos en el tiempo
+
+-   dHdt: Cambio en los individuos hospitalizados en el tiempo
+
+-   dRdt: Cambio en los individuos recuperados en el tiempo
+
+-   dVdt: Cambio en los individuos vacunados en el tiempo
+
+-   dFdt: Cambio en los individuos fallecidos en el tiempo
+
+El objeto parms contiene los parámetros del modelo, que están definidos de la siguiente manera:
+
+-   N: Población total beta:
+
+-   Tasa de transmisión sigma: Período de incubación
+
+-   gamma: Proporción de individuos expuestos que se convierten en asintomáticos
+
+-   lambda: Tasa de hospitalización
+
+-   k: Tasa de recuperación
+
+-   delta: Tasa de mortalidad
+
+-   d: Tasa de mortalidad natural
+
+-   rho: Tasa de vacunación
+
+-   mu: Tasa de mortalidad debido a la vacunación COVID-19
+
+Las condiciones iniciales para las variables de estado se establecen en
+
+***y0 \<- c(S = parms\$N - 1, E = 1, A = 0, I = 0, H = 0, R = 0, V = 0, F = 0),***
+
+lo que significa que hay un individuo expuesto y el resto de la población es susceptible.
+
+El sistema de ODE se resuelve numéricamente utilizando la función lsode del paquete deSolve en R. La solución se almacena en la matriz sol, con cada columna que representa las variables de estado en un punto de tiempo dado. Los puntos de tiempo están definidos por el vector t, que va desde 0 hasta 80 días con un paso de 0.5 días.
+
+El código luego extrae las soluciones para cada compartimento de la matriz sol y calcula el número reproductivo efectivo (Rt) en cada punto de tiempo. Finalmente, el código grafica la evolución de la epidemia en el tiempo, así como el número reproductivo efectivo.
+
+En general, este modelo SEIRHVF es una representación más completa de la pandemia de COVID-19 que el modelo SEIARH que proporcionaste anteriormente, ya que incluye componentes de vacunación y mortalidad. Sin embargo, es importante tener en cuenta que este modelo sigue siendo una simplificación de la realidad.
+
+```r
+# Función que define las ecuaciones diferenciales para el modelo SEIRHVF (Susceptible, Expuesto, Infectado, Recuperado, Hospitalizado, Vacunado, Fallecido)
+seirhvf_model <- function(t, y, parms) {
+  with(as.list(c(y, parms)), {
+    S <- y[1]
+    E <- y[2]
+    A <- y[3]
+    I <- y[4]
+    H <- y[5]
+    R <- y[6]
+    V <- y[7]
+    F <- y[8]
+    
+    dSdt <- -beta * (S * A / N + S * I / N + S * H / N) - rho * S
+    dEdt <- beta * (S * A / N + S * I / N + S * H / N) - (sigma + d) * E
+    dAdt <- (1 - gamma) * sigma * E - (k + d) * A
+    dIdt <- gamma * sigma * E - 0.05 * lambda * I - 0.95 * (k + d) * I
+    dHdt <- 0.05 * lambda * I - k * H - (delta + d) * H
+    dRdt <- k * (A + 0.95 * I + H) + d * (A + I + H + E) + delta * H
+    dVdt <- rho * S - mu * V
+    dFdt <- mu * V
+    
+    return(list(c(dSdt, dEdt, dAdt, dIdt, dHdt, dRdt, dVdt, dFdt)))
+  })
+}
+
+# Parámetros del modelo
+parms <- list(
+  N = 5200000, # Población total
+  beta = 1.2, # Tasa de transmisión estimada
+  sigma = 1/2.5, # Tasa de incubación
+  gamma = 0.45, # Proporción de exposición que se convierte en infecciones asintomáticas
+  lambda = 0.15, # Tasa de hospitalización
+  k = 1/5.5, # Tasa de recuperación
+  delta = 0.01, # Tasa de mortalidad
+  d = 1/(85*365), # Tasa de mortalidad natural diaria (asumiendo una esperanza de vida de 80 años)
+  rho = 0.15, # Tasa de vacunación
+  mu = 0.005 # Tasa de mortalidad por COVID-19
+)
+
+# Condiciones iniciales: 1 expuesto, resto susceptible
+y0 <- c(S = parms$N - 1, E = 1, A = 0, I = 0, H = 0, R = 0, V = 0, F = 0)
+
+# Vector de tiempo en días
+t <- seq(0, 80, by = 0.5)
+
+# Solución del sistema de ODEs
+sol <- lsode(y = y0, times = t, func = seirhvf_model, parms = parms)
+
+# Extraemos las soluciones para cada compartimento
+S <- sol[, 1]
+E <- sol[, 2]
+A <- sol[, 3]
+I <- sol[, 4]
+H <- sol[, 5]
+R <- sol[, 6]
+V <- sol[, 7]
+F <- sol[, 8]
+
+# Calculamos Rt en cada punto del tiempo
+Rt <- parms$beta * S / (parms$N * (parms$gamma + parms$sigma))
+
+# Gráficos
+par(mfrow = c(2, 1))
+
+plot(t, S, type = "l", col = "blue", xlab = "Días", ylab = "Número de individuos",
+     main = "Evolución de la epidemia", ylim = c(0, parms$N))
+lines(t, E, col = "red")
+lines(t, A, col = "orange")
+lines(t, I, col = "green")
+lines(t, H, col = "purple")
+lines(t, R, col = "brown")
+lines(t, V, col = "black")
+lines(t, F, col = "gray")
+legend("topright", legend = c("Susceptibles", "Expuestos", "Asintomáticos", "Infectados", "Hospitalizados", "Recuperados", "Vacunados", "Fallecidos"),
+       col = c("blue", "red", "orange", "green", "purple", "brown", "black", "gray"), lty = 1)
+
+plot(t, Rt, type = "l", xlab = "Días", ylab = "Rt", main = "Número reproductivo efectivo (Rt)")
+abline(h = 1, lty = 2, col = "red")
+```
+
+
+## Simulación de variables via AutoML
+
+
+Este código utiliza la librería h2o para realizar análisis de aprendizaje automático sobre un conjunto de datos de COVID-19. La idea es predecir la gravedad de la enfermedad en función de otras variables.
+
+La librería readxl se utiliza para leer un archivo Excel y convertirlo en un data frame de R.
+
+1.  Se carga el data frame h2o_covid en la variable data.
+
+2.  Se inicializa el cluster H2O con la función h2o.init().
+
+3.  Se crean columnas adicionales en data llamadas S, E, R e I.
+
+4.  Los valores de S, E y R se generan aleatoriamente, mientras que I se crea con categorías de ejemplo.
+
+5.  Se convierte data al formato H2O con la función as.h2o().
+
+6.  Se establece la columna de respuesta (variable dependiente) como I y se convierte a factor.
+
+7.  Se ejecuta AutoML con 20 modelos base utilizando las columnas S, E y R como predictores y I como respuesta.
+
+8.  Se imprime la tabla de clasificación de AutoML.
+
+9.  Se realizan predicciones sobre los datos de prueba y se convierten las columnas data$I y prediction$predict a factores con los mismos niveles.
+
+10. Se crea una matriz de confusión utilizando la función confusionMatrix() de la librería caret.
+
+11. Se cierra la conexión H2O con h2o.shutdown().
+
+**Notas**:
+
+-   Es importante asegurarse de que las columnas S, E y R contengan los valores correctos para el análisis. En el código de ejemplo se utilizan valores aleatorios, pero en un análisis real deberían contener valores relevantes.
+
+-   La columna de respuesta I se crea con categorías de ejemplo, pero en un análisis real debería contener los valores reales de gravedad de la enfermedad.
+
+-   La función h2o.na_omit() se utiliza para eliminar filas con valores faltantes antes de entrenar los modelos. Si el conjunto de datos contiene filas con valores faltantes, se recomienda utilizar esta función para asegurarse de que los modelos se entrenen con datos completos.
+
+```r
+setwd("<RUTA_LOCAL>/Desktop/1 CoronavirusCostaRica")
+  library(readxl)
+h2o_covid <- read_excel("~/Desktop/1 CoronavirusCostaRica/h2o_covid.xlsx", 
+                        col_types = c("date", "numeric", "numeric"))
+View(h2o_covid)
+# Suponiendo que h2o_covid es tu conjunto de datos, cárgalo
+data <- h2o_covid
+
+# Iniciar el cluster h2o
+library(h2o)
+
+# Crear las columnas 'S', 'E', 'R' e 'I' con valores de ejemplo
+# Puedes reemplazar estos valores con los datos reales que necesites
+data$S <- runif(nrow(data), min = 0, max = 100)  # Valores aleatorios entre 0 y 100
+data$E <- runif(nrow(data), min = 0, max = 100)
+data$R <- runif(nrow(data), min = 0, max = 100)
+data$I <- sample(c('bajo', 'medio', 'alto'), nrow(data), replace = TRUE)  # Categorías de ejemplo
+
+# Iniciar el cluster h2o
+h2o.init()
+
+# Convertir los datos a formato h2o
+data_h <- as.h2o(data)
+
+# Establecer la columna de respuesta (variable dependiente)
+y <- 'I'
+
+# Convertir la columna de respuesta a factor
+data_h[, y] <- as.factor(data_h[, y])
+
+# Ejecutar AutoML para 20 modelos base
+aml <- h2o.automl(x = c('S', 'E', 'R'), y = y,
+                  training_frame = h2o.na_omit(data_h),
+                  max_models = 20,
+                  seed = 1,
+                  max_runtime_secs = 20)
+
+# Mostrar la tabla de clasificación de AutoML
+lb <- aml@leaderboard
+print(lb)
+
+# Realizar predicciones sobre los datos de prueba
+prediction <- h2o.predict(aml@leader, h2o.na_omit(data_h)) %>%
+  as.data.frame()
+
+# Asegurarse de que 'data$I' y 'prediction$predict' sean factores con los mismos niveles
+reference <- factor(data$I, levels = union(levels(data$I), levels(prediction$predict)))
+predictions <- factor(prediction$predict, levels = levels(reference))
+
+# Crear una matriz de confusión
+confusionMatrix <- caret::confusionMatrix(reference, predictions)
+print(confusionMatrix)
+
+
+# Cerrar la conexión h2o
+h2o.shutdown(prompt = FALSE)
+
+```
+
+
+> *Nota archivística:* Imagen de referencia de la presentación original (`Captura de pantalla 2024-03-04 a la(s) 17.38.09.png`) no incluida como archivo independiente en el acervo público.
+
+> *Nota archivística:* Imagen de referencia de la presentación original (`Captura de pantalla 2024-03-04 a la(s) 17.38.22.png`) no incluida como archivo independiente en el acervo público.
+
+**Modelado de Machine Learning utilizando H2O's AutoML y la evaluación de dicho modelo mediante una matriz de confusión.**
+
+Se muestra la tabla de clasificación de AutoML que lista los modelos entrenados junto con su desempeño según diferentes métricas:
+
+-   `model_id`: Identificación única de cada modelo generado.
+-   `mean_per_class_error`: El error promedio por clase, que es la media de los errores de cada clase.
+-   `logloss`: Logarithmic Loss, una medida de rendimiento donde valores más bajos indican mejores modelos.
+-   `rmse`: Root Mean Square Error, que mide la diferencia entre los valores predichos y los valores reales.
+-   `mse`: Mean Squared Error, que es el cuadrado del RMSE.
+
+Los modelos están ordenados desde el mejor rendimiento hasta el peor según la métrica que H2O AutoML considera más importante (probablemente logloss en este caso).
+
+La matriz de confusión y estadísticas asociadas para el modelo líder (el que tiene mejor desempeño):
+
+-   `Confusion Matrix`: Muestra la cantidad de predicciones correctas e incorrectas. Por ejemplo, el modelo predijo correctamente 16 casos 'altos', pero confundió 3 casos 'altos' como 'bajos'. No hubo errores entre 'alto' y 'medio'.
+-   `Accuracy`: La precisión global del modelo es del 85.96%, lo cual es bastante bueno.
+-   `95% CI`: El intervalo de confianza del 95% para la precisión del modelo. Está entre 74.21% y 93.74%, lo cual indica que estamos bastante seguros de que la precisión real del modelo está dentro de este rango.
+-   `No Information Rate`: Es la tasa de aciertos que se obtendría si siempre se predijera la categoría más frecuente sin usar el modelo.
+-   `P-Value [Acc > NIR]`: Es un valor p que nos indica si el modelo es significativamente mejor que el No Information Rate. Un valor muy pequeño (2.596e-14) sugiere que el modelo es significativamente mejor.
+-   `Kappa`: El estadístico Kappa mide la concordancia entre las predicciones y los valores verdaderos, ajustado por la concordancia que podría ocurrir por azar. Un valor de 0.7895 indica una buena concordancia.
+-   `Mcnemar's Test P-Value`: No aplicable aquí, ya que este test es relevante para comparar dos modelos.
+
+Las `Statistics by Class` muestran la sensibilidad, especificidad, valor predictivo positivo y negativo, prevalencia, tasa de detección y prevalencia de detección para cada una de las categorías 'alto', 'bajo' y 'medio'. Estos indicadores son importantes para evaluar la capacidad del modelo para clasificar correctamente cada categoría individual. Por ejemplo, la sensibilidad para la clase 'alto' es de 0.8889, lo que significa que el modelo es muy bueno para identificar correctamente los casos 'altos'. La 'Balanced Accuracy' para cada clase ofrece una visión de la precisión del modelo en todas las clases, equilibrando el desempeño entre clases con diferentes tamaños de muestra.
+
+En general, los resultados sugieren que el modelo es bastante bueno para predecir las categorías 'alto', 'bajo' y 'medio', con una precisión global alta y un buen balance entre sensibilidad y especificidad para cada clase.
+
+## Modelos Estimación por ML
+
+
+Este es un script de R que realiza los siguientes pasos:
+
+1.  Carga las librerías tidyverse, lubridate, ranger y ggplot2.
+
+2.  Lee un archivo CSV llamado 'Covid19CRChat.csv' y lo almacena en un dataframe llamado df.
+
+3.  Convierte la columna 'Date' a formato datetime y ordena el dataframe por fecha.
+
+4.  Crea nuevas características de retraso para las columnas 'cases', 'deaths' y 'recovered'.
+
+5.  Elimina las filas con valores NaN que son el resultado de las características de retraso.
+
+6.  Reconstruye el modelo con los mismos parámetros y entrena con todo el conjunto de datos.
+
+7.  Divide el conjunto de datos en entrenamiento y prueba. Selecciona las columnas necesarias en los conjuntos de entrenamiento y prueba.
+
+8.  Realiza predicciones para los conjuntos de entrenamiento y prueba con el modelo reconstruido.
+
+9.  Prepara un dataframe llamado future_weeks con los retrasos correctos para hacer predicciones para las próximas 4 semanas.
+
+10. Realiza predicciones para las próximas 4 semanas con el modelo reconstruido.
+
+11. Grafica los resultados, incluyendo las predicciones para el conjunto de entrenamiento, prueba y las próximas 4 semanas.
+
+El script utiliza el algoritmo de bosques aleatorios implementado en la librería ranger para realizar predicciones de casos de COVID-19. Además, utiliza la librería lubridate para trabajar con fechas y la librería ggplot2 para generar gráficos.
+
+```r
+Covid19CRChat <- read.csv("~/Desktop/1 CoronavirusCostaRica/Covid19CRChat.csv", sep=";")
+View(Covid19CRChat)
+
+library(tidyverse)
+library(lubridate)
+library(ranger)
+library(caret)
+library(ggplot2)
+
+# Cargar el archivo CSV simplificado
+df <- read.csv('Covid19CRChat.csv', sep=';')
+
+# Convertir 'Date' a datetime y ordenar el dataframe por fecha
+df$Date <- dmy(df$Date)
+df <- df %>% arrange(Date)
+
+# Ingeniería de características: Crear características de retraso
+df$cases_lag1 <- lag(df$cases, 1)
+df$cases_lag2 <- lag(df$cases, 2)
+
+# Eliminar las filas con valores NaN que son el resultado de las características de retraso
+df <- na.omit(df)
+
+# Definir las características y el objetivo
+X <- df %>% select(Week, cases_lag1, cases_lag2)
+y <- df$cases
+
+# Inicializar el validador cruzado de series temporales
+tscv <- createTimeSlices(1:nrow(X), initialWindow = nrow(X) - 5, horizon = 1, fixedWindow = TRUE)
+
+# Inicializar el modelo
+model <- ranger(cases ~ ., data = df, num.trees = 100, importance = 'permutation')
+
+# Realizar la validación cruzada de series temporales
+for(i in 1:length(tscv$test)){
+  # Seleccionar las filas para entrenamiento y prueba
+  X_train <- X[tscv$train[[i]], ]
+  X_test <- X[tscv$test[[i]], ]
+  y_train <- y[tscv$train[[i]]]
+  y_test <- y[tscv$test[[i]]]
+  
+  # Crear un dataframe de entrenamiento temporal para entrenar el modelo
+  temp_train_df <- data.frame(Week = X_train$Week, cases_lag1 = X_train$cases_lag1, cases_lag2 = X_train$cases_lag2, cases = y_train)
+  
+  # Entrenar el modelo
+  model <- ranger(cases ~ ., data = temp_train_df, num.trees = 100, importance = 'permutation')
+  
+  # Crear un dataframe de prueba temporal para hacer predicciones
+  temp_test_df <- data.frame(Week = X_test$Week, cases_lag1 = X_test$cases_lag1, cases_lag2 = X_test$cases_lag2)
+  
+  # Hacer predicciones
+  y_pred <- predict(model, temp_test_df)$predictions
+  
+  # Calcular métricas
+  rmse <- sqrt(mean((y_test - y_pred)^2))
+  mae <- mean(abs(y_test - y_pred))
+  
+  cat(sprintf('Test RMSE: %.2f, Test MAE: %.2f\n', rmse, mae))
+}
+
+
+
+# Entrenar el modelo en todo el conjunto de datos
+model <- ranger(cases ~ ., data = df, num.trees = 100, importance = 'permutation')
+
+# Las demoras se deben tomar de los últimos valores del conjunto de datos original
+
+# Obtener los últimos valores conocidos de 'cases' para retrasar
+last_cases <- tail(df$cases, 2)
+
+
+# Preparar el DataFrame future_weeks con los retrasos correctos
+future_weeks <- data.frame(
+  Week = seq(max(df$Week) + 1, max(df$Week) + 4),
+  cases_lag1 = c(rev(last_cases), rep(last_cases[2], 2)),
+  cases_lag2 = c(last_cases, rep(last_cases[2], 2))
+)
+
+# Asegurarse de que las columnas estén en el mismo orden que en el modelo
+future_weeks <- future_weeks[, c("Week", "cases_lag1", "cases_lag2")]
+future_weeks
+
+# Extraer el modelo entrenado del objeto ranger
+trained_model <- model$forest
+trained_model
+
+# Convertir future_weeks a una matriz, ya que predict() espera una matriz para modelos de bosque aleatorio
+future_weeks_matrix <- as.matrix(future_weeks)
+future_weeks_matrix
+
+# Reconstruir el modelo con los mismos parámetros y entrenar con todo el conjunto de datos
+reconstructed_model <- ranger(
+  formula = cases ~ Week + cases_lag1 + cases_lag2,
+  data = df,
+  num.trees = 100,
+  importance = 'permutation'
+)
+
+# Asegurarse de que las columnas en future_weeks estén en el mismo orden que en el modelo
+future_weeks_reconstructed <- future_weeks[, c("Week", "cases_lag1", "cases_lag2")]
+
+# Hacer predicciones para las próximas 4 semanas con el modelo reconstruido
+future_preds_reconstructed <- predict(reconstructed_model, future_weeks_reconstructed)$predictions
+future_preds <- future_preds_reconstructed
+
+
+
+# Graficar los casos reales y predichos incluyendo las predicciones futuras
+ggplot() +
+  geom_line(data = df, aes(x = Date, y = cases), color = 'blue', size = 1) +
+  geom_line(data = data.frame(Date = seq.Date(max(df$Date), by = "week", length.out = 5)[-1], cases = future_preds),
+            aes(x = Date, y = cases), color = 'red', linetype = "dashed", size = 1) +
+  labs(title = 'COVID-19 Cases Prediction', x = 'Date', y = 'Weekly Cases') +
+  theme_minimal()
+
+# Dividir el conjunto de datos en entrenamiento y prueba nuevamente
+train <- df %>% filter(Date < as.Date('2023-10-01'))
+test <- df %>% filter(Date >= as.Date('2023-10-01'))
+
+# Ya tenemos un modelo entrenado en todo el conjunto de datos, así que hagamos predicciones para los conjuntos de entrenamiento y prueba
+train_preds <- predict(model, train %>% select(Week, cases_lag1, cases_lag2))$predictions
+test_preds <- predict(model, test %>% select(Week, cases_lag1, cases_lag2))$predictions
+
+
+# Asegurarse de que las columnas en los conjuntos de entrenamiento y prueba coincidan con las del modelo
+train_selected <- train %>% select(Week, cases_lag1, cases_lag2)
+test_selected <- test %>% select(Week, cases_lag1, cases_lag2)
+
+# Reconstruir el modelo con los mismos parámetros y entrenar con todo el conjunto de datos
+reconstructed_model <- ranger(
+  formula = cases ~ Week + cases_lag1 + cases_lag2,
+  data = df,
+  num.trees = 100,
+  importance = 'permutation'
+)
+
+# Asegurarse de que las columnas en los conjuntos de entrenamiento y prueba coincidan con las del modelo
+train_selected <- train %>% select(Week, cases_lag1, cases_lag2)
+test_selected <- test %>% select(Week, cases_lag1, cases_lag2)
+
+# Hacer predicciones para los conjuntos de entrenamiento y prueba con el modelo reconstruido
+train_preds_reconstructed <- predict(reconstructed_model, train_selected)$predictions
+test_preds_reconstructed <- predict(reconstructed_model, test_selected)$predictions
+
+train_preds <- train_preds_reconstructed
+test_preds <- test_preds_reconstructed
+
+
+# Ahora grafiquemos todo
+ggplot() +
+  geom_line(data = train, aes(x = Date, y = cases), color = 'blue', size = 1) +
+  geom_line(data = train, aes(x = Date, y = train_preds), color = 'green', linetype = "dashed", size = 1) +
+  geom_line(data = test, aes(x = Date, y = cases), color = 'orange', size = 1) +
+  geom_line(data = test, aes(x = Date, y = test_preds), color = 'red', linetype = "dashed", size = 1) +
+  geom_line(data = data.frame(Date = seq.Date(max(test$Date), by = "week", length.out = 5)[-1], cases = future_preds),
+            aes(x = Date, y = cases), color = 'purple', linetype = "dashed", size = 1) +
+  labs(title = 'COVID-19 Cases Prediction with Model', x = 'Date', y = 'Weekly Cases') +
+  theme_minimal()
+
+# Crear un DataFrame para las predicciones futuras con las fechas correspondientes
+future_dates <- seq.Date(max(test$Date), by = "week", length.out = 5)[-1]
+future_cases_df <- data.frame(
+  Date = future_dates,
+  Predicted_Cases = future_preds
+)
+
+print(future_cases_df)
+
+```

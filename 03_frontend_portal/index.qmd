@@ -1,0 +1,204 @@
+---
+title: "MEGAREPOSITORIO COVID-19 Costa Rica"
+subtitle: "Portal de Memoria Científica, Datos Abiertos, SIG Distrital y Modelado Epidemiológico (2020–2024) · CIOdD-UCR"
+toc: false
+---
+
+```{r setup-index}
+library(jsonlite)
+library(readr)
+library(dplyr)
+library(htmltools)
+
+kpi     <- fromJSON("data/resumen_validacion_etl_mvp.json")
+cat_idx <- fromJSON("data/buscador_indice_activos.json")
+olas    <- read_csv("data/resumen_olas.csv", show_col_types = FALSE)
+pdfs    <- fromJSON("data/hemeroteca_pdfs.json")
+vids    <- fromJSON("data/videoteca_eventos.json")
+mods    <- fromJSON("data/ecosistema_modelos_codigo.json")
+bib     <- fromJSON("data/biblioteca_recursos.json")
+
+fmt_num <- function(x) format(round(as.numeric(x)), big.mark = ",", scientific = FALSE)
+h <- function(x) htmlEscape(as.character(x), attribute = TRUE)
+```
+
+<section class="ucr-hero" aria-label="Presentación del MEGAREPOSITORIO COVID-19 Costa Rica">
+  <div class="ucr-hero-inner">
+<span class="ucr-hero-eyebrow">Proyecto UCR 748-C0-245 · Ciencia Abierta y Memoria Científica</span>
+<h2 class="ucr-hero-title">Cuatro años de vigilancia epidemiológica, modelado matemático y datos abiertos para Costa Rica</h2>
+<p>Este portal preserva, valida y pone a disposición pública el acervo integral de series epidemiológicas, modelos en R/MATLAB/Power BI, cartografía hasta escala de <strong>487 distritos</strong>, informes técnicos, presentaciones y memoria audiovisual producido por el <strong>Centro de Investigación Observatorio del Desarrollo (CIOdD-UCR)</strong> junto a <strong>8 unidades académicas UCR</strong> y las principales instituciones del Estado costarricense.</p>
+<div class="ucr-hero-actions">
+<a class="btn-hero-primary" href="mapa-cantonal.html">Explorar SIG 82 Cantones / 487 Distritos</a>
+<a class="btn-hero-secondary" href="vigilancia.html">Ver Vigilancia, Olas y Rt</a>
+<a class="btn-hero-secondary" href="modelos-y-sistema-r.html">Sistema en R y Modelos</a>
+<a class="btn-hero-secondary" href="datos-abiertos.html">Descargar Datos Abiertos</a>
+</div>
+  </div>
+</section>
+
+::: {.banner-alerta-corte}
+**Aviso de continuidad de series (Ciberataque institucional a la CCSS — Mayo/Junio 2022):**
+La serie diaria nacional, cantonal y distrital continua (`archived`) cubre **816 días consecutivos** del **`r kpi$corte_diario_inicio`** al **`r kpi$corte_diario_fin`** (víspera del ciberataque a los sistemas EDUS de la CCSS, totalizando **904,934 casos** consistentes en las tres escalas territoriales). El seguimiento posterior hasta agosto de 2024 se ofrece por separado en frecuencia de **Semana Epidemiológica (`post-apagón`)** en `producto04_serie_semanal_post_apagon`.
+:::
+
+## Indicadores clave del acervo verificado
+
+<div class="kpi-grid" role="region" aria-label="Indicadores principales de la pandemia en Costa Rica">
+  <div class="kpi-card">
+<div class="kpi-label">Casos acumulados (corte diario)</div>
+<div class="kpi-value">`r fmt_num(kpi$casos_acumulados_corte_diario)`</div>
+<div class="kpi-meta">Serie diaria continua al `r kpi$corte_diario_fin` · Pico diario: `r fmt_num(kpi$pico_diario_casos)` (`r kpi$fecha_pico_casos`)</div>
+  </div>
+  <div class="kpi-card kpi-alerta">
+<div class="kpi-label">Fallecimientos acumulados</div>
+<div class="kpi-value">`r fmt_num(kpi$fallecidos_corte_diario)`</div>
+<div class="kpi-meta">Corte diario `r kpi$corte_diario_fin` · Pico hospitalario UCI: `r fmt_num(kpi$pico_hospital_uci)` camas (`r kpi$fecha_pico_uci`)</div>
+  </div>
+  <div class="kpi-card">
+<div class="kpi-label">Resolución territorial SIG</div>
+<div class="kpi-value">`r kpi$cantones_mapeados` / `r kpi$distritos_mapeados`</div>
+<div class="kpi-meta">82 cantones y 487 distritos mapeados en WGS84 + Índice RISK/IDS + `r kpi$semanas_serie_extendida` SE hasta 2024</div>
+  </div>
+  <div class="kpi-card kpi-verde">
+<div class="kpi-label">Dosis de vacuna registradas</div>
+<div class="kpi-value">`r fmt_num(kpi$total_dosis_vacuna)`</div>
+<div class="kpi-meta">Reportes semanales CCSS (1ra a 4ta dosis) · `r nrow(mods)` scripts/modelos/visores en GPL-3.0</div>
+  </div>
+  <div class="kpi-card kpi-purpura">
+<div class="kpi-label">Acervo curado y auditado</div>
+<div class="kpi-value">`r fmt_num(cat_idx$totals$curated_public_assets)`</div>
+<div class="kpi-meta">`r nrow(pdfs)` PDFs propios · `r nrow(bib)` presentaciones/recursos · `r nrow(vids)` videos · Auditoría 8/8 PASS</div>
+  </div>
+</div>
+
+## Acceso directo a los módulos del portal
+
+<nav class="quick-nav-grid" aria-label="Accesos directos a los módulos del MEGAREPOSITORIO">
+  <a class="quick-nav-tile" href="proyecto-historia.html">
+<span class="qnt-title">Red de Colaboración y Premios</span>
+<span class="qnt-sub">8 unidades UCR, aliados estatales, equipo y distinciones VI-UCR</span>
+  </a>
+  <a class="quick-nav-tile" href="mapa-cantonal.html">
+<span class="qnt-title">SIG Cantonal y Distrital</span>
+<span class="qnt-sub">Mapa dual 82 cantones / 487 distritos + Índice RISK/IDS</span>
+  </a>
+  <a class="quick-nav-tile" href="vigilancia.html">
+<span class="qnt-title">Vigilancia, Olas y Rt</span>
+<span class="qnt-sub">5 tableros interactivos SVG (2020–2024) con tablas y CSV</span>
+  </a>
+  <a class="quick-nav-tile" href="pediatria-hnn-y-respiratoria.html">
+<span class="qnt-title">Pediatría HNN e IRAG/ETIS</span>
+<span class="qnt-sub">Hospital Nacional de Niños, IRAG, movilidad, escenarios y AVPP</span>
+  </a>
+  <a class="quick-nav-tile" href="encuestas-y-minsa.html">
+<span class="qnt-title">Encuestas y MINSA (k &ge; 5)</span>
+<span class="qnt-sub">4 encuestas (5,883 reg.) y 4 tablas MINSA anonimizadas Ley 8968</span>
+  </a>
+  <a class="quick-nav-tile" href="galeria-mapas.html">
+<span class="qnt-title">Galería de Mapas (206)</span>
+<span class="qnt-sub">12 cortes de Corredores Distritales, Riesgo e infografías</span>
+  </a>
+  <a class="quick-nav-tile" href="modelos-y-sistema-r.html">
+<span class="qnt-title">Sistema en R y Modelos</span>
+<span class="qnt-sub">`r nrow(mods)` scripts R/Shiny, SEAIHR, ARIMA, MATLAB, DuckDB y Power BI</span>
+  </a>
+  <a class="quick-nav-tile" href="datos-abiertos.html">
+<span class="qnt-title">16 Productos de Datos</span>
+<span class="qnt-sub">Catálogo completo Producto 01–16 en UTF-8 (CC BY 4.0)</span>
+  </a>
+  <a class="quick-nav-tile" href="biblioteca-recursos.html">
+<span class="qnt-title">Biblioteca de Recursos (`r nrow(bib)`)</span>
+<span class="qnt-sub">68 presentaciones PPTX, manuales Rmd, visores PBIX y GIFs</span>
+  </a>
+  <a class="quick-nav-tile" href="hemeroteca-informes.html">
+<span class="qnt-title">Hemeroteca PDF (`r nrow(pdfs)`)</span>
+<span class="qnt-sub">Informes UCR–MS–MIDEPLAN, compilados, antología y artículos</span>
+  </a>
+  <a class="quick-nav-tile" href="videoteca-eventos.html">
+<span class="qnt-title">Videoteca de Eventos (`r nrow(vids)`)</span>
+<span class="qnt-sub">Congresos de 1 y 2 años, Premios VI-UCR, cápsulas CIOdD y animaciones Rt</span>
+  </a>
+  <a class="quick-nav-tile" href="catalogo-buscador.html">
+<span class="qnt-title">Catálogo DataCite (`r fmt_num(cat_idx$totals$curated_public_assets)`)</span>
+<span class="qnt-sub">Buscador maestro facetado por eje, tipo, año y licencia</span>
+  </a>
+</nav>
+
+## Red de Colaboración Interinstitucional
+
+<div class="red-aliados-box">
+  <p><strong>8 Unidades Académicas de la Universidad de Costa Rica</strong> (CIOdD, EAP, EEs, EG, IIP, CCP, Sede de Occidente–Ingeniería Industrial, INISA) en articulación con el <strong>Ministerio de Salud</strong>, <strong>MIDEPLAN</strong>, <strong>CCSS</strong>, <strong>INEC</strong>, <strong>IMAS</strong>, <strong>MICITT</strong>, <strong>UNA</strong>, <strong>UNED</strong> y <strong>CONARE</strong>.</p>
+  <div class="logos-strip">
+<img src="assets/logos/logo_ciodd.jpg" alt="Centro de Investigación Observatorio del Desarrollo CIOdD-UCR">
+<img src="assets/logos/logo_minsa.png" alt="Ministerio de Salud de Costa Rica">
+<img src="assets/logos/logo_mideplan.png" alt="MIDEPLAN">
+<img src="assets/logos/logo_uned.png" alt="UNED">
+<img src="assets/logos/logos_otros_aliados.png" alt="IMAS, CCSS, INEC y MICITT">
+  </div>
+  <a class="btn-ucr-sec" href="proyecto-historia.html">Ver red completa de unidades UCR, equipo y premios</a>
+</div>
+
+## Cinco ejes temáticos del MEGAREPOSITORIO
+
+<div class="cards-grid">
+  <div class="portal-card">
+<div>
+<span class="badge-estado badge-archived">Eje 1 · `r fmt_num(cat_idx$totals$by_eje_tematico[["Eje 1 · Vigilancia y Escenarios Epidemiológicos"]])` activos</span>
+<h3>Vigilancia y Escenarios Epidemiológicos</h3>
+<p>Series diarias nacionales (2020–2022), continuidad semanal post-apagón CCSS (2020–2024), delimitación de las 6 olas pandémicas y tasa de reproducción efectiva <i>R</i><sub>t</sub>.</p>
+</div>
+<a class="btn-ucr-sec" href="vigilancia.html">Ver tablero de vigilancia</a>
+  </div>
+
+  <div class="portal-card">
+<div>
+<span class="badge-estado badge-vigente">Eje 2 · `r fmt_num(cat_idx$totals$by_eje_tematico[["Eje 2 · Dinámica Espacial y Territorial"]])` activos</span>
+<h3>SIG Territorial (82 Cantones y 487 Distritos)</h3>
+<p>Visor vectorial dual WGS84 con filtro por provincia y cantón, desagregación diaria hasta nivel distrital, Índice Sociosanitario (ISS) y factores RISK/IDS.</p>
+</div>
+<a class="btn-ucr-sec" href="mapa-cantonal.html">Abrir visor SIG dual</a>
+  </div>
+
+  <div class="portal-card">
+<div>
+<span class="badge-estado badge-postapagon">Eje 3 · `r fmt_num(cat_idx$totals$by_eje_tematico[["Eje 3 · Vacunación, Mortalidad y Respuesta Sanitaria"]])` activos</span>
+<h3>Vacunación, Mortalidad y Respuesta Sanitaria</h3>
+<p>Avance semanal de vacunación (1ra–4ta dosis), ocupación en Salón y UCI, hospitalización pediátrica HNN y tablas MINSA con <i>k</i>-anonimato (<i>k</i> &ge; 5).</p>
+</div>
+<a class="btn-ucr-sec" href="vigilancia.html#vacunacion">Ver vacunación y UCI</a>
+  </div>
+
+  <div class="portal-card">
+<div>
+<span class="badge-estado badge-kanon">Eje 4 · `r fmt_num(cat_idx$totals$by_eje_tematico[["Eje 4 · Impactos Socioeconómicos, Demográficos y Percepción"]])` activos</span>
+<h3>Biblioteca Interactiva, Hemeroteca y Encuestas</h3>
+<p>68 presentaciones <code>.pptx</code>, 543 PDFs propios, `r nrow(vids)` videos públicos de eventos y 4 encuestas nacionales anonimizadas bajo Ley 8968.</p>
+</div>
+<a class="btn-ucr-sec" href="biblioteca-recursos.html">Explorar biblioteca interactiva</a>
+  </div>
+
+  <div class="portal-card">
+<div>
+<span class="badge-estado badge-licencia">Eje 5 · `r fmt_num(cat_idx$totals$by_eje_tematico[["Eje 5 · Metodología, Modelado y Ciencia Abierta"]])` activos</span>
+<h3>Sistema en R y Evolución de Modelos</h3>
+<p>Arquitectura R/Shiny, EpiEstim, SEAIHR, Richards, ARIMA, MATLAB/CIMPA, DuckDB, 20 visores Power BI y 13 manuales reproducibles <code>.Rmd</code> (licencia GPL-3.0).</p>
+</div>
+<a class="btn-ucr-sec" href="modelos-y-sistema-r.html">Explorar ecosistema de modelos</a>
+  </div>
+</div>
+
+## Síntesis de las seis fases / olas pandémicas en Costa Rica (2020–2022)
+
+```{r tabla-olas-inicio, results='asis'}
+rows_html <- apply(olas, 1, function(r) {
+  sprintf(
+    "<tr><td><strong>%s</strong></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s (%s)</td></tr>",
+    h(r[["ola"]]), h(r[["fecha_inicio"]]), h(r[["fecha_fin"]]), h(r[["duracion_dias"]]),
+    h(fmt_num(r[["casos_totales_ola"]])), h(fmt_num(r[["promedio_diario"]])),
+    h(fmt_num(r[["pico_diario"]])), h(r[["fecha_pico"]])
+  )
+})
+cat('\n```{=html}\n<div class="table-scroll"><table class="tabla-ucr"><thead><tr>')
+cat('<th scope="col">Fase / Ola</th><th scope="col">Inicio</th><th scope="col">Fin</th><th scope="col">Días</th><th scope="col">Casos en la ola</th><th scope="col">Promedio diario</th><th scope="col">Pico diario (fecha)</th>')
+cat('</tr></thead><tbody>', paste(rows_html, collapse = "\n"), '</tbody></table></div>\n```\n')
+```

@@ -1,0 +1,91 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "MEGAREPOSITORIO COVID-19 Costa Rica: Sistema de Curación, Pipeline Reproducible y Portal Web",
+  "description": "Sistema de curación forense, pipeline ETL reproducible, catálogo DataCite 4.5 y portal estático Quarto (ODI-UCR / WCAG 2.2 AA) creado exclusivamente por Agustín Gómez Meléndez (CIOdD-UCR) para la preservación y visualización del acervo COVID-19 de Costa Rica. Desarrollado con el apoyo de una licencia especial de Google Antigravity para ingeniería, curación científica y desarrollo del portal.",
+  "version": "1.5.0-ghpages",
+  "dateCreated": "2026-01-01",
+  "dateModified": "2026-12-10",
+  "codeRepository": "https://github.com/agmelendez/portalcovid19ciodducr",
+  "url": "https://agmelendez.github.io/portalcovid19ciodducr/",
+  "license": "https://spdx.org/licenses/GPL-3.0-only",
+  "copyrightYear": 2026,
+  "copyrightHolder": {
+    "@type": "Person",
+    "givenName": "Agustín",
+    "familyName": "Gómez Meléndez",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Centro de Investigación Observatorio del Desarrollo (CIOdD), Universidad de Costa Rica"
+    }
+  },
+  "programmingLanguage": [
+    "R",
+    "Python",
+    "JavaScript",
+    "SCSS",
+    "MATLAB",
+    "Stata",
+    "SPSS"
+  ],
+  "runtimePlatform": [
+    "Quarto 1.8+",
+    "R 4.x",
+    "Python 3.x"
+  ],
+  "softwareRequirements": [
+    "R: readxl, readr, dplyr, tidyr, lubridate, haven, sf, rmapshaper, jsonlite, EpiEstim, deSolve, shiny",
+    "Quarto CLI >= 1.8 (HTML static site + local SVG/GeoJSON visualizations)"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Centro de Investigación Observatorio del Desarrollo (CIOdD), Universidad de Costa Rica",
+    "url": "https://odd.ucr.ac.cr/"
+  },
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Agustín",
+      "familyName": "Gómez Meléndez",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Centro de Investigación Observatorio del Desarrollo (CIOdD), Universidad de Costa Rica"
+      }
+    }
+  ],
+  "contributor": [
+    {
+      "@type": "Person",
+      "givenName": "Guaner",
+      "familyName": "Rojas Rojas",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "IIP / CIOdD-UCR (Acervo y modelos históricos Proyecto 748-C0-245, 2020–2024)"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Rodolfo",
+      "familyName": "Romero Redondo",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "EAP / CIOdD-UCR (Iniciativas y gestión de riesgo Proyecto 748-C0-245, 2020–2024)"
+      }
+    },
+    {
+      "@type": "Organization",
+      "name": "Equipo Interdisciplinario CIOdD-UCR (Proyecto UCR 748-C0-245, 2020–2024)"
+    }
+  ],
+  "developmentNotes": "Desarrollado con el apoyo de una licencia especial de Google Antigravity para ingeniería, curación científica y desarrollo del portal.",
+  "keywords": [
+    "COVID-19",
+    "Costa Rica",
+    "FAIR4RS",
+    "Epidemiology",
+    "Open Data",
+    "Quarto",
+    "UCR",
+    "Google Antigravity"
+  ]
+}

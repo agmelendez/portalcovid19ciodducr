@@ -1,0 +1,271 @@
+---
+title: "Documentación Modelados Olas2"
+subtitle: "Modelado de Olas y Curvas (Richards/Logística) · Manual técnico reproducible (Documentación Modelados Olas2.Rmd · 15 bloques de código R)"
+toc: true
+execute:
+  eval: false
+---
+
+<div class="manual-breadcrumb">
+<a class="btn-ucr-sec" href="modelos-y-sistema-r.html">&larr; Volver a Sistema en R y Laboratorio de Modelos</a>
+<a class="btn-ucr" href="../../../02_CODIGO_Y_MODELOS/03_manuales_codigo_rmd_qmd/Documentación Modelados Olas2.Rmd" data-repo-rel="02_CODIGO_Y_MODELOS/03_manuales_codigo_rmd_qmd/Documentación Modelados Olas2.Rmd" data-asset-kind="code" target="_blank" rel="noopener noreferrer">Abrir archivo fuente original (Documentación Modelados Olas2.Rmd)</a>
+</div>
+
+<div class="banner-historico">
+<strong>Manual histórico curado del CIOdD-UCR (GPL-3.0-only):</strong> Delimitación y ajuste no lineal (Richards, Logística, Gompertz) de las olas pandémicas.<br>
+<strong>Autoría registrada:</strong> MSI. Agustín Gómez Meléndez, Dr. Guaner Rojas Rojas & María Jesús Mora Vásquez · <strong>Bloques de código:</strong> 15 · <strong>Nota técnica:</strong> Este documento se renderiza en HTML de solo lectura preservando íntegramente el código R original (con rutas personales locales sustituidas por <code>&lt;RUTA_LOCAL&gt;</code> en cumplimiento de la auditoría de ciberseguridad SEC-07).
+</div>
+
+El objetivo de este documento es explicar el funcionamiento del código utilizado para el desarrollo de los modelos que permiten la estimación de las olas pandemicas por Covid-19.  
+
+## **1. Librerías y bases**
+
+Es necesario cargar algunas librerias con el fin de poder generar las funcionalidades del código. Estas liberias son necesarias para que las funciones que contiene cada una, se puedan utilizar en el código. A continuación se presenta el código para cargar todas las liberias utilizadas:
+
+```r
+library(shiny)
+library(flexdashboard)
+library(leaflet)
+library(leafpop)
+library(purrr)
+library(sf)
+library(shiny)
+library(ggplot2)
+library(reshape2)
+library(plotly)
+library(shinydashboard)
+library(readxl)
+library(dplyr)
+library(leaflet)
+library(leaflet.extras)
+library(RColorBrewer)
+library(ggplot2)
+library(shinydashboard)
+library(utf8)
+library(tidyverse)
+library(tables)
+library(haven)
+library(writexl)
+library(shiny)
+library(leaflet)
+library(RColorBrewer)
+library(rgdal)
+library(RCurl)
+library(plotly)
+library(viridis)
+library(tidyverse)
+```
+
+
+Después de cargar las librerias es necesario cargar el archivo de excel que contiene los datos a utilizar. Para ello se utiliza el siguiente código: 
+
+```r
+excel_sheets("COVID19CR.xlsx")
+```
+
+
+Se debe tomar del archivo de excel unicamente los datos de interés, en este caso es la hoja que se llama *"Datos"*. Se utiliza el siguiente código: 
+
+```r
+Datos <- read_excel("COVID19CR.xlsx", sheet = "Datos")
+Conteo <- read_excel("COVID19CR.xlsx", sheet = "Canton")
+Cantonales <- read_excel("COVID19CR.xlsx", sheet = "Codigo")
+#PobCr <- read_excel("COVID19CR.xlsx", sheet = "Fecha")
+#load("canton.Rdata")
+str(Conteo)
+```
+
+
+## **2. Planteamiento inicial**
+
+
+Antes de crear los modelos de estimación es necesario crear unas variables, un modelo y una función que van a ser indispensables para la programación de los modelos más adelante. Para ello se renombran algunas de las columnas o variables que interesan, en este caso se utilizan los casos acumulados y los días transcurridos. Con estas variables se crea una nueva base llamada *datos*.
+
+```r
+y<-Datos$`Casos Acumulados`
+x<- Datos$Dias
+
+datos<-data.frame(x,y)
+#datos <-datos[1:70,]
+summary(datos)
+```
+
+
+## **3. Modelos**
+
+
+El siguiente paso es crear los modelos de acuerdo a las fechas, es decir, de acuerdo a los eventos de la pandemia que se quieren analizar. Primero se hace un modelado de olas por fechas y luego un modelado de olas, ambos permiten hacer las predicciones correspondientes. 
+
+### **Modelado de olas por fechas**
+
+```r
+y0<-cbind(1:80,cumsum(Datos$`Casos por Día`[1:80]))
+y1<-cbind(81:352,cumsum(Datos$`Casos por Día`[81:352]))
+y2<-cbind(353:510,cumsum(Datos$`Casos por Día`[353:510]))
+y3<-cbind(511:655,cumsum(Datos$`Casos por Día`[511:655]))
+y4<-cbind(656:676,cumsum(Datos$`Casos por Día`[656:676]))
+
+crdata <- data.frame(rbind(data.frame(ola="Evento0", y0),
+                           data.frame(ola="Primera", y1),
+                           data.frame(ola="Segunda", y2),
+                           data.frame(ola="Tercera", y3),
+                           data.frame(ola="Cuarta", y4)
+))
+brief(crdata)
+scatterplot(X2 ~ X1|ola, data=crdata, box=FALSE,reg=FALSE,smooth=list(smoother=quantregLine, var=TRUE, span=1, lwd=4, lwd.var=2))
+
+summary(crdata)
+```
+
+
+### **Modelado de olas**
+
+```r
+m.list <- nlsList(X2 ~ SSlogis(X1, phi1, phi2, phi3)|ola,
+                  pool=FALSE, data=crdata)
+summary(m.list)
+parsL<-coef(m.list)
+```
+
+
+### **Creación de vectores**
+
+```r
+dat1 <- data.frame(y0)
+dat2 <- data.frame(y1)
+dat3 <- data.frame(y2)
+dat4 <- data.frame(y3)
+dat5 <- data.frame(y4)
+```
+
+
+### **Modelos exponenciales de dos parámetros**
+
+```r
+mod1 <- nls(X2 ~ I(a * exp(b * X1)), data = dat1, start = list(a = 5.96, b = .23), trace = T)
+summary(mod1)$parameters
+
+mod2 <- nls(X2 ~ I(a * exp(b * X1)), data = dat2, start = list(a = 6.96, b = .03), trace = T)
+summary(mod2)$parameters
+```
+
+
+### **Creación de los días de estimación**
+
+```r
+#creación de días de estimación#
+y0<-cbind(1:80,cumsum(Datos$`Casos por Día`[1:80]))
+y1<-cbind(81:352,cumsum(Datos$`Casos por Día`[81:352]))
+y2<-cbind(353:510,cumsum(Datos$`Casos por Día`[353:510]))
+y3<-cbind(511:655,cumsum(Datos$`Casos por Día`[511:655]))
+y4<-cbind(656:676,cumsum(Datos$`Casos por Día`[656:676]))
+
+z0<-1:80
+z1<-81:352
+z2<-353:510
+z3<-511:655
+z4<-656:676
+```
+
+
+### **Modelo de predicción**
+
+```r
+predE<-function(x,a1,b1){f<-a1*exp(b1 * x)
+return(f)}
+predL2=function(x,A,tau,gamma) { 
+  f <- A/(1+exp(-(x-tau)/gamma))
+  return(f)
+}
+
+w0<-predL2(z0,parsL[1,1],parsL[1,2],parsL[1,3])
+w1<-predL2(z1,parsL[2,1],parsL[2,2],parsL[2,3])
+w2<-predL2(z2,parsL[3,1],parsL[3,2],parsL[3,3])      
+w3<-predL2(z3,parsL[4,1],parsL[4,2],parsL[4,3])
+w4<-predL2(z4,parsL[5,1],parsL[5,2],parsL[5,3])
+
+
+ww0<-predE(z1,summary(mod2)$parameters[1,1],summary(mod2)$parameters[2,1])
+ww1<-predE(z2,summary(mod2)$parameters[1,1],summary(mod2)$parameters[2,1])
+ww2<-predE(z2,summary(mod2)$parameters[1,1],summary(mod2)$parameters[2,1])
+ww3<-predE(z2,summary(mod2)$parameters[1,1],summary(mod2)$parameters[2,1])
+ww4<-predE(z2,summary(mod2)$parameters[1,1],summary(mod2)$parameters[2,1])
+```
+
+
+## **4. Exportación de datos**
+
+
+Para la exportación de datos se crea una matriz de proyecciones con los datos encontrados anteriormente. Esto se realiza de la siguiente manera: 
+
+*a.* Primero se crea una matriz de proyecciones para cada Ola proyectada:
+
+```r
+datw0 <- data.frame(w0)
+datw1 <- data.frame(w1)
+datw2 <- data.frame(w2)
+datw3 <- data.frame(w3)
+datw4 <- data.frame(w4)
+```
+
+
+*b.* Luego se crea una sola base que contenga los datos de todas las proyecciones realizadas: 
+
+```r
+crdata2 <- cbind(datw0,datw1,datw2,datw3,dat4)
+```
+
+
+*c.* Por último, se guarda la base en formato csv y en xlsx: 
+
+```r
+write.csv(crdata2,"crdata2.csv")
+
+writexl::write_xlsx(crdata2,"crdata2.xlsx")
+```
+
+
+## **5. Visualización**
+
+
+Además, se hace el análisis gráfico de cada Ola:
+
+```r
+plot(w0)
+plot(w1)
+plot(w2)
+plot(w3)
+plot(w4)
+
+z0<-1:80
+z1<-81:352
+z2<-353:510
+z3<-511:655
+z4<-656:676
+```
+
+
+Y por último, se hace un gráfico que incluya la información de todas las Olas. Este permite tener una mejor visualización del comportamiento de la pandemia: 
+
+```r
+plot(diff(w0) ,main="Escenarios del reporte de casos diarios para la segunda ola de contagio del Covid-19", type="l",xlim = c(0,700), ylim=c(0,5000),axes = F,lwd=4,col="blue",xlab="Cantidad de días", ylab="Cantidad de casos", sub="Elaborado por Guaner Rojas R. IIP, y EEs y Agustín Gómez, OdD, UCR")
+lines(1:80,diff(w4[1:80]),lwd=4)
+axis(1,at=c(1:1500),col="black", col.ticks="black", col.axis="black", cex.axis=0.8)
+axis(2,at=seq(1,7000,1000), col="black", col.ticks="black", col.axis="black", cex.axis=0.8)
+#lines(48:156,diff(w2[1:110]),lwd=4,col="blue")
+
+#PLOT OTROS OLAS##
+lines(81:352,diff(w1[1:271]),lwd=4,col="pink") ## Datos al 10/06/2020
+lines(353:510,diff(ww2[1:157]),lwd=4,col="green")  ## Datos al 25/06/2020
+lines(511:655,diff(ww3[1:144]),lwd=4,col="yellow")  ## Datos al 26/06/2020
+lines(656:676,diff(ww4[1:20]),lwd=4,col="brown")  ## Datos al 27/06/2020
+
+lines( Datos$`Casos por Día`, col="red",lty=2,pch=10 )
+abline(h=139,lty=2, col="purple")
+abline(h=2760, col="purple")
+legend(.5,1900,c("Escenario pesimista","Escenario optimista","Casos confirmados por día","139 casos al 29/06/2020","Cúspide de 2 760 casos","10/06/2020","25/06/2020","26/06/2020","27/06/2020","28/06/2020"), 
+       col=c("black","blue","red","purple","purple","pink","green","yellow","brown","grey"), 
+       lty=c(1,1,2,3,3,3,3,3,3,3), lwd=c(3,3,3,3,3,3,3,3,3,3),
+       bty ="n")
+#dev.off()
+```

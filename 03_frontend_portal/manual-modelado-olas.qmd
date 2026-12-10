@@ -1,0 +1,2632 @@
+---
+title: "Modelado de Olas COVID-19"
+subtitle: "Modelado de Olas y Curvas (Richards/Logística) · Manual técnico reproducible (Modelado Olas.Rmd · 167 bloques de código R)"
+toc: true
+execute:
+  eval: false
+---
+
+<div class="manual-breadcrumb">
+<a class="btn-ucr-sec" href="modelos-y-sistema-r.html">&larr; Volver a Sistema en R y Laboratorio de Modelos</a>
+<a class="btn-ucr" href="../../../02_CODIGO_Y_MODELOS/03_manuales_codigo_rmd_qmd/Modelado Olas.Rmd" data-repo-rel="02_CODIGO_Y_MODELOS/03_manuales_codigo_rmd_qmd/Modelado Olas.Rmd" data-asset-kind="code" target="_blank" rel="noopener noreferrer">Abrir archivo fuente original (Modelado Olas.Rmd)</a>
+</div>
+
+<div class="banner-historico">
+<strong>Manual histórico curado del CIOdD-UCR (GPL-3.0-only):</strong> Delimitación y ajuste no lineal (Richards, Logística, Gompertz) de las olas pandémicas.<br>
+<strong>Autoría registrada:</strong> Jose Andrés Fallas Rojas · <strong>Bloques de código:</strong> 167 · <strong>Nota técnica:</strong> Este documento se renderiza en HTML de solo lectura preservando íntegramente el código R original (con rutas personales locales sustituidas por <code>&lt;RUTA_LOCAL&gt;</code> en cumplimiento de la auditoría de ciberseguridad SEC-07).
+</div>
+
+```r
+knitr::opts_chunk$set(echo = TRUE)
+options(java.parameters = "-Xmx1000m")
+```
+
+
+## Paquetes
+
+
+```r
+library(openxlsx)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(epifitter)
+library(minpack.lm)
+library(FlexParamCurve)
+library(tseries)
+```
+
+
+## Carga de datos
+
+
+```r
+datos <- read.xlsx(xlsxFile = "Olas.xlsx",sheet = "Datos",
+                   detectDates = T)
+datos$Ola <- factor(datos$Ola)
+datos <- as_tibble(datos)
+olas <- lapply(levels(datos$Ola),function(x) return(datos %>% filter(Ola == x)))
+names(olas) <- levels(datos$Ola)
+```
+
+
+## Ajustes 
+
+
+### Evento 0
+
+
+#### Regresión lineal
+
+
+```r
+datos.evento0 <- olas$`1. Evento 0`
+
+modelo.lineal <- lm(formula = CasosAcumulados ~ Dia,data = datos.evento0)
+
+summary(modelo.lineal)
+
+datos.grafico <- datos.evento0 %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.lineal)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.lineal),residuals(modelo.lineal))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.lineal))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.lineal), asp = 1)
+qqline(residuals(modelo.lineal), col = "red")
+
+shapiro.test(residuals(modelo.lineal))
+```
+
+
+#### Regresión cuadrática
+
+
+```r
+modelo.cuadratico <- lm(data = datos.evento0, CasosAcumulados ~ Dia + I(Dia^2))
+
+summary(modelo.cuadratico)
+
+datos.grafico <- datos.evento0 %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.cuadratico)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+
+anova(modelo.lineal,modelo.cuadratico)
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.cuadratico),residuals(modelo.cuadratico))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.cuadratico))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.cuadratico), asp = 1)
+qqline(residuals(modelo.cuadratico), col = "red")
+
+shapiro.test(residuals(modelo.cuadratico))
+```
+
+
+#### Regresión cúbica
+
+
+```r
+modelo.cubico <- lm(data = datos.evento0, 
+                    formula = CasosAcumulados ~ Dia + I(Dia^2) + I(Dia^3))
+
+summary(modelo.cubico)
+
+datos.grafico <- datos.evento0 %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.cubico)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+
+anova(modelo.cuadratico,modelo.cubico)
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.cubico),residuals(modelo.cubico))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.cubico))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.cubico), asp = 1)
+qqline(residuals(modelo.cubico), col = "red")
+
+shapiro.test(residuals(modelo.cubico))
+```
+
+
+#### Exponencial
+
+
+Se parte de la siguiente parametrización:
+
+$$
+  y_t = \theta_1 e^{\theta_2 t}
+$$
+
+##### Parámetros iniciales
+
+
+```r
+temp <- datos.evento0
+temp$CasosAcumulados <- log(temp$CasosAcumulados)
+modelo.param.iniciales <- lm(CasosAcumulados ~ Dia, data = temp)
+theta_1.0 <- exp(coef(modelo.param.iniciales)[[1]])
+theta_2.0 <- coef(modelo.param.iniciales)[[2]]
+
+(theta.0 <- c(theta_1.0,theta_2.0))
+```
+
+
+##### Ajuste
+
+
+```r
+t <- datos.evento0$Dia
+y <- datos.evento0$CasosAcumulados
+
+f.exp <- function(theta_1,theta_2,t){
+  return(theta_1*exp(theta_2*t))
+}
+
+modelo.exp <- nlsLM(formula = y ~ f.exp(theta_1,theta_2,t),
+                    start = list(theta_1 = 40, 
+                                 theta_2 = 0.05))
+summary(modelo.exp)
+
+param.exp <- coef(modelo.exp)
+
+datos.grafico <- datos.evento0 %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.exp)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.exp),residuals(modelo.exp))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.exp))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.exp), asp = 1)
+qqline(residuals(modelo.exp), col = "red")
+
+shapiro.test(residuals(modelo.exp))
+```
+
+
+#### Logístico
+
+
+Se parte de la siguiente parametrización:
+$$
+  y_t = \frac{\theta_1}{1+\theta_2e^{-\theta_3t}}
+$$
+
+##### Parámetros iniciales
+
+
+```r
+temp <- datos.evento0
+theta_1.0 <- max(temp$CasosAcumulados) + 1
+
+temp$CasosAcumulados <- log(theta_1.0/temp$CasosAcumulados-1)
+modelo.param.iniciales <- lm(CasosAcumulados ~ Dia, data = temp)
+theta_2.0 <- exp(coef(modelo.param.iniciales)[[1]])
+theta_3.0 <- -coef(modelo.param.iniciales)[[2]]
+
+(theta.0 <- c(theta_1.0,theta_2.0,theta_3.0))
+```
+
+
+##### Ajuste
+
+
+```r
+t <- datos.evento0$Dia
+y <- datos.evento0$CasosAcumulados
+
+f.logist <- function(theta_1,theta_2,theta_3,t){
+  return(theta_1/(1+theta_2*exp(-theta_3*t)))
+}
+
+modelo.logist <- nlsLM(formula = y ~ f.logist(theta_1,theta_2,theta_3,t),
+                       start = list(theta_1 = 931, 
+                                    theta_2 = 41,
+                                    theta_3 = 0.09))
+summary(modelo.logist)
+
+param.logist <- coef(modelo.logist)
+
+datos.grafico <- datos.evento0 %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.logist)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, 
+                                          CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.logist),residuals(modelo.logist))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.logist))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.logist), asp = 1)
+qqline(residuals(modelo.logist), col = "red")
+
+shapiro.test(residuals(modelo.logist))
+```
+
+
+#### Gompertz
+
+
+Se parte de la siguiente parametrización:
+
+$$
+  y_t = \theta_1 e^{-\theta_2 e^{-\theta_3 t}}
+$$
+
+##### Parámetros iniciales
+
+
+```r
+theta_1.0 <- max(datos.evento0$CasosAcumulados)+1
+temp <- datos.evento0
+temp$CasosAcumulados <- log(log(theta_1.0/temp$CasosAcumulados))
+modelo.param.iniciales <- lm(CasosAcumulados ~ Dia, data = temp)
+theta_2.0 <- exp(coef(modelo.param.iniciales)[[1]])
+theta_3.0 <- -coef(modelo.param.iniciales)[[2]]
+
+(theta.0 <- c(theta_1.0,theta_2.0,theta_3.0))
+```
+
+
+##### Ajuste
+
+
+```r
+t <- datos.evento0$Dia
+y <- datos.evento0$CasosAcumulados
+
+f.gompertz <- function(theta_1,theta_2,theta_3,t){
+  return(theta_1*exp(-theta_2*exp(-theta_3*t)))
+}
+modelo.gompertz <- nls(data = datos.evento0,
+                       formula = y ~ f.gompertz(theta_1,theta_2,theta_3,t),
+                       start = list(theta_1 = 1000, 
+                                 theta_2 = 3,
+                                 theta_3 = 0.1))
+summary(modelo.gompertz)
+
+param.gompertz <- coef(modelo.gompertz)
+
+datos.grafico <- datos.evento0 %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.gompertz)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.gompertz),residuals(modelo.gompertz))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.gompertz))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.gompertz), asp = 1)
+qqline(residuals(modelo.gompertz), col = "red")
+
+shapiro.test(residuals(modelo.gompertz))
+```
+
+
+#### Richards
+
+
+Se parte de la siguiente parametrización:
+
+$$
+  y_t = \frac{\theta_1}{\left( 1 + \theta_2 e^{-\theta_3 t}\right)^{1/\theta_4}}
+$$
+
+
+##### Parámetros iniciales
+
+
+```r
+theta_1.0 <- max(datos.evento0$CasosAcumulados) + 1
+theta_4.0 <- 1
+temp <- datos.evento0
+temp$CasosAcumulados <- log((theta_1.0/datos.evento0$CasosAcumulados)^theta_4.0 - 1)
+modelo.param.iniciales <- lm(CasosAcumulados ~ Dia, data = temp)
+theta_2.0 <- exp(coef(modelo.param.iniciales)[[1]])
+theta_3.0 <- -coef(modelo.param.iniciales)[[2]]
+
+(theta.0 <- c(theta_1.0,theta_2.0,theta_3.0,theta_4.0))
+```
+
+
+##### Ajuste
+
+
+```r
+t <- datos.evento0$Dia
+y <- datos.evento0$CasosAcumulados
+
+f.richards <- function(theta_1,theta_2,theta_3, theta_4,t){
+  return(theta_1/((1+theta_2*exp(-theta_3*t))^(1/theta_4)))
+}
+
+modelo.richards <- nlsLM(formula = y ~ f.richards(theta_1,theta_2,theta_3,theta_4,t),
+                       start = list(theta_1 = 930, 
+                                    theta_2 = 40,
+                                    theta_3 = 0.01,
+                                    theta_4 = 0.45))
+summary(modelo.richards)
+
+param.richards <- coef(modelo.richards)
+
+datos.grafico <- datos.evento0 %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.richards)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.richards),residuals(modelo.richards))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.richards))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.richards), asp = 1)
+qqline(residuals(modelo.richards), col = "red")
+
+shapiro.test(residuals(modelo.richards))
+```
+
+
+### Primera Ola
+
+
+```r
+datos.primera.ola <- olas$`2. Primera`
+```
+
+
+
+#### Regresión lineal
+
+
+```r
+modelo.lineal <- lm(CasosAcumulados ~ Dia, data = datos.primera.ola)
+
+summary(modelo.lineal)
+
+datos.grafico <- datos.primera.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.lineal)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.lineal),residuals(modelo.lineal))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.lineal))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.lineal), asp = 1)
+qqline(residuals(modelo.lineal), col = "red")
+
+shapiro.test(residuals(modelo.lineal))
+```
+
+
+#### Regresión cuadrática
+
+
+```r
+modelo.cuadratico <- lm(CasosAcumulados ~ Dia + I(Dia^2),
+                        data = datos.primera.ola)
+
+summary(modelo.cuadratico)
+
+datos.grafico <- datos.primera.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.cuadratico)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+
+anova(modelo.lineal,modelo.cuadratico)
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.cuadratico),residuals(modelo.cuadratico))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.cuadratico))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.cuadratico), asp = 1)
+qqline(residuals(modelo.cuadratico), col = "red")
+
+shapiro.test(residuals(modelo.cuadratico))
+```
+
+
+#### Regresión cúbica
+
+
+```r
+modelo.cubico <- lm(CasosAcumulados ~ Dia + I(Dia^2) + I(Dia^3),
+                    data = datos.primera.ola)
+
+summary(modelo.cubico)
+
+datos.grafico <- datos.primera.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.cubico)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+
+anova(modelo.cuadratico,modelo.cubico)
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.cubico),residuals(modelo.cubico))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.cubico))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.cubico), asp = 1)
+qqline(residuals(modelo.cubico), col = "red")
+
+shapiro.test(residuals(modelo.cubico))
+```
+
+
+#### Exponencial
+
+
+Se parte de la siguiente parametrización:
+
+$$
+  y_t = \theta_1 e^{\theta_2 t}
+$$
+
+##### Parámetros iniciales
+
+
+```r
+temp <- datos.primera.ola
+temp$CasosAcumulados <- log(temp$CasosAcumulados)
+modelo.param.iniciales <- lm(CasosAcumulados ~ Dia, data = temp)
+theta_1.0 <- exp(coef(modelo.param.iniciales)[[1]])
+theta_2.0 <- coef(modelo.param.iniciales)[[2]]
+
+(theta.0 <- c(theta_1.0,theta_2.0))
+```
+
+
+##### Ajuste
+
+
+```r
+t <- datos.primera.ola$Dia
+y <- datos.primera.ola$CasosAcumulados
+
+f.exp <- function(theta_1,theta_2,t){
+  return(theta_1*exp(theta_2*t))
+}
+
+modelo.exp <- nlsLM(formula = y ~ f.exp(theta_1,theta_2,t),
+                    start = list(theta_1 = 700, 
+                                 theta_2 = 0.01))
+summary(modelo.exp)
+
+param.exp <- coef(modelo.exp)
+
+datos.grafico <- datos.primera.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.exp)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.exp),residuals(modelo.exp))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.exp))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.exp), asp = 1)
+qqline(residuals(modelo.exp), col = "red")
+
+shapiro.test(residuals(modelo.exp))
+```
+
+
+#### Logístico
+
+
+Se parte de la siguiente parametrización:
+$$
+  y_t = \frac{\theta_1}{1+\theta_2e^{-\theta_3t}}
+$$
+
+##### Parámetros iniciales
+
+
+```r
+temp <- datos.primera.ola
+theta_1.0 <- max(temp$CasosAcumulados) + 1
+
+temp$CasosAcumulados <- log(theta_1.0/temp$CasosAcumulados-1)
+modelo.param.iniciales <- lm(CasosAcumulados ~ Dia, data = temp)
+theta_2.0 <- exp(coef(modelo.param.iniciales)[[1]])
+theta_3.0 <- -coef(modelo.param.iniciales)[[2]]
+
+(theta.0 <- c(theta_1.0,theta_2.0,theta_3.0))
+```
+
+
+##### Ajuste
+
+
+```r
+t <- datos.primera.ola$Dia
+y <- datos.primera.ola$CasosAcumulados
+
+f.logist <- function(theta_1,theta_2,theta_3,t){
+  return(theta_1/(1+theta_2*exp(-theta_3*t)))
+}
+
+modelo.logist <- nlsLM(formula = y ~ f.logist(theta_1,theta_2,theta_3,t),
+                       start = list(theta_1 = 202228, 
+                                    theta_2 = 2114,
+                                    theta_3 = 0.03))
+summary(modelo.logist)
+
+param.logist <- coef(modelo.logist)
+
+datos.grafico <- datos.primera.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.logist)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.logist),residuals(modelo.logist))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.logist))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.logist), asp = 1)
+qqline(residuals(modelo.logist), col = "red")
+
+shapiro.test(residuals(modelo.logist))
+```
+
+
+#### Gompertz
+
+
+##### Parámetros iniciales
+
+
+```r
+theta_1.0 <- max(datos.primera.ola$CasosAcumulados)+1
+temp <- datos.primera.ola
+temp$CasosAcumulados <- log(log(theta_1.0/temp$CasosAcumulados))
+modelo.param.iniciales <- lm(CasosAcumulados ~ Dia, data = temp)
+theta_2.0 <- exp(coef(modelo.param.iniciales)[[1]])
+theta_3.0 <- -coef(modelo.param.iniciales)[[2]]
+
+(theta.0 <- c(theta_1.0,theta_2.0,theta_3.0))
+```
+
+
+##### Ajuste
+
+
+```r
+t <- datos.primera.ola$Dia
+y <- datos.primera.ola$CasosAcumulados
+
+f.gompertz <- function(theta_1,theta_2,theta_3,t){
+  return(theta_1*exp(-theta_2*exp(-theta_3*t)))
+}
+
+modelo.gompertz <- nls(data = datos.primera.ola,
+                       formula = y ~ f.gompertz(theta_1,theta_2,theta_3,t),
+                       start = list(theta_1 = 202227, 
+                                    theta_2 = 54,
+                                    theta_3 = 0.02))
+summary(modelo.gompertz)
+
+param.gompertz <- coef(modelo.gompertz)
+
+datos.grafico <- datos.primera.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.gompertz)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.gompertz),residuals(modelo.gompertz))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.gompertz))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.gompertz), asp = 1)
+qqline(residuals(modelo.gompertz), col = "red")
+
+shapiro.test(residuals(modelo.gompertz))
+```
+
+
+#### Richards
+
+
+##### Parámetros iniciales
+
+
+```r
+theta_1.0 <- max(datos.primera.ola$CasosAcumulados) + 1
+theta_4.0 <- 1
+temp <- datos.primera.ola
+temp$CasosAcumulados <- log((theta_1.0/datos.primera.ola$CasosAcumulados)^theta_4.0 - 1)
+modelo.param.iniciales <- lm(CasosAcumulados ~ Dia, data = temp)
+theta_2.0 <- exp(coef(modelo.param.iniciales)[[1]])
+theta_3.0 <- -coef(modelo.param.iniciales)[[2]]
+
+(theta.0 <- c(theta_1.0,theta_2.0,theta_3.0,theta_4.0))
+```
+
+
+##### Ajuste
+
+
+```r
+t <- datos.primera.ola$Dia
+y <- datos.primera.ola$CasosAcumulados
+
+f.richards <- function(theta_1,theta_2,theta_3, theta_4,t){
+  return(theta_1/((1+theta_2*exp(-theta_3*t))^(1/theta_4)))
+}
+
+modelo.richards <- nlsLM(formula = y ~ f.richards(theta_1,theta_2,theta_3,theta_4,t),
+                       start = list(theta_1 = 202228, 
+                                    theta_2 = 2100,
+                                    theta_3 = 0.02,
+                                    theta_4 = 0.99))
+summary(modelo.richards)
+
+param.richards <- coef(modelo.richards)
+
+datos.grafico <- datos.primera.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.richards)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.richards),residuals(modelo.richards))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.richards))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.richards), asp = 1)
+qqline(residuals(modelo.richards), col = "red")
+
+shapiro.test(residuals(modelo.richards))
+```
+
+
+### Segunda Ola
+
+
+```r
+datos.segunda.ola <- olas$`3. Segunda`
+```
+
+
+#### Regresión lineal
+
+
+```r
+modelo.lineal <- lm(CasosAcumulados ~ Dia, data = datos.segunda.ola)
+
+summary(modelo.lineal)
+
+datos.grafico <- datos.segunda.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.lineal)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.lineal),residuals(modelo.lineal))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.lineal))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.lineal), asp = 1)
+qqline(residuals(modelo.lineal), col = "red")
+
+shapiro.test(residuals(modelo.lineal))
+```
+
+
+#### Regresión cuadrática
+
+
+```r
+modelo.cuadratico <- lm(CasosAcumulados ~ Dia + I(Dia^2),
+                        data = datos.segunda.ola)
+
+summary(modelo.cuadratico)
+
+datos.grafico <- datos.segunda.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.cuadratico)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, 
+                                          CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+
+anova(modelo.lineal,modelo.cuadratico)
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.cuadratico),residuals(modelo.cuadratico))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.cuadratico))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.cuadratico), asp = 1)
+qqline(residuals(modelo.cuadratico), col = "red")
+
+shapiro.test(residuals(modelo.cuadratico))
+```
+
+
+#### Regresión cúbica
+
+
+```r
+modelo.cubico <- lm(CasosAcumulados ~ Dia + I(Dia^2) + I(Dia^3),
+                    data = datos.segunda.ola)
+
+summary(modelo.cubico)
+
+datos.grafico <- datos.segunda.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.cubico)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, 
+                                          CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+
+anova(modelo.cuadratico,modelo.cubico)
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.cubico),residuals(modelo.cubico))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.cubico))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.cubico), asp = 1)
+qqline(residuals(modelo.cubico), col = "red")
+
+shapiro.test(residuals(modelo.cubico))
+```
+
+
+#### Exponencial
+
+
+Se parte de la siguiente parametrización:
+
+$$
+  y_t = \theta_1 e^{\theta_2 t}
+$$
+
+##### Parámetros iniciales
+
+
+```r
+temp <- datos.segunda.ola
+temp$CasosAcumulados <- log(temp$CasosAcumulados)
+modelo.param.iniciales <- lm(CasosAcumulados ~ Dia, data = temp)
+theta_1.0 <- exp(coef(modelo.param.iniciales)[[1]])
+theta_2.0 <- coef(modelo.param.iniciales)[[2]]
+
+(theta.0 <- c(round(theta_1.0,digits = 3),round(theta_2.0,digits = 3)))
+```
+
+
+##### Ajuste
+
+
+```r
+t <- datos.segunda.ola$Dia
+y <- datos.segunda.ola$CasosAcumulados
+
+f.exp <- function(theta_1,theta_2,t){
+  return(theta_1*exp(theta_2*t))
+}
+
+modelo.exp <- nlsLM(formula = y ~ f.exp(theta_1,theta_2,t),
+                    start = list(theta_1 = 29831, 
+                                 theta_2 = 0.005))
+summary(modelo.exp)
+
+param.exp <- coef(modelo.exp)
+
+datos.grafico <- datos.segunda.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.exp)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.exp),residuals(modelo.exp))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.exp))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.exp), asp = 1)
+qqline(residuals(modelo.exp), col = "red")
+
+shapiro.test(residuals(modelo.exp))
+```
+
+
+#### Logístico
+
+
+Se parte de la siguiente parametrización:
+$$
+  y_t = \frac{\theta_1}{1+\theta_2e^{-\theta_3t}}
+$$
+
+##### Parámetros iniciales
+
+
+```r
+temp <- datos.segunda.ola
+theta_1.0 <- max(temp$CasosAcumulados) + 1
+
+temp$CasosAcumulados <- log(theta_1.0/temp$CasosAcumulados-1)
+modelo.param.iniciales <- lm(CasosAcumulados ~ Dia, data = temp)
+theta_2.0 <- exp(coef(modelo.param.iniciales)[[1]])
+theta_3.0 <- -coef(modelo.param.iniciales)[[2]]
+
+(theta.0 <- c(theta_1.0,theta_2.0,theta_3.0))
+```
+
+
+##### Ajuste
+
+
+```r
+t <- datos.segunda.ola$Dia
+y <- datos.segunda.ola$CasosAcumulados
+
+f.logist <- function(theta_1,theta_2,theta_3,t){
+  return(theta_1/(1+theta_2*exp(-theta_3*t)))
+}
+
+modelo.logist <- nlsLM(formula = y ~ f.logist(theta_1,theta_2,theta_3,t),
+                       start = list(theta_1 = 403512, 
+                                    theta_2 = 40250,
+                                    theta_3 = 0.02))
+summary(modelo.logist)
+
+param.logist <- coef(modelo.logist)
+
+datos.grafico <- datos.segunda.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.logist)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.logist),residuals(modelo.logist))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.logist))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.logist), asp = 1)
+qqline(residuals(modelo.logist), col = "red")
+
+shapiro.test(residuals(modelo.logist))
+```
+
+
+#### Gompertz
+
+
+##### Parámetros iniciales
+
+
+```r
+theta_1.0 <- max(datos.segunda.ola$CasosAcumulados) + 1 
+temp <- datos.segunda.ola
+temp$CasosAcumulados <- log(log(theta_1.0/temp$CasosAcumulados))
+modelo.param.iniciales <- lm(CasosAcumulados ~ Dia, data = temp)
+theta_2.0 <- exp(coef(modelo.param.iniciales)[[1]])
+theta_3.0 <- -coef(modelo.param.iniciales)[[2]]
+
+(theta.0 <- c(theta_1.0,theta_2.0,theta_3.0))
+```
+
+
+##### Ajuste
+
+
+```r
+t <- datos.segunda.ola$Dia
+y <- datos.segunda.ola$CasosAcumulados
+
+f.gompertz <- function(theta_1,theta_2,theta_3,t){
+  return(theta_1*exp(-theta_2*exp(-theta_3*t)))
+}
+
+modelo.gompertz <- nlsLM(formula = y ~ f.gompertz(theta_1,theta_2,theta_3,t),
+                       start = list(theta_1 = 403512,
+                                    theta_2 = 10152,
+                                    theta_3 = 0.02))
+summary(modelo.gompertz)
+
+param.gompertz <- coef(modelo.gompertz)
+
+datos.grafico <- datos.segunda.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.gompertz)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.gompertz),residuals(modelo.gompertz))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.gompertz))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.gompertz), asp = 1)
+qqline(residuals(modelo.gompertz), col = "red")
+
+shapiro.test(residuals(modelo.gompertz))
+```
+
+
+#### Richards
+
+
+##### Parámetros iniciales
+
+
+```r
+theta_1.0 <- max(datos.segunda.ola$CasosAcumulados) + 1
+theta_4.0 <- 1
+temp <- datos.segunda.ola
+temp$CasosAcumulados <- log((theta_1.0/datos.segunda.ola$CasosAcumulados)^theta_4.0 - 1)
+modelo.param.iniciales <- lm(CasosAcumulados ~ Dia, data = temp)
+theta_2.0 <- exp(coef(modelo.param.iniciales)[[1]])
+theta_3.0 <- -coef(modelo.param.iniciales)[[2]]
+
+(theta.0 <- c(theta_1.0,theta_2.0,theta_3.0,theta_4.0))
+```
+
+
+##### Ajuste
+
+
+```r
+t <- datos.segunda.ola$Dia
+y <- datos.segunda.ola$CasosAcumulados
+
+f.richards <- function(theta_1,theta_2,theta_3, theta_4,t){
+  return(theta_1/((1+theta_2*exp(-theta_3*t))^(1/theta_4)))
+}
+
+modelo.richards <- nlsLM(formula = y ~ f.richards(theta_1,theta_2,theta_3,theta_4,t),
+                       start = list(theta_1 = 403512, 
+                                    theta_2 = 40250,
+                                    theta_3 = 0.02,
+                                    theta_4 = 1))
+summary(modelo.richards)
+
+param.richards <- coef(modelo.richards)
+
+datos.grafico <- datos.segunda.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.richards)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.richards),residuals(modelo.richards))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.richards))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.richards), asp = 1)
+qqline(residuals(modelo.richards), col = "red")
+
+shapiro.test(residuals(modelo.richards))
+```
+
+
+### Tercera Ola
+
+
+```r
+datos.tercera.ola <- olas$`4. Tercera`
+```
+
+
+#### Regresión lineal
+
+
+```r
+modelo.lineal <- lm(CasosAcumulados ~ Dia, data = datos.tercera.ola)
+
+summary(modelo.lineal)
+
+datos.grafico <- datos.tercera.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.lineal)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.lineal),residuals(modelo.lineal))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.lineal))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.lineal), asp = 1)
+qqline(residuals(modelo.lineal), col = "red")
+
+shapiro.test(residuals(modelo.lineal))
+```
+
+
+#### Regresión cuadrática
+
+
+```r
+modelo.cuadratico <- lm(CasosAcumulados ~ Dia + I(Dia^2),
+                        data = datos.tercera.ola)
+
+summary(modelo.cuadratico)
+
+datos.grafico <- datos.tercera.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.cuadratico)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+
+anova(modelo.lineal,modelo.cuadratico)
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.cuadratico),residuals(modelo.cuadratico))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.cuadratico))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.cuadratico), asp = 1)
+qqline(residuals(modelo.cuadratico), col = "red")
+
+shapiro.test(residuals(modelo.cuadratico))
+```
+
+
+#### Regresión cúbica
+
+
+```r
+modelo.cubico <- lm(CasosAcumulados ~ Dia + I(Dia^2) + I(Dia^3),
+                    data = datos.tercera.ola)
+
+summary(modelo.cubico)
+
+datos.grafico <- datos.tercera.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.cubico)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+
+anova(modelo.cuadratico,modelo.cubico)
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.cubico),residuals(modelo.cubico))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.cubico))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.cubico), asp = 1)
+qqline(residuals(modelo.cubico), col = "red")
+
+shapiro.test(residuals(modelo.cubico))
+```
+
+
+#### Exponencial
+
+
+Se parte de la siguiente parametrización:
+
+$$
+  y_t = \theta_1 e^{\theta_2 t}
+$$
+
+##### Parámetros iniciales
+
+
+```r
+temp <- datos.tercera.ola
+temp$CasosAcumulados <- log(temp$CasosAcumulados)
+modelo.param.iniciales <- lm(CasosAcumulados ~ Dia, data = temp)
+theta_1.0 <- exp(coef(modelo.param.iniciales)[[1]])
+theta_2.0 <- coef(modelo.param.iniciales)[[2]]
+
+(theta.0 <- c(round(theta_1.0,digits = 3),round(theta_2.0,digits = 3)))
+```
+
+
+##### Ajuste
+
+
+```r
+t <- datos.tercera.ola$Dia
+y <- datos.tercera.ola$CasosAcumulados
+
+f.exp <- function(theta_1,theta_2,t){
+  return(theta_1*exp(theta_2*t))
+}
+
+modelo.exp <- nlsLM(formula = y ~ f.exp(theta_1,theta_2,t),
+                    start = list(theta_1 = 123213, 
+                                 theta_2 = 0.002))
+summary(modelo.exp)
+
+param.exp <- coef(modelo.exp)
+
+datos.grafico <- datos.tercera.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.exp)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.exp),residuals(modelo.exp))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.exp))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.exp), asp = 1)
+qqline(residuals(modelo.exp), col = "red")
+
+shapiro.test(residuals(modelo.exp))
+```
+
+
+#### Logístico
+
+
+Se parte de la siguiente parametrización:
+$$
+  y_t = \frac{\theta_1}{1+\theta_2e^{-\theta_3t}}
+$$
+
+##### Parámetros iniciales
+
+
+```r
+temp <- datos.tercera.ola
+theta_1.0 <- max(temp$CasosAcumulados) + 1
+
+temp$CasosAcumulados <- log(theta_1.0/temp$CasosAcumulados-1)
+modelo.param.iniciales <- lm(CasosAcumulados ~ Dia, data = temp)
+theta_2.0 <- exp(coef(modelo.param.iniciales)[[1]])
+theta_3.0 <- -coef(modelo.param.iniciales)[[2]]
+
+(theta.0 <- c(theta_1.0,theta_2.0,theta_3.0))
+```
+
+
+##### Ajuste
+
+
+```r
+t <- datos.tercera.ola$Dia
+y <- datos.tercera.ola$CasosAcumulados
+
+f.logist <- function(theta_1,theta_2,theta_3,t){
+  return(theta_1/(1+theta_2*exp(-theta_3*t)))
+}
+
+modelo.logist <- nlsLM(formula = y ~ f.logist(theta_1,theta_2,theta_3,t),
+                       start = list(theta_1 = 568756, 
+                                    theta_2 = 48748912725,
+                                    theta_3 = 0.04))
+summary(modelo.logist)
+
+param.logist <- coef(modelo.logist)
+
+datos.grafico <- datos.tercera.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.logist)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.logist),residuals(modelo.logist))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.logist))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.logist), asp = 1)
+qqline(residuals(modelo.logist), col = "red")
+
+shapiro.test(residuals(modelo.logist))
+```
+
+
+#### Gompertz
+
+
+##### Parámetros iniciales
+
+
+```r
+theta_1.0 <- max(datos.tercera.ola$CasosAcumulados) + 1 
+temp <- datos.tercera.ola
+temp$CasosAcumulados <- log(log(theta_1.0/temp$CasosAcumulados))
+modelo.param.iniciales <- lm(CasosAcumulados ~ Dia, data = temp)
+theta_2.0 <- exp(coef(modelo.param.iniciales)[[1]])
+theta_3.0 <- -coef(modelo.param.iniciales)[[2]]
+
+(theta.0 <- c(theta_1.0,theta_2.0,theta_3.0))
+```
+
+
+##### Ajuste
+
+
+```r
+t <- datos.tercera.ola$Dia
+y <- datos.tercera.ola$CasosAcumulados
+
+f.gompertz <- function(theta_1,theta_2,theta_3,t){
+  return(theta_1*exp(-theta_2*exp(-theta_3*t)))
+}
+
+modelo.gompertz <- nlsLM(formula = y ~ f.gompertz(theta_1,theta_2,theta_3,t),
+                       start = list(theta_1 = 568756,
+                                    theta_2 = 54860.36,
+                                    theta_3 = 0.04))
+summary(modelo.gompertz)
+
+param.gompertz <- coef(modelo.gompertz)
+
+datos.grafico <- datos.tercera.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.gompertz)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.gompertz),residuals(modelo.gompertz))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.gompertz))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.gompertz), asp = 1)
+qqline(residuals(modelo.gompertz), col = "red")
+
+shapiro.test(residuals(modelo.gompertz))
+```
+
+
+#### Richards
+
+
+##### Parámetros iniciales
+
+
+```r
+theta_1.0 <- max(datos.tercera.ola$CasosAcumulados) + 1
+theta_4.0 <- 1
+temp <- datos.tercera.ola
+temp$CasosAcumulados <- log((theta_1.0/datos.tercera.ola$CasosAcumulados)^theta_4.0 - 1)
+modelo.param.iniciales <- lm(CasosAcumulados ~ Dia, data = temp)
+theta_2.0 <- exp(coef(modelo.param.iniciales)[[1]])
+theta_3.0 <- -coef(modelo.param.iniciales)[[2]]
+
+(theta.0 <- c(theta_1.0,theta_2.0,theta_3.0,theta_4.0))
+```
+
+
+##### Ajuste
+
+
+```r
+t <- datos.tercera.ola$Dia
+y <- datos.tercera.ola$CasosAcumulados
+
+f.richards <- function(theta_1,theta_2,theta_3, theta_4,t){
+  return(theta_1/((1+theta_2*exp(-theta_3*t))^(1/theta_4)))
+}
+
+modelo.richards <- nlsLM(formula = y ~ f.richards(theta_1,theta_2,theta_3,theta_4,t),
+                       start = list(theta_1 = 585461, 
+                                    theta_2 = 5104728,
+                                    theta_3 = 0.04,
+                                    theta_4 = 2))
+summary(modelo.richards)
+
+param.richards <- coef(modelo.richards)
+
+datos.grafico <- datos.tercera.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.richards)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.richards),residuals(modelo.richards))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.richards))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.richards), asp = 1)
+qqline(residuals(modelo.richards), col = "red")
+
+shapiro.test(residuals(modelo.richards))
+```
+
+
+### Cuarta ola
+
+
+```r
+datos.cuarta.ola <- olas$`5. Cuarta`
+```
+
+
+#### Regresión lineal
+
+
+```r
+modelo.lineal <- lm(CasosAcumulados ~ Dia, data = datos.cuarta.ola)
+
+summary(modelo.lineal)
+
+datos.grafico <- datos.cuarta.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.lineal)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.lineal),residuals(modelo.lineal))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.lineal))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.lineal), asp = 1)
+qqline(residuals(modelo.lineal), col = "red")
+
+shapiro.test(residuals(modelo.lineal))
+```
+
+
+#### Regresión cuadrática
+
+
+```r
+modelo.cuadratico <- lm(CasosAcumulados ~ Dia + I(Dia^2),
+                        data = datos.cuarta.ola)
+
+summary(modelo.cuadratico)
+
+datos.grafico <- datos.cuarta.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.cuadratico)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+
+anova(modelo.lineal,modelo.cuadratico)
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.cuadratico),residuals(modelo.cuadratico))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.cuadratico))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.cuadratico), asp = 1)
+qqline(residuals(modelo.cuadratico), col = "red")
+
+shapiro.test(residuals(modelo.cuadratico))
+```
+
+
+#### Regresión cúbica
+
+
+```r
+modelo.cubico <- lm(CasosAcumulados ~ Dia + I(Dia^2) + I(Dia^3),
+                    data = datos.cuarta.ola)
+
+summary(modelo.cubico)
+
+datos.grafico <- datos.cuarta.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.cubico)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+
+anova(modelo.cuadratico,modelo.cubico)
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.cubico),residuals(modelo.cubico))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.cubico))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.cubico), asp = 1)
+qqline(residuals(modelo.cubico), col = "red")
+
+shapiro.test(residuals(modelo.cubico))
+```
+
+
+#### Exponencial
+
+
+Se parte de la siguiente parametrización:
+
+$$
+  y_t = \theta_1 e^{\theta_2 t}
+$$
+
+##### Parámetros iniciales
+
+
+```r
+temp <- datos.cuarta.ola
+temp$CasosAcumulados <- log(temp$CasosAcumulados)
+modelo.param.iniciales <- lm(CasosAcumulados ~ Dia, data = temp)
+theta_1.0 <- exp(coef(modelo.param.iniciales)[[1]])
+theta_2.0 <- coef(modelo.param.iniciales)[[2]]
+
+(theta.0 <- c(round(theta_1.0,digits = 3),round(theta_2.0,digits = 3)))
+```
+
+
+##### Ajuste
+
+
+```r
+t <- datos.cuarta.ola$Dia
+y <- datos.cuarta.ola$CasosAcumulados
+
+f.exp <- function(theta_1,theta_2,t){
+  return(theta_1*exp(theta_2*t))
+}
+
+modelo.exp <- nlsLM(formula = y ~ f.exp(theta_1,theta_2,t),
+                    start = list(theta_1 = 24174, 
+                                 theta_2 = 0.005))
+summary(modelo.exp)
+
+param.exp <- coef(modelo.exp)
+
+datos.grafico <- datos.cuarta.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.exp)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.exp),residuals(modelo.exp))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.exp))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.exp), asp = 1)
+qqline(residuals(modelo.exp), col = "red")
+
+shapiro.test(residuals(modelo.exp))
+```
+
+
+#### Logístico
+
+
+Se parte de la siguiente parametrización:
+$$
+  y_t = \frac{\theta_1}{1+\theta_2e^{-\theta_3t}}
+$$
+
+##### Parámetros iniciales
+
+
+```r
+temp <- datos.cuarta.ola
+theta_1.0 <- max(temp$CasosAcumulados) + 1
+
+temp$CasosAcumulados <- log(theta_1.0/temp$CasosAcumulados-1)
+modelo.param.iniciales <- lm(CasosAcumulados ~ Dia, data = temp)
+theta_2.0 <- exp(coef(modelo.param.iniciales)[[1]])
+theta_3.0 <- -coef(modelo.param.iniciales)[[2]]
+
+(theta.0 <- c(theta_1.0,theta_2.0,theta_3.0))
+```
+
+
+##### Ajuste
+
+
+```r
+t <- datos.cuarta.ola$Dia
+y <- datos.cuarta.ola$CasosAcumulados
+
+f.logist <- function(theta_1,theta_2,theta_3,t){
+  return(theta_1/(1+theta_2*exp(-theta_3*t)))
+}
+
+modelo.logist <- nlsLM(y ~ f.logist(theta_1,theta_2,theta_3,t),
+                       start = list(theta_1 = 838538, 
+                                    theta_2 = 32910909839626468,
+                                    theta_3 = 0.05))
+summary(modelo.logist)
+
+param.logist <- coef(modelo.logist)
+
+datos.grafico <- datos.cuarta.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.logist)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.logist),residuals(modelo.logist))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.logist))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.logist), asp = 1)
+qqline(residuals(modelo.logist), col = "red")
+
+shapiro.test(residuals(modelo.logist))
+```
+
+
+#### Gompertz
+
+
+##### Parámetros iniciales
+
+
+```r
+theta_1.0 <- max(datos.cuarta.ola$CasosAcumulados) + 1 
+temp <- datos.cuarta.ola
+temp$CasosAcumulados <- log(log(theta_1.0/temp$CasosAcumulados))
+modelo.param.iniciales <- lm(CasosAcumulados ~ Dia, data = temp)
+theta_2.0 <- exp(coef(modelo.param.iniciales)[[1]])
+theta_3.0 <- -coef(modelo.param.iniciales)[[2]]
+
+(theta.0 <- c(theta_1.0,theta_2.0,theta_3.0))
+```
+
+
+##### Ajuste
+
+
+```r
+t <- datos.cuarta.ola$Dia
+y <- datos.cuarta.ola$CasosAcumulados
+
+f.gompertz <- function(theta_1,theta_2,theta_3,t){
+  return(theta_1*exp(-theta_2*exp(-theta_3*t)))
+}
+
+modelo.gompertz <- nlsLM(formula = y ~ f.gompertz(theta_1,theta_2,theta_3,t),
+                       start = list(theta_1 = 838538,
+                                    theta_2 = 895159839,
+                                    theta_3 = 0.05502426))
+summary(modelo.gompertz)
+
+param.gompertz <- coef(modelo.gompertz)
+
+datos.grafico <- datos.cuarta.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.gompertz)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.gompertz),residuals(modelo.gompertz))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.gompertz))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.gompertz), asp = 1)
+qqline(residuals(modelo.gompertz), col = "red")
+
+shapiro.test(residuals(modelo.gompertz))
+```
+
+
+#### Richards
+
+
+##### Parámetros iniciales
+
+
+```r
+theta_1.0 <- max(datos.cuarta.ola$CasosAcumulados) + 1
+theta_4.0 <- 1
+temp <- datos.cuarta.ola
+temp$CasosAcumulados <- log((theta_1.0/datos.cuarta.ola$CasosAcumulados)^theta_4.0 - 1)
+modelo.param.iniciales <- lm(CasosAcumulados ~ Dia, data = temp)
+theta_2.0 <- exp(coef(modelo.param.iniciales)[[1]])
+theta_3.0 <- -coef(modelo.param.iniciales)[[2]]
+
+(theta.0 <- c(theta_1.0,theta_2.0,theta_3.0,theta_4.0))
+```
+
+
+##### Ajuste
+
+
+```r
+t <- datos.cuarta.ola$Dia
+y <- datos.cuarta.ola$CasosAcumulados
+
+f.richards <- function(theta_1,theta_2,theta_3, theta_4,t){
+  return(theta_1/((1+theta_2*exp(-theta_3*t))^(1/theta_4)))
+}
+
+modelo.richards <- nlsLM(formula = y ~ f.richards(theta_1,theta_2,theta_3,theta_4,t),
+                       start = list(theta_1 = 838538, 
+                                    theta_2 = 32910909839626468,
+                                    theta_3 = 0.05,
+                                    theta_4 = 1))
+summary(modelo.richards)
+
+param.richards <- coef(modelo.richards)
+
+datos.grafico <- datos.cuarta.ola %>% select(Dia, CasosAcumulados) %>% 
+  mutate(Aprox. = fitted.values(modelo.richards)) %>%
+  rename(Real = CasosAcumulados)
+datos.grafico <- datos.grafico %>% pivot_longer(cols = c(Aprox.,Real))
+datos.grafico <- datos.grafico %>% rename(Tipo = name, CasosAcumulados = value)
+
+(grafico.preprint <- ggplot(datos.grafico,aes(x = Dia, 
+                                             y = CasosAcumulados,
+                                             color = Tipo)) +
+  geom_line() + guides(color = guide_legend(title=NULL)) +
+  ylab("Casos Acumulados") + xlab("Día") +
+  theme_bw())
+```
+
+
+##### Revisión de supuestos
+
+
+###### Linealidad, errores con esperanza nula y Homocedasticidad
+
+
+```r
+plot(fitted(modelo.richards),residuals(modelo.richards))
+```
+
+
+###### Independencia de los errores
+
+
+```r
+acf(residuals(modelo.richards))
+```
+
+
+###### Normalidad de los errores
+
+
+```r
+qqnorm(residuals(modelo.richards), asp = 1)
+qqline(residuals(modelo.richards), col = "red")
+
+shapiro.test(residuals(modelo.richards))
+```

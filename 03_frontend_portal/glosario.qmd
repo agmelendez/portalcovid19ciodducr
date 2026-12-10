@@ -1,0 +1,112 @@
+---
+title: "Glosario Ciudadano, Metodología, Privacidad y Ciberseguridad"
+subtitle: "Referencia técnica para el uso responsable del MEGAREPOSITORIO COVID-19 Costa Rica"
+---
+
+::: {.banner-historico}
+**Propósito de esta guía:** Facilitar la lectura rigurosa de los indicadores epidemiológicos y documentar de forma transparente la ruptura histórica de los datos diarios tras el ciberataque institucional a la CCSS en mayo–junio de 2022, el protocolo de anonimización bajo la **Ley N.º 8968**, la auditoría de ciberseguridad y el licenciamiento dual (**GPL-3.0** y **CC BY 4.0**).
+:::
+
+## 1. Glosario epidemiológico ciudadano
+
+<div class="table-scroll">
+<table class="tabla-ucr">
+  <thead>
+<tr>
+<th scope="col">Término / Indicador</th>
+<th scope="col">Definición operativa y lectura rápida</th>
+<th scope="col">Producto relacionado</th>
+</tr>
+  </thead>
+  <tbody>
+<tr>
+<td><strong>Tasa de Reproducción Efectiva (<i>R</i><sub>t</sub>)</strong></td>
+<td>Número promedio de contagios secundarios que genera cada persona infectada en un momento <i>t</i> bajo las medidas vigentes. Si <i>R</i><sub>t</sub> &gt; 1, la epidemia se expande; si <i>R</i><sub>t</sub> &lt; 1, se contrae. Se estima con el método bayesiano de Cori et al. (paquete R <code>EpiEstim</code> / marco OPS-OMS) acompañado de su intervalo de credibilidad al 95%.</td>
+<td><code>producto06_tasa_reproduccion_rt</code></td>
+</tr>
+<tr>
+<td><strong>Letalidad (CFR) vs. Mortalidad</strong></td>
+<td>La <strong>letalidad</strong> divide los fallecimientos entre los <em>casos confirmados</em> (expresada en %); depende de la capacidad de diagnóstico. La <strong>mortalidad</strong> divide los fallecimientos entre la <em>población total</em> del territorio (usualmente por cada 100,000 habitantes).</td>
+<td><code>producto01</code>, <code>producto02</code></td>
+</tr>
+<tr>
+<td><strong>Semana Epidemiológica (SE)</strong></td>
+<td>Estándar internacional (OPS/OMS) que divide el año calendario en 52 o 53 semanas numeradas de domingo a sábado para comparar brotes entre años y suavizar rezagos administrativos de fin de semana.</td>
+<td><code>producto04_serie_semanal_post_apagon</code></td>
+</tr>
+<tr>
+<td><strong>Promedio móvil de 7 días</strong></td>
+<td>Media aritmética de los últimos 7 días de notificación. Elimina el efecto de menor reporte en fines de semana y días feriados para revelar la tendencia real de contagios y hospitalizaciones.</td>
+<td><code>producto01_serie_nacional_diaria</code></td>
+</tr>
+<tr>
+<td><strong>Olas pandémicas (Evento 0 a Quinta Ola)</strong></td>
+<td>Delimitación cronológica consensuada por el CIOdD-UCR para caracterizar las seis fases epidemiológicas principales en Costa Rica entre marzo de 2020 y mayo de 2022, diferenciando el evento inicial y cinco olas expansivas sucesivas (incluyendo Delta y Ómicron).</td>
+<td><code>producto05_olas_pandemicas</code></td>
+</tr>
+<tr>
+<td><strong>Índice Sociosanitario (ISS)</strong></td>
+<td>Indicador compuesto territorial (cantonal y distrital) desarrollado por el CIOdD-UCR que combina dinámica epidemiológica activa con vulnerabilidad estructural (IDS de MIDEPLAN, densidad poblacional y perfil etario del INEC).</td>
+<td><code>producto08_indice_riesgo_sociosanitario</code></td>
+</tr>
+<tr>
+<td><strong>Modelos SEAIHR y Redes</strong></td>
+<td>Modelos matemáticos compartimentales (Susceptibles, Expuestos, Asintomáticos, Infectados, Hospitalizados y Recuperados) y modelos de simulación de redes sociales utilizados para proyectar demanda de camas en Salón y UCI.</td>
+<td>Pilar <code>02_CODIGO_Y_MODELOS</code></td>
+</tr>
+<tr>
+<td><strong><i>k</i>-anonimato (<i>k</i> &ge; 5)</strong></td>
+<td>Criterio matemático de privacidad que garantiza que cada combinación publicada de cuasi-identificadores (territorio, sexo, grupo etario, periodo) agrupa como mínimo a 5 personas indistinguibles; las celdas con <i>n</i> &lt; 5 se suprimen de forma determinista.</td>
+<td><code>agregados_k_anonimos_minsa/</code></td>
+</tr>
+  </tbody>
+</table>
+</div>
+
+## 2. Ruptura histórica de series: el ciberataque a la CCSS (mayo–junio 2022)
+
+::: {.banner-alerta-corte}
+**Advertencia metodológica crítica para investigadores y prensa:**
+Entre el **6 de marzo de 2020** y el **30 de mayo de 2022** (816 días consecutivos; y hasta el 7 de junio de 2022 en la serie distrital), el CIOdD-UCR sistematizó y validó diariamente los reportes oficiales del Ministerio de Salud y la CCSS. El **31 de mayo de 2022**, un ciberataque masivo (ransomware) contra los sistemas informáticos de la **Caja Costarricense de Seguro Social (CCSS)** interrumpió el flujo automatizado del Expediente Digital Único en Salud (EDUS) y suspendió la publicación diaria cantonal y distrital.
+:::
+
+Para evitar interpretaciones erróneas o quiebres artificiales en series de tiempo, este portal aplica un **etiquetado estricto de continuidad**:
+
+1. **`archived` (Serie Diaria Histórica 2020–2022):** Congelada al corte verificable del **30 de mayo de 2022** (`producto01`, `producto02`, `producto05`), con 904,934 casos acumulados y 8,525 fallecimientos. No debe concatenarse como serie diaria continua con periodos posteriores.
+2. **`post-apagón` (Serie Semanal Extendida 2020–2024):** Reconstrucción en frecuencia de **Semana Epidemiológica (235 SE)** hasta agosto de 2024 (`producto04_serie_semanal_post_apagon`), marcando visual y tabularmente la línea de ruptura de junio de 2022.
+
+## 3. Cumplimiento legal (Ley N.º 8968) y Ciberseguridad
+
+Antes de compilar el portal se ejecutaron dos auditorías automatizadas locales:
+
+- **Protocolo de anonimización Ley 8968 (`00_protocolo_anonimizacion_ley8968.R`):** Aisló **79 archivos sensibles** en cuarentena (microdatos nominales MINSA con singularidad 62.7%–75.8%, encuestas crudas con teléfonos, formularios administrativos con cédulas y credenciales heredadas), generando **4 tablas MINSA con <i>k</i> &ge; 5 verificado** y **4 encuestas limpias con 0 PII**.
+- **Auditoría de ciberseguridad (`03_auditoria_seguridad_prepublicacion.py`):** Arquitectura 100% estática sin dependencias JavaScript obsoletas (`0` jQuery 1.x/3.x, `0` scripts CDN sin SRI), codificación segura de salida (`htmlEscape` + construcción DOM sin `innerHTML`), protección contra CSV Formula Injection y cabeceras HTTP defensivas listas (`_headers` y `.htaccess.example`).
+
+## 4. Esquema de licenciamiento dual, autoría diferenciada y citación {#licenciamiento-y-citacion}
+
+<div class="cards-grid">
+  <div class="portal-card">
+<h3>Sistema, arquitectura ETL y portal web (2026)</h3>
+<p><span class="badge-estado badge-archived">GNU GPL-3.0-only</span> <span class="badge-estado badge-licencia">Autoría exclusiva</span></p>
+<p>El diseño del sistema <strong>MEGAREPOSITORIO</strong>, el pipeline ETL reproducible, el protocolo de anonimización auditable, los módulos interactivos y el código del portal web Quarto fueron creados exclusivamente por <strong>MSI. Agustín Gómez Meléndez</strong> (afiliación institucional: CIOdD-UCR), con titularidad de derechos de autor <strong>&copy; 2026 Agustín Gómez Meléndez</strong>, liberados como software libre bajo licencia copyleft fuerte <strong>GNU General Public License v3.0 (GPL-3.0-only)</strong> conforme a los principios <strong>FAIR4RS</strong> (<code>CITATION.cff</code> / <code>codemeta.json</code>).</p>
+  </div>
+  <div class="portal-card">
+<h3>Datos abiertos, materiales e iniciativas del proyecto (2020–2024)</h3>
+<p><span class="badge-estado badge-vigente">CC BY 4.0 Internacional</span> <span class="badge-estado badge-archived">Modelos históricos: GPL-3.0</span></p>
+<p>Todos los conjuntos de datos abiertos (<code>producto01</code>–<code>producto16</code>), cartografía GeoJSON WGS84, tablas MINSA <i>k</i>-anónimas, encuestas anonimizadas, informes epidemiológicos, presentaciones y memoria audiovisual del <strong>Proyecto UCR 748-C0-245</strong> son de <strong>uso libre</strong> bajo <strong>Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</strong>, mientras que los scripts y modelos históricos colectivos se comparten bajo <strong>GNU GPL-3.0-only</strong>.</p>
+  </div>
+</div>
+
+::: {.citacion-box}
+**Citación 1 — Sistema, Arquitectura y Portal Web MEGAREPOSITORIO (autoría exclusiva):**<br>
+Gómez Meléndez, A. (2026). *MEGAREPOSITORIO COVID-19 Costa Rica: Sistema de Curación, Pipeline Reproducible y Portal Web de Memoria Científica (PMV v1.4-local)* [Software y portal web]. Centro de Investigación Observatorio del Desarrollo (CIOdD), Universidad de Costa Rica. Licencia: GNU GPL-3.0-only.
+:::
+
+::: {.citacion-box}
+**Citación 2 — Acervo Científico, Datos Abiertos, Modelos e Iniciativas del Proyecto 748-C0-245 (formato dual):**<br>
+Gómez Meléndez, A., Rojas Rojas, G., Romero Redondo, R., &amp; Equipo Interdisciplinario CIOdD-UCR (2020–2024). *Acervo Científico, Datos Abiertos, Cartografía y Modelos Epidemiológicos COVID-19 Costa Rica (Proyecto UCR 748-C0-245)* [Datos abiertos, informes, cartografía y modelos]. Centro de Investigación Observatorio del Desarrollo (CIOdD), Universidad de Costa Rica. Datos primarios originales: Ministerio de Salud de Costa Rica, CCSS, INEC e IGN-SNIT. Licencias: CC BY 4.0 (datos y materiales) · GNU GPL-3.0-only (modelos históricos).
+:::
+
+::: {.banner-historico}
+**Reconocimiento tecnológico:** Desarrollado con el apoyo de una licencia especial de **Google Antigravity** para ingeniería, curación científica y desarrollo del portal.
+:::

@@ -1,0 +1,21 @@
+# .gitignore específico del portal web y pipeline ETL (07_CONSTRUCCION_PORTAL_WEB)
+# Defensa en profundidad: privacidad (Ley N.º 8968) y limpieza de artefactos temporales
+99_CUARENTENA_AUDITORIA_PRIVACIDAD/
+**/99_CUARENTENA_AUDITORIA_PRIVACIDAD/
+.DS_Store
+**/.DS_Store
+.env
+.env.*
+.Renviron
+.Rhistory
+.RData
+.Rproj.user/
+*config.yml
+*Twitter Connect*
+02_pipeline_etl_datos/output/videoteca_excluidos_documentos_trabajo.json
+03_frontend_portal/.quarto/
+03_frontend_portal/*_cache/
+03_frontend_portal/*_files/
+03_frontend_portal/_site/
+__pycache__/
+*.pyc

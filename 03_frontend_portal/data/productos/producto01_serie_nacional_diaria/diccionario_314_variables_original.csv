@@ -1,0 +1,316 @@
+Variable,Nombre corto,Categoría,Descripción,ORIGINAL
+1,FECHA,Tiempo,Fecha del reporte,FECHA
+2,Casos Acumulados,Tipo de confirmación,Total de casos de personas cuya prueba dio positiva por COVID-19,positivos
+3,nue_posi,Tipo de confirmación,Nuevos casos diarios positivos por COVID-19,nue_posi
+4,conf_lab,Tipo de confirmación,Nuevos casos diarios positivos por COVID-19 confirmados por laboratorio,
+5,conf_nexo,Tipo de confirmación,Nuevos casos diarios positivos por COVID-19 confirmados por nexo epidemiológico,
+6,Mujeres (Acumulados),Características de casos positivos,Total de casos de personas de sexo femenino cuya prueba dio positiva por COVID-19,muj_posi
+7,Hombres (Acumulados),Características de casos positivos,Total de casos de personas de sexo femenino cuya prueba dio positiva por COVID-19,hom_posi
+8,Extranjero,Características de casos positivos,Total de casos de personas de nacionalidad extranjera cuya prueba dio positiva por COVID-19,extranj_posi
+9,Nacional,Características de casos positivos,Total de casos de personas de nacionalidad costarricense cuya prueba dio positiva por COVID-19,costar_posi
+10,Investigación,Características de casos positivos,Total de casos de personas cuya nacionalidad está en investigación y cuya prueba dio positiva por COVID-19,investig_posi
+11,Adultos,Características de casos positivos,Total de casos de personas adultas cuya prueba dio positiva por COVID-19,adul_posi
+12,70 a 73,Características de casos positivos,Total de casos de personas adultas mayores cuya prueba dio positiva por COVID-19,am_posi
+13,Menores Edad,Características de casos positivos,Total de casos de personas menores de edad cuya prueba dio positiva por COVID-19,menor_posi
+14,eda_igno_posi,Características de casos positivos,Total de casos de personas cuya prueba dio positiva por COVID-19 y de los cuales se ignora su edad,eda_ignor_posi
+15,edmin_posi,Características de casos positivos,Edad mínima de personas positivas por COVID-19,edmin_posi
+16,edmax_posi,Características de casos positivos,Edad máxima de personas positivas por COVID-19,edmax_posi
+17,promedio_posi,Características de casos positivos,Promedio de edad de personas cuya prueba dio positiva por COVID-19,promedio_posi
+18,Descartados,Tipo de confirmación,Total de casos cuyos exámenes de laboratorio dieron negativo a las pruebas por COVID-19,descartados
+19,nue_descar,Tipo de confirmación,Nuevos casos diarios cuyos exámenes de laboratorio dieron negativo a las pruebas por COVID-20,nue_descar
+20,Fallecidos,Tipo de confirmación,Total de casos de personas fallecidas por COVID-19,fallecidos
+21,nue_falleci,Tipo de confirmación,Nuevos casos diarios de personas fallecidas por COVID-20,nue_falleci
+22,muj_fall,Características de casos de fallecimiento,Total de casos de mujeres fallecidas,muj_fall
+23,hom_fall,Características de casos de fallecimiento,Total de casos de hombres fallecidos,hom_fall
+24,emin_fall,Características de casos de fallecimiento,Edad mínima de personas fallecidas,emin_fall
+25,emax_fall,Características de casos de fallecimiento,Edad máxima de personas fallecidas,emax_fall
+26,promedio_fall,Características de casos de fallecimiento,Promedio de edad de personas fallecidas por COVID-19,promedio_fall
+27,adul_fall,Características de casos de fallecimiento,Total de casos de personas adultas fallecidas por COVID19,adul_fall
+28,am_fall,Características de casos de fallecimiento,Total de casos de personas adultas mayores fallecidas por COVID19,am_fall
+29,menor_fall,Características de casos de fallecimiento,Total de casos de personas menores de edad fallecidas por COVID19,menor_fall
+30,Internados,Situación clínica,Número de casos diraio de personas hospitalizadas,hospital
+31,nue_hospi,Situación clínica,Variación del número de personas hospitalizadas entre la fecha actual y la fecha anterior*,nue_hospi
+32,EnSalon,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI),salon
+33,nue_salon,Situación clínica,Variación del número de personas  hospitalizadas en salón (no UCI)*,nue_salon
+34,Cuidados Intensivos,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI),UCI
+35,nue_UCI,Situación clínica,Variación del número de personas  hospitalizadas en una Unidad de Cuidados Intensivos (UCI)*,nue_UCI
+36,emin_UCI,Situación clínica,Edad mínima de personas en una Unidad de Cuidados Intensivos (UCI),emin_UCI
+37,emax_UC,Situación clínica,Edad máxima de personas en una Unidad de Cuidados Intensivos (UCI),emax_UC
+38,promedio_UCI,Situación clínica,Promedio de edad de las personas internacas en alguna Unidad de Cuidados Intensivos (UCI) por COVID-19,promedio_UCI
+39,Recuperados,Tipo de confirmación,Total de casos de personas que se confirma por laboratorio que se han recuperado de COVID-19,RECUPERADOS
+40,NUE_RECUP,Tipo de confirmación,Nuevos casos diarios de personas recuperadas,NUE_RECUP
+41,Recup_Mujeres,Características de casos recuperados,Total de casos de personas de sexo femenino que se confirman recuperadas de COVID19 por laboratorio,MUJ_RECUP
+42,Recup_Hombres,Características de casos recuperados,Total de casos de personas de sexo masculino  que se confirman recuperadas de COVID19 por laboratorio,HOM_RECUP
+43,Recup_Adultos,Características de casos recuperados,Total de casos de personas adultas  que se confirman recuperadas de COVID19 por laboratorio,ADUL_RECUP
+44,Recup_AdulMayor,Características de casos recuperados,Total de casos de personas adultas mayores  que se confirman recuperadas de COVID19 por laboratorio,AM_RECUP
+45,Recup_Medad,Características de casos recuperados,Total de casos de personas menores de edad  que se confirman recuperadas de COVID19 por laboratorio,MENOR_RECUP
+46,EDA_IGNO_RECUP,Características de casos recuperados,Total de casos de personas que se confirman recuperadas de COVID19 por laboratorio de las cuales se desconoce su edad,EDA_IGNO_RECUP
+47,PROMEDIO_RECUP,Características de casos recuperados,Promedio de edad de personas recuperadas de COVID19,PROMEDIO_RECUP
+48,EDMIN_RECUP,Características de casos recuperados,Edad mínima de las personas recuperadas de COVID-19,EDMIN_RECUP
+49,EDMAX_RECUP,Características de casos recuperados,Edad máxima de las personas recuperadas de COVID-20,EDMAX_RECUP
+50,MuestrasReportadas,Laboratorio,Total de muestras de laboratorio realizadas,Muestras
+51,PruebasDiarias,Laboratorio,Nuevas muestras diarias de laboratorio realizadas,MUEST_NEW
+52,Dias,Tiempo,Número de días transcurridos desde el reporte del primer caso por COVID-19,DIA_COVID19
+53,afec_posi,Distribución Territorial,Número de cantones en los que reside una persona positiva por COVID-19,afec_posi
+54,afec_recu,Distribución Territorial,Número de cantones en los que reside una persona recuperada por COVID-20,afec_recu
+55,afec_fall,Distribución Territorial,Número de cantones en los que residía la persona fallecida por COVID-21,afec_fall
+56,Activecases,Tipo de confirmación,Casos diarios activos por COVID-19,activos
+57,nue_acti,,,nue_acti
+58,muj_acti,Características de casos activos,Total de casos de personas de sexo femenino cuya prueba dio positiva por COVID-19 en quienes la enfermedad se mantiene activa,muj_acti
+59,hom_acti,Características de casos activos,Total de casos de personas de sexo femenino cuya prueba dio positiva por COVID-19 en quienes la enfermedad se mantiene activa,hom_acti
+60,adul_acti,Características de casos activos,Total de casos de personas adultas cuya prueba dio positiva por COVID-19 en quienes la enfermedad se mantiene activa,adul_acti
+61,am_acti,Características de casos activos,Total de casos de personas adultas mayores cuya prueba dio positiva por COVID-19 en quienes la enfermedad se mantiene activa,am_acti
+62,menor_acti,Características de casos activos,Total de casos de personas menores de edad cuya prueba dio positiva por COVID-19 en quienes la enfermedad se mantiene activa,menor_acti
+63,eda_igno_acti,Características de casos activos,Total de casos de personas  cuya prueba dio positiva por COVID-19 en quienes la enfermedad se mantiene activa y se ingora la edad,eda_igno_acti
+64,edmin_acti,Características de casos activos,Edad mínima de personas positivas por COVID-19 en quienes la enfermedad se mantiene activa,edmin_acti
+65,edmax_acti,Características de casos activos,Edad máxima de personas positivas por COVID-19 en quienes la enfermedad se mantiene activa,edmax_acti
+66,promedio_acti,Características de casos activos,Promedio de edad de personas cuya prueba dio positiva por COVID-19 en quienes la enfermedad se mantiene activa,promedio_acti
+67,letalidad,Tasas,Tasa de letalidad diaria por COVID-19,letalidad
+68,por_recup,Tipo de confirmación,Porcentaje de personas recuperadas de COVID-19,por_recup
+69,por_activ,Tipo de confirmación,Porcentaje de personas en las cuels el  COVID-19 sigue activo,por_activ
+70,transpor,Tipo de confirmación,Número de transportistas a los que no se les permitió entrar al país por dar positivo en la prueba de COVID-19,transpor
+71,HSJD_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital San Juan de Dios,HSJD_UCI
+72,HSJD_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital San Juan de Dios,HSJD_SALON
+73,CEACO_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Centro especializado de Atención de Pacientes de COVID-19,CEACO_UCI
+74,CEACO_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Centro especializado de Atención de Pacientes de COVID-19,CEACO_SALON
+75,HCG_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital Calderón Guardia,HCG_UCI
+76,HCG_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el en el Hospital Calderón Guardia,HCG_SALON
+77,HMEX_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital México,HMEX_UCI
+78,HMEX_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital México,HMEX_SALON
+79,HTF_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital Tony Facio,HNN_UCI
+80,HTF_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital Tony Facio,HNN_SALON
+81,HEB_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital La Anexión,HEB_UCI
+82,HEB_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital La Anexión,HEB_SALON
+83,HTF_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital Tony Facio,HTF_UCI
+84,HTF_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital Tony Facio,HTF_SALON
+85,HLA_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital La Anexión,HLA_UCI
+86,HLA_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital La Anexión,HLA_SALON
+87,HNPSI_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital Nacional Psiquiátrico,HNPSI_UCI
+88,HNPSI_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital Nacional Psiquiátrico,HNPSI_SALON
+89,HSRA_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital San Rafael de Alajuela,HSRA_UCI
+90,HSRA_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital San Rafael de Alajuela,HSRA_SALON
+91,HDGR_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital de Grecia,HDGR_UCI
+92,HDGR_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital de Grecia,HDGR_SALON
+93,HDSC_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital de San Carlos,HDSC_UCI
+94,HDSC_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital de San Carlos,HDSC_SALON
+95,HUP_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital de Upala,HUP_UCI
+96,HUP_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital de Upala,HUP_SALON
+97,HMT_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital Max Terán Valls,HMT_UCI
+98,HMT_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital Max Terán Valls,HMT_SALON
+99,HNEI_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital de Ciudad Neily,HNEI_UCI
+100,HNEI_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital de Ciudad Neily,HNEI_SALON
+101,HCHI_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital de Los Chiles,HCHI_UCI
+102,HCHI_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital de Los Chiles,HCHI_SALON
+103,HMUJ_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital de Las Mujeres Adolfo Carit Eva,HMUJ_UCI
+104,HMUJ_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital de Las Mujeres Adolfo Carit Eva,HMUJ_SALON
+105,HTUR_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital de Turrialba,HTUR_UCI
+106,HTUR_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital de Turrialba,HTUR_SALON
+107,HGOL_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital de Golfito,HGOL_UCI
+108,HGOL_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital de Golfito,HGOL_SALON
+109,HFEP_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital Fernando Escalante Pradilla,HFEP_UCI
+110,HFEP_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital Fernando Escalante Pradilla,HFEP_SALON
+111,HOSA_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital de Osa,HOSA_UCI
+112,HOSA_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital de Osa,HOSA_SALON
+113,HCAR_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital de Cartago,HCAR_UCI
+114,HCAR_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital de Cartago,HCAR_SALON
+115,INS_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital del Instituto Nacional de Seguros,INS_UCI
+116,INS_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital del Instituto Nacional de Seguros,INS_SALON
+117,HGUA_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital de Guápiles,HGUA_UCI
+118,HGUA_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital de Guápiles,HGUA_SALON
+119,HCIMA_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital CIMA,
+120,HCIMA_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital CIMA,
+121,HBIB_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital Clínica Bíblica,
+122,HBIB_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital Clínica Bíblica,
+123,HRAM_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital de San Ramón,
+124,HRAM_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital de San Ramón,
+125,HMSAN_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital Monseñor Sanabria,
+126,HMSAN_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital Monseñor Sanabria,
+127,HNGG_UCI,Situación clínica,"Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital Nacional de Geriatría y Gerontología, Raúl Blanco Cervantes",
+128,HNGG_SALON,Situación clínica,"Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital Nacional de Geriatría y Gerontología, Raúl Blanco Cervantes",
+129,HSVP_UCI,Situación clínica,Número  de casos diario de personas hospitalizadas en una Unidad de Cuidados Intensivos (UCI) en el Hospital San Vicente de Paul,
+130,HSVP_SALON,Situación clínica,Número de casos diario de personas hospitalizadas en salón (no UCI) en el Hospital San Vicente de Paul,
+131,I_M,Datos,Total de casos de personas de sexo femenino cuya prueba dio positiva por COVID-19,
+132,I_H,Datos,Total de casos de personas de sexo masculino cuya prueba dio positiva por COVID-19,
+133,Relación Descartados por cada caso,Datos,Relación entre el total de personas descartadas de COVID-19 por cada caso confirmado de Covid-19,
+134,Por_M,Datos,Porcentaje de casos de personas de sexo femenino cuya prueba dio positiva por COVID-19,
+135,Por_H,Datos,Porcentaje de casos de personas de sexo masculino cuya prueba dio positiva por COVID-19,
+136,Por_Adul,Datos,Porcentaje de casos de personas adultas cuya prueba dio positiva por COVID-19 entre el total de casos,
+137,Por_70a73,Datos,Porcentaje de casos de personas adultas mayores cuya prueba dio positiva por COVID-19 entre el total de casos,
+138,PorME,Datos,Porcentaje de casos de personas menores de edad cuya prueba dio positiva por COVID-19 entre el total de casos,
+139,Ciclos,Datos,Ciclo de contagio de Covid-19 partiendo de 7 días,
+140,CiclosTex,Datos,Etiqueta del ciclo de contagio cada 7 días,
+141,CiclosTex,Datos,Etiqueta del ciclo de contagio cada 7 días,
+142,Crecimiento,Datos,Relación entre los casos del día anterior respecto al día actual,
+143,CD,Datos,Nuevos casos diarios positivos por COVID-19,
+144,CasosCada7dias,Datos,Casos acumulados de Covid-19 cada 7 días,
+145,CasosCada5dias,Datos,Casos acumulados de Covid-19 cada 5 días,
+146,EtiquetaDias,Datos,Días de la semana,
+147,IncidenceRate,Datos,Tasa de casos confirmados de Covid-19 acumulados por día dividio entre la población total del país multiplicado por 100 000 habitantes,
+148,Case-fatalityRatio,Datos,Porcentaje de personas fallecidas entre el total de personas contagiadas de COVID-19 (acumulados),
+149,USTesting,Datos,Tasa testeo de casos confirmados + casos descartados entre el total de población del país multiplicado por 100 000 habitantes,
+150,USHospitalizationRate,Datos,Tasa de hospitalización de pacientes de Covid-19 (total de personas hospitalizadas / casos acumulados ),
+151,UCIRate,Datos,Porcentaje de casos en UCI respecto al total de casos hospitalizados,
+152,Healthrecoveryrate,Datos,Porcentaje de personas recuperadas (total de casos recuperados / total de casos acumulados),
+153,HealthRate,Datos,Tasa de recuperación de pacientes de COVID-19 (Recuperados del día / casos activos),
+154,RecuperadosDia,Datos,Total de casos del día recuperados de Covid-19,
+155,Casosdia_recuperadodiaanterior,Datos,Total de casos del día recuperados del día anterior,
+156,TMenoresEdadx100mil,Datos,Tasa de casos de menores de edad por cada 100 000 habitantes,
+157,TAultosEdadx100mil,Datos,Tasa de casos de adultos por cada 100 000 habitantes,
+158,TAdultoMayorEdadx100mil,Datos,Tasa de casos de adultos mayores  por cada 100 000 habitantes,
+159,TasaHombres100mil,Datos,Tasa de casos de hombres contagiados de Covid-19 por cada 100 hombres,
+160,TasaMujeres100mil,Datos,Tasa de casos de mujeres contagiados de Covid-19 por cada 100 hombres,
+161,TasaCostaRica100mil,Datos,Tasa de casos confirmados de Covid-19 por cada 100 000 habitantes,
+162,Importados,Datos,Diferencia entre el total de casos extranjeros del día respecto al día anterior,
+163,Autóctonos,Datos,Diferencia entre el total de casos nacionales del día respecto al día anterior,
+164,OcupacioCamas,Datos,Total de personas internadas entre el total de camas habilitadas para COVID-19 en el país,
+165,OcupacionUCI,Datos,Total de personas internadas en UCI entre el total de camas habilitadas para COVID-19 en el país para UCI,
+166,EnSalon,Datos,Número de casos diario de personas hospitalizadas en salón (no UCI),
+167,PorcentajeUCI/Salón,Datos,Porcentaje de casos internados en UCI respecto a los internados en Salón,
+168,PorcentajeUCI/Hopsital,Datos,Porcentaje de casos internados en Salón  respecto a los internados en Salón,
+169,"RelacionSalon/UCI
+",Datos,Relación entre los casos en UCI y los casos en el Salón,
+170,PruebasDiarias,Datos,Total de pruebas diarias realizadas a personas por Covid-19,
+171,DescartadosDiarios,Datos,Total de personas descartadas por día por Covid-19,
+172,%Positivos/muestreodiario,Datos,Razón de casos positivos de acuerdo a la cantidad de muestras diarias,
+173,Variacionmuestrasxdia,Datos,Variación de los muestras realizadas del día respecto al día anterior,
+174,DiaroNacional,Datos,Casos diarios de personas costarricenses positivas por Covid-19,
+175,DiarioExtranjero,Datos,Casos diarios de personas extranjeras positivas por Covid-19,
+176,%Activos/Acumulados,Datos,Porcentaje de casos activos por Covid-19,
+Base de datos Distrital,,,,
+300,ID,,,
+301,Pais,,,
+302,Cod_Prov,,,
+303,Nombre_provincia,,,
+304,Cod_canton,,,
+305,Nombre_canton,,,
+306,Cod_Distrito,,,
+307,Nombre_distrito,,,
+308,Fecha,,,
+309,V1,,,
+310,V2,,,
+311,V3,,,
+312,Nombre_distrito_Org,,,
+313,Acumulado_total,,,
+314,Acumulado_Hombre,,,
+315,Acumulado_Mujer,,,
+316,Acumulado_SD,,,
+317,Recuperado_total,,,
+318,Recuperado_Hombre,,,
+319,Recuperado_Mujer,,,
+320,Recuperado_SD,,,
+321,Fallecido_Total,,,
+322,Fallecido_Hombre,,,
+323,Fallecido_Mujer,,,
+324,Fallecido_SD,,,
+325,Activos_total,,,
+326,Activo_Hombre,,,
+327,Activo_Mujer,,,
+328,Activo_SD,,,
+329,Acumulado_Edad_Total,,,
+330,Acumu_Edad_0_a_4,,,
+331,Acumu_Edad_5_a_9,,,
+332,Acumu_Edad_10_a_14,,,
+333,Acumu_Edad_15_a_19,,,
+334,Acumu_Edad_20_a_24,,,
+335,Acumu_Edad_25_a_29,,,
+336,Acumu_Edad_30_a_34,,,
+337,Acumu_Edad_35_a_39,,,
+338,Acumu_Edad_40_a_44,,,
+339,Acumu_Edad_45_a_49,,,
+340,Acumu_Edad_50_a_54,,,
+341,Acumu_Edad_55_a_59,,,
+342,Acumu_Edad_60_a_64,,,
+343,Acumu_Edad_65_a_69,,,
+344,Acumu_Edad_70_a_74,,,
+345,Acumu_Edad_75_a_79,,,
+346,Acumu_Edad_80_a_84,,,
+347,Acumu_Edad_85_a_89,,,
+348,Acumu_Edad_90_a_94,,,
+349,Acumu_Edad_95_a_99,,,
+350,Acumu_Edad_100_o_más,,,
+351,Acumulado_Edad_SD,,,
+352,Recuperado_edad_total,,,
+353,Recup_Edad0_a_4,,,
+354,Recup_Edad5_a_9,,,
+355,Recup_Edad10_a_14,,,
+356,Recup_Edad15_a_19,,,
+357,Recup_Edad20_a_24,,,
+358,Recup_Edad25_a_29,,,
+359,Recup_Edad30_a_34,,,
+360,Recup_Edad35_a_39,,,
+361,Recup_Edad40_a_44,,,
+362,Recup_Edad45_a_49,,,
+363,Recup_Edad50_a_54,,,
+364,Recup_Edad55_a_59,,,
+365,Recup_Edad60_a_64,,,
+366,Recup_Edad65_a_69,,,
+367,Recup_Edad70_a_74,,,
+368,Recup_Edad75_a_79,,,
+369,Recup_Edad80_a_84,,,
+370,Recup_Edad85_a_89,,,
+371,Recup_Edad90_a_94,,,
+372,Recup_Edad95_a_99,,,
+373,Recup_Edad100_o_más,,,
+374,Recuperado_edad_SD,,,
+375,Fallecido_Edad,,,
+376,Fallec_Edad0_a_4,,,
+377,Fallec_Edad5_a_9,,,
+378,Fallec_Edad10_a_14,,,
+379,Fallec_Edad15_a_19,,,
+380,Fallec_Edad20_a_24,,,
+381,Fallec_Edad25_a_29,,,
+382,Fallec_Edad30_a_34,,,
+383,Fallec_Edad35_a_39,,,
+384,Fallec_Edad40_a_44,,,
+385,Fallec_Edad45_a_49,,,
+386,Fallec_Edad50_a_54,,,
+387,Fallec_Edad55_a_59,,,
+388,Fallec_Edad60_a_64,,,
+389,Fallec_Edad65_a_69,,,
+390,Fallec_Edad70_a_74,,,
+391,Fallec_Edad75_a_79,,,
+392,Fallec_Edad80_a_84,,,
+393,Fallec_Edad85_a_89,,,
+394,Fallec_Edad90_a_94,,,
+395,Fallec_Edad95_a_99,,,
+396,Fallec_Edad100_o_más,,,
+397,Fallecido_edad_SD,,,
+398,Activos_Edad_Total,,,
+399,Actv_Edad0_a_4,,,
+400,Actv_Edad5_a_9,,,
+401,Actv_Edad10_a_14,,,
+402,Actv_Edad15_a_19,,,
+403,Actv_Edad20_a_24,,,
+404,Actv_Edad25_a_29,,,
+405,Actv_Edad30_a_34,,,
+406,Actv_Edad35_a_39,,,
+407,Actv_Edad40_a_44,,,
+408,Actv_Edad45_a_49,,,
+409,Actv_Edad50_a_54,,,
+410,Actv_Edad55_a_59,,,
+411,Actv_Edad60_a_64,,,
+412,Actv_Edad65_a_69,,,
+413,Actv_Edad70_a_74,,,
+414,Actv_Edad75_a_79,,,
+415,Actv_Edad80_a_84,,,
+416,Actv_Edad85_a_89,,,
+417,Actv_Edad90_a_94,,,
+418,Actv_Edad95_a_99,,,
+419,Actv_Edad100_o_más,,,
+420,Activos_Edad_SD,,,
+421,Acumulado_Nacionalidad_total,,,
+422,Acumulado_Extranjeros,,,
+423,Acumulados_costarricenses,,,
+424,Acumulado_Nacionalidad_SD,,,
+425,Recupeado_nacionalidad_total,,,
+426,Recuperado_extranjero,,,
+427,Recuperado_costarricense,,,
+428,Recuperado_Nacionalidad_SD,,,
+429,Fallecido_nacionalidad_total,,,
+430,Fallecido_extrajeros,,,
+431,Fallecido_costarricenses,,,
+432,Fallecidos_nacionalidad_SD,,,
+433,Activos_nacionalidad_total,,,
+434,Activos_extranjeros,,,
+435,Activos_costarricenses,,,
+436,Activos_nacionalidad_SD,,,

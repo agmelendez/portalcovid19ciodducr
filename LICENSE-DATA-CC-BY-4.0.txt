@@ -1,0 +1,30 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Todos los conjuntos de datos abiertos (producto01–producto16), informes epidemiológicos,
+mapas cartográficos, encuestas anonimizadas (Ley N.º 8968), presentaciones y material
+audiovisual producidos en el marco del Proyecto UCR 748-C0-245 en el Centro de
+Investigación Observatorio del Desarrollo (CIOdD) de la Universidad de Costa Rica (UCR)
+son de uso libre y se distribuyen bajo licencia Creative Commons Atribución 4.0
+Internacional (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/deed.es
+
+ESQUEMA DE DOBLE CITACIÓN RECOMENDADA:
+
+1. Para citar el Sistema, la arquitectura y el Portal Web MEGAREPOSITORIO (2026):
+   Gómez Meléndez, A. (2026). MEGAREPOSITORIO COVID-19 Costa Rica: Sistema de Curación,
+   Pipeline Reproducible y Portal Web de Memoria Científica (PMV v1.4-local) [Software y
+   portal web]. Centro de Investigación Observatorio del Desarrollo (CIOdD), Universidad
+   de Costa Rica. Licencia: GNU GPL-3.0-only.
+
+2. Para citar los datos abiertos, informes, modelos e iniciativas del Proyecto 748-C0-245
+   (formato dual estilo Our World in Data):
+   Gómez Meléndez, A., Rojas Rojas, G., Romero Redondo, R., & Equipo Interdisciplinario
+   CIOdD-UCR (2020–2024). Acervo Científico, Datos Abiertos, Cartografía y Modelos
+   Epidemiológicos COVID-19 Costa Rica (Proyecto UCR 748-C0-245) [Datos abiertos,
+   informes y modelos]. Centro de Investigación Observatorio del Desarrollo (CIOdD),
+   Universidad de Costa Rica. Datos primarios originales: Ministerio de Salud de Costa
+   Rica, CCSS, INEC e IGN-SNIT. Licencia: CC BY 4.0 / GNU GPL-3.0-only.
+
+RECONOCIMIENTO TECNOLÓGICO:
+Portal y sistema desarrollados con el apoyo de una licencia especial de Google
+Antigravity para ingeniería, curación científica y desarrollo del portal.

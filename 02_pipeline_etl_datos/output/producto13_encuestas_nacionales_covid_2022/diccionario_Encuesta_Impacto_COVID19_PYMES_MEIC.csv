@@ -1,0 +1,95 @@
+columna,tipo,etiqueta,valores_no_nulos
+Marcatemporal,Date,Marca temporal,2718
+D_a,numeric,,2718
+mes,numeric,,2718
+ID,numeric,,2718
+P3_Sexo,character,3.  Sexo,2718
+P6_Sectorecon_micoalquepertenece,character,6.  Sector económico al que pertenece,2718
+P6_Sectorecon_micoalquepertenecemarquelaactividadprincip,character,6.  Sector económico al que pertenece (marque la actividad principal que le genera mayores ingresos),2718
+P7_Aqu_sededicalaempresa,character,7.  A qué se dedica la empresa,2718
+P8_LosproductosyoserviciosqueofrecesonCod,character,8.  Los productos y/o servicios que ofrece son: Cod,2718
+P8_Losproductosyoserviciosqueofreceson,character,8.  Los productos y/o servicios que ofrece son:,2718
+P9_N_merodepersonasempleadas,numeric,9.  Número de personas empleadas,2718
+P10_Detallarcantidaddehombres,numeric,10.  Detallar cantidad de hombres,2718
+P11_Detallarcantidaddemujeres,numeric,11.  Detallar cantidad de mujeres,2718
+TotalEmpleados,numeric,,2718
+Diferenciaentretotalysexo,numeric,,2718
+Empleadosdeacuerdon_mero,character,Empleados de acuerdo número,2718
+P12_Tama_odelaempresa,character,12.  Tamaño de la empresa,2718
+Provincia,character,Provincia,2718
+P13_Direcci_ndelaempresaprovincia,character,13.  Dirección de la empresa:  provincia,2718
+Cant_n,character,Cantón,2718
+P14_Direcci_ndelaempresacant_n,character,14.  Dirección de la empresa:  cantón,2718
+P15_Direcci_ndelaempresadistrito,character,15.  Dirección de la empresa:  distrito,2718
+P16_Tiempodeexistenciadelaempresa,character,16.  Tiempo de existencia de la empresa.,2718
+P17_Porcu_lmedioharealizadolasventasnormalmentesuempresa,character,17.  Por cuál medio ha realizado las ventas normalmente su empresa?,2718
+P17_1_VentaDirecta,haven_labelled/vctrs_vctr/double,17.  Por cuál medio ha realizado las ventas normalmente su empresa? / Venta Directa,2146
+P17_2Comercio,haven_labelled/vctrs_vctr/double,17.  Por cuál medio ha realizado las ventas normalmente su empresa? / Comercio al por menor (retail),594
+P17_3Distribuidores,haven_labelled/vctrs_vctr/double,17.  Por cuál medio ha realizado las ventas normalmente su empresa? / Distribuidores,316
+P17_4VentaGobierno,haven_labelled/vctrs_vctr/double,17.  Por cuál medio ha realizado las ventas normalmente su empresa? / Ventas al Gobierno,349
+P17_5Plataformas,haven_labelled/vctrs_vctr/double,17.  Por cuál medio ha realizado las ventas normalmente su empresa? / Plataforma digitales,602
+P17_6Otros,haven_labelled/vctrs_vctr/double,17.  Por cuál medio ha realizado las ventas normalmente su empresa? / Otros,321
+P18_Respectoalosproveedoresdemateriasprimasinsumosmaquin,character,"18.  Respecto a los proveedores de materias primas, insumos, maquinaria y equipo, etc; éstos son nacionales o extranjeros ?",2718
+P18_local,haven_labelled/vctrs_vctr/double,"18.  Respecto a los proveedores de materias primas, insumos, maquinaria y equipo, etc; Locales",1076
+P18_Regional,haven_labelled/vctrs_vctr/double,"18.  Respecto a los proveedores de materias primas, insumos, maquinaria y equipo, etc; Regionales",222
+P18_Nacional,haven_labelled/vctrs_vctr/double,"18.  Respecto a los proveedores de materias primas, insumos, maquinaria y equipo, etc; Nacionales",1611
+P19_Extranjero,haven_labelled/vctrs_vctr/double,"18.  Respecto a los proveedores de materias primas, insumos, maquinaria y equipo, etc; Extranjeros",904
+P19_Podr_aestimarlareducci_nenlasventasmensualesqueest_t,character,19.  Podría estimar la reducción en las ventas mensuales que está teniendo su empresa en este momento respecto al mes anterior?,2718
+P19_Cod,character,19.  Podría estimar la reducción en las ventas mensuales que está teniendo su empresa en este momento respecto al mes anterior?,2718
+P20_Cu_lser_alareducci_ndeempleadosquepodr_atenersuempre,character,20.  Cuál sería la reducción de empleados que podría tener su empresa ?,2718
+P21_Cantidadtotaldepersonasdespedidas,numeric,21.  Cantidad total de personas despedidas:,2718
+P22_Cantidadtotaldehombresdespedidos,numeric,22.  Cantidad total de hombres despedidos,2718
+P23_Cantidaddemujeresdespedidas,numeric,23.  Cantidad de mujeres despedidas:,2718
+P24_Cantidadtotaldepersonasconcontratossuspendidos,numeric,24.  Cantidad total de personas con contratos suspendidos:,2718
+P25_Cantidaddehombresconcontratossuspendidos,numeric,25.  Cantidad de hombres con contratos suspendidos:,2718
+P26_Cantidaddemujeresconcontratossuspendidos,numeric,26.  Cantidad de mujeres con contratos suspendidos:,2718
+P27_Cantidaddetotaldepersonasconreducci_ndelajornadalabo,numeric,27.  Cantidad de total de personas con reducción de la jornada laboral y salarios:,2718
+P28_Cantidaddehombresconreducci_ndelajornadalaboralysala,numeric,28.  Cantidad de hombres con reducción de la jornada laboral y salarios:,2718
+P29_Cantidaddemujeresconreducci_ndelajornadalaboralysala,numeric,29.  Cantidad de mujeres con reducción de la jornada laboral y salarios:,2718
+P30_C_moest_manejandolarelaci_nconlosproveedores,character,30.  Cómo está manejando la relación con los proveedores ?,2718
+P31_Hanimplementadosusproveedoresalg_ntipodesistemapagos,character,31.   ¿Han implementado sus proveedores algún tipo de sistema pagos como ayuda a la situación que su empresa enfrenta?,2718
+P32_Cod,character,31.   ¿Han implementado sus proveedores algún tipo de sistema pagos como ayuda a la situación que su empresa enfrenta?,2718
+P32_Detallarcu_les,character,32.  Detallar cuáles,2718
+P33_Hatomadoalgunasmedidasensuempresaparamitigarelefecto,character,33.  ¿Ha tomado algunas medidas en su empresa para mitigar el efecto de la crisis ?,2718
+P33_1Ventaslinea,haven_labelled/vctrs_vctr/double,33.  ¿Ha tomado algunas medidas en su empresa para mitigar el efecto de la crisis ? / Ventas Línea,736
+P33_2_puertacerrada,haven_labelled/vctrs_vctr/double,33.  ¿Ha tomado algunas medidas en su empresa para mitigar el efecto de la crisis ? / Trabaja a puerta cerrada,399
+P33_3_contin_a,haven_labelled/vctrs_vctr/double,33.  ¿Ha tomado algunas medidas en su empresa para mitigar el efecto de la crisis ? / Se continúa con las medidas,569
+P33_4_reside_o,haven_labelled/vctrs_vctr/double,33.  ¿Ha tomado algunas medidas en su empresa para mitigar el efecto de la crisis ? / Se está resideñando,447
+P33_5_nopuedel_nea,haven_labelled/vctrs_vctr/double,33.  ¿Ha tomado algunas medidas en su empresa para mitigar el efecto de la crisis ? / No se puede vender en línea,773
+P33_6_cerr,haven_labelled/vctrs_vctr/double,33.  ¿Ha tomado algunas medidas en su empresa para mitigar el efecto de la crisis ? / Cerró,666
+P33_7_Otro,haven_labelled/vctrs_vctr/double,33.  ¿Ha tomado algunas medidas en su empresa para mitigar el efecto de la crisis ? / Otra,289
+P34_Estar_adispuestoatrabajarenformaasociativaconotrasem,character,34.  Estaría dispuesto a trabajar en forma asociativa con otras empresas ?,2718
+P35_Encuantoafinanciamientotienecr_ditosactualmenteconal,character,"35.  En cuanto a financiamiento, tiene créditos actualmente con alguna entidad financiera?",2718
+P36_Favordetallarconcu_lesentidadestienecr_ditosyporcent,character,36.  Favor detallar con cuáles entidades tiene créditos y porcentajes.,2718
+P36Banco,character,36 Banco,2718
+P37_Respectoalasnuevasmedidasanunciadasporelgobiernoenel,character,"37.  Respecto a las nuevas medidas anunciadas por el gobierno en el tema  de financiamiento, considera que su empresa es sujeta de crédito ?",2718
+P38_Indiquelasrazonesdeporqu_nopodr_aser_asujetodecr_dit,character,38.  Indique las razones de por qué no podría sería sujeto de crédito.,2718
+P39_Encasodeobteneruncr_ditobancarioser_autilizadoparaat,character,"39.  En caso de obtener un crédito bancario, sería utilizado para atender las siguientes necesidades",2718
+P39_CapitalTrabajo,haven_labelled/vctrs_vctr/double,"39.  En caso de obtener un crédito bancario, sería utilizado para atender las siguientes necesidades / Capital de trabajo",1640
+P39_Inventarios,haven_labelled/vctrs_vctr/double,"39.  En caso de obtener un crédito bancario, sería utilizado para atender las siguientes necesidades / Inventarios",645
+P39_Ponerse,haven_labelled/vctrs_vctr/double,"39.  En caso de obtener un crédito bancario, sería utilizado para atender las siguientes necesidades / Ponerse al día con proveedores",1201
+P39_Planilla,haven_labelled/vctrs_vctr/double,"39.  En caso de obtener un crédito bancario, sería utilizado para atender las siguientes necesidades / Pagos de planilla",924
+P39_Alquiler,haven_labelled/vctrs_vctr/double,"39.  En caso de obtener un crédito bancario, sería utilizado para atender las siguientes necesidades / Pagos de alquiler",1061
+P39_Cesantia,haven_labelled/vctrs_vctr/double,"39.  En caso de obtener un crédito bancario, sería utilizado para atender las siguientes necesidades / Pagos de cesantía a colaboradores",256
+P39_Otro,haven_labelled/vctrs_vctr/double,"39.  En caso de obtener un crédito bancario, sería utilizado para atender las siguientes necesidades / Otros",152
+P39_NoCredito,haven_labelled/vctrs_vctr/double,"39.  En caso de obtener un crédito bancario, sería utilizado para atender las siguientes necesidades / No necesita un crédito",330
+P40_Cuentaconserviciodeinternetensuempresa,character,40.  Cuenta con servicio de internet en su empresa?,2718
+P41_Qui_neselproveedordeinternetactual,character,41.  Quién es el proveedor de internet actual?,2718
+P42_Cu_leselanchodebandacontratado,character,42.  Cuál es el ancho de banda contratado?,2718
+P43_Suspender_aelserviciodeinternetduranteelper_ododecri,character,43.  Suspendería el servicio de internet durante el período de crisis ?,2718
+P44_Est_preparadasuempresaencasodequeunempleadosecontagi,character,44.  Está preparada su empresa en caso de que un empleado se contagie del COVID-19 ?,2718
+P44_COD,character,44.  Está preparada su empresa en caso de que un empleado se contagie del COVID-19 ?,2718
+P45_Sehaacogidoaalgunadelasmedidasimplementadasporelgobi,character,45.  ¿Se ha acogido a alguna de las medidas implementadas por el gobierno?,2718
+P46_Acu_lesmedidassehaacogidodemomento,character,46.  ¿A cuáles medidas se ha acogido de momento?,2718
+P46_1_entidades,haven_labelled/vctrs_vctr/double,46.  ¿A cuáles medidas se ha acogido de momento? / Con entidades financieras,926
+P46_2_MH,haven_labelled/vctrs_vctr/double,46.  ¿A cuáles medidas se ha acogido de momento? / Ministerio de Hacienda,604
+P46_3_CCSS,haven_labelled/vctrs_vctr/double,46.  ¿A cuáles medidas se ha acogido de momento? / Caja Costarricense del Seguro Social,745
+P46_4_MTSS,haven_labelled/vctrs_vctr/double,46.  ¿A cuáles medidas se ha acogido de momento? / Ministerio de Trabajo y Seguridad Social,387
+P46_5_INS,haven_labelled/vctrs_vctr/double,46.  ¿A cuáles medidas se ha acogido de momento? / Instituto Nacional de Seguros,292
+P46_6_MUNI,haven_labelled/vctrs_vctr/double,46.  ¿A cuáles medidas se ha acogido de momento? / Municipalidades,222
+P46_7_tarifas,haven_labelled/vctrs_vctr/double,"46.  ¿A cuáles medidas se ha acogido de momento? / Tarifas elécticas, agua, internet",285
+P46_8_Otra,haven_labelled/vctrs_vctr/double,46.  ¿A cuáles medidas se ha acogido de momento? / Otras,65
+P47_DecontinuarlacrisisporelCOVID19_cu_ntotiempoestimaqu,character,"47.  De continuar la crisis por el COVID-19, ¿cuánto tiempo estima que puede continuar operando su empresa?",2718
+P48_Cu_lesotrosaspectosdeber_anserabordadosporelgobierno,character,48.  ¿Cuáles otros aspectos deberían ser abordados por el gobierno ante el COVID-19 para apoyar el sector empresarial al que su empresa pertenece?,2718
+CantEmple,haven_labelled/vctrs_vctr/double,CantEmple,2634
+id_empresa_anonimo,character,,2718

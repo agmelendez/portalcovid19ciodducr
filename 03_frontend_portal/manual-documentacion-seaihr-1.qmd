@@ -1,0 +1,496 @@
+---
+title: "Documentación Modelo SEAIHR (Versión Ampliada)"
+subtitle: "Modelos Compartimentales (SEAIHR) · Manual técnico reproducible (Documentación SEAIHR (1).Rmd · 32 bloques de código R)"
+toc: true
+execute:
+  eval: false
+---
+
+<div class="manual-breadcrumb">
+<a class="btn-ucr-sec" href="modelos-y-sistema-r.html">&larr; Volver a Sistema en R y Laboratorio de Modelos</a>
+<a class="btn-ucr" href="../../../02_CODIGO_Y_MODELOS/03_manuales_codigo_rmd_qmd/Documentación SEAIHR (1).Rmd" data-repo-rel="02_CODIGO_Y_MODELOS/03_manuales_codigo_rmd_qmd/Documentación SEAIHR (1).Rmd" data-asset-kind="code" target="_blank" rel="noopener noreferrer">Abrir archivo fuente original (Documentación SEAIHR (1).Rmd)</a>
+</div>
+
+<div class="banner-historico">
+<strong>Manual histórico curado del CIOdD-UCR (GPL-3.0-only):</strong> Sistema de 6 compartimentos (S-E-A-I-H-R) con deSolve y optimización L-BFGS-B.<br>
+<strong>Autoría registrada:</strong> MSI. Agustín Gómez Meléndez, Dr. Guaner Rojas Rojas & María Jesús Mora Vásquez · <strong>Bloques de código:</strong> 32 · <strong>Nota técnica:</strong> Este documento se renderiza en HTML de solo lectura preservando íntegramente el código R original (con rutas personales locales sustituidas por <code>&lt;RUTA_LOCAL&gt;</code> en cumplimiento de la auditoría de ciberseguridad SEC-07).
+</div>
+
+El fin de este documento es explicar el código utilizado para generar un modelo matemático que permita estimar el comportamiento de cada uno de las olas de las pandemia por Covid-19 en Costa Rica. Este modelo llamado SEHAIR por sus siglas en inglés (Susceptible Exposed–Asymptomatic-Infectious–Recovered-Hospitalized) usa el tiempo promedio de incubación del virus, el tiempo antes de que aparezca cualquier síntoma y el período de tiempo entre la infección y el tiempo de recuperación, así como la tasa de reproducción $R_0$ para ajustar el intensidad de la infección de una generación a otra. Además, el número de infectados y de reproducción se comparan bajo la influencia de las políticas de intervención. Los resultados pretenden mostrar la importancia de las restricciones para prevenir la propagación del virus a nivel nacional. 
+
+## **1. Librerías y bases**
+
+Es necesario cargar algunas librerias con el fin de poder generar las funcionalidades del código. Estas liberías son necesarias para que las funciones que contienen se puedan utilizar en el código. A continuación se presenta el código para cargar todas las liberías utilizadas: 
+
+```r
+library(readxl)
+library(deSolve)
+library(lubridate)
+library(dplyr)
+```
+
+
+Después de cargar laas librerias es necesario cargar los archivos de excel que contiene los datos a utilizar. Para ello se utiliza el siguiente código: 
+
+```r
+excel_sheets("DataFull.xlsx")
+excel_sheets("DataFullFechasSi.xlsx")
+```
+
+
+Además, se deben ajustar los archivos de excel para que cada evento epidemiológico tome los datos correctos de la base. Se utiliza el siguiente código: 
+
+```r
+Datos <- read_excel("DataFullFechasSi.xlsx", sheet = "Datos")
+Evento0 <- read_excel("DataFullFechasSi.xlsx", sheet = "Evento0")
+Primer<- read_excel("DataFullFechasSi.xlsx", sheet = "Primer")
+Segunda<- read_excel("DataFullFechasSi.xlsx", sheet = "Segundo")
+Tercera<- read_excel("DataFullFechasSi.xlsx", sheet = "Tercera")
+Cuarta<- read_excel("DataFullFechasSi.xlsx", sheet = "Cuarta")
+```
+
+
+Con el fin de hacer más fácil la programación más adelante, se generan los casos diarios que se van a necesitar más adelante para ajustar el modelo. Para ello se utiliza el siguiente código: 
+
+```r
+diarios <- Datos$`Casos por Día`
+diarios0 <- Evento0$`Casos por Día`
+diarios1 <- Primer$`Casos por Día`
+diarios2<- Segunda$`Casos por Día`
+diarios3 <- Tercera$`Casos por Día`
+diarios4 <- Cuarta$`Casos por Día`
+
+acumulados <- Datos$`Casos Acumulados`
+acumulados0 <- Evento0$`Casos Acumulados`
+acumulados1 <- Primer$`Casos Acumulados`
+acumulados2<- Segunda$`Casos Acumulados`
+acumulados3 <- Tercera$`Casos Acumulados`
+acumulados4 <- Cuarta$`Casos Acumulados`
+```
+
+
+Adicionalmente se hace un reajuste de los casos diarios para correr el modelo (planteado más adelante) dependiendo de la ola de mi interés de la siguiente forma.
+**Nota:** Es importante correr unicamente la variable correspondiente al momento que se quiere analizar. Es decir, si me interesa la Primera Ola Pandemica corro unicamente el "diarios", "acumulados" y "Activecases" asociados a este evento *(Primer\$`Casos por Día`)*. 
+
+```r
+diarios <- Datos$`Casos por Día`
+diarios <- Evento0$`Casos por Día`
+diarios <- Primer$`Casos por Día`
+diarios<- Segunda$`Casos por Día`
+diarios <- Tercera$`Casos por Día`
+diarios <- Cuarta$`Casos por Día`
+
+acumulados <- Datos$`Casos Acumulados`
+acumulados <- Evento0$`Casos Acumulados`
+acumulados <- Primer$`Casos Acumulados`
+acumulados<- Segunda$`Casos Acumulados`
+acumulados <- Tercera$`Casos Acumulados`
+acumulados <- Cuarta$`Casos Acumulados`
+
+Activecases <- Datos$`Activecases`
+Activecases <- Evento0$`Activecases`
+Activecases <- Primer$`Activecases`
+Activecases<- Segunda$`Activecases`
+Activecases <- Tercera$`Activecases`
+Activecases <- Cuarta$`Activecases`
+```
+
+
+## **2. Análisis Previo**
+
+En esta parte podemos generar algunos gráficos preliminares que ayudan a visualizar el comportamiento de los casos acumulados, casos por día y casos activos, en los diferentes momentos epidemiológicos. Estos se realizan de la siguiente forma: 
+
+### **Casos acumulados**
+
+```r
+plot(Datos$`Casos Acumulados`,type="l",lwd="2",las=1)
+plot(Evento0$`Casos Acumulados`,type="l",lwd="2",las=1)
+plot(Primer$`Casos Acumulados`,type="l",lwd="2",las=1)
+plot(Segunda$`Casos Acumulados`,type="l",lwd="2",las=1)
+plot(Tercera$`Casos Acumulados`,type="l",lwd="2",las=1)
+plot(Cuarta$`Casos Acumulados`,type="l",lwd="2",las=1)
+```
+
+
+#### **Casos por día**
+
+
+Este código genera cada momento de la pandemia en un gráfico separado: 
+
+```r
+plot(Datos$`Casos por Día`,type="l",lwd="2",las=1)
+plot(Evento0$`Casos por Día`,type="l",lwd="2",las=1)
+plot(Primer$`Casos por Día`,type="l",lwd="2",las=1)
+plot(Segunda$`Casos por Día`,type="l",lwd="2",las=1)
+plot(Tercera$`Casos por Día`,type="l",lwd="2",las=1)
+plot(Cuarta$`Casos por Día`,type="l",lwd="2",las=1)
+```
+
+
+Este permite observar el comportamiendo de cada momento en un solo gráfico: 
+
+```r
+plot(Datos$`Casos por Día`,type="l",lwd="2",las=1)
+lines(Evento0$`Casos por Día`,type="l",lwd="2",las=1, col="red")
+lines(Primer$`Casos por Día`,type="l",lwd="2",las=1, col="Blue")
+lines(Segunda$`Casos por Día`,type="l",lwd="2",las=1, col="Orange")
+lines(Tercera$`Casos por Día`,type="l",lwd="2",las=1, col="Brown")
+lines(Cuarta$`Casos por Día`,type="l",lwd="2",las=1, col="Yellow")
+```
+
+
+## **3. Planteamiento del modelo**
+
+El modelo lo que hace es generar y utilizar una función a partir de tres parámetros: el tiempo, estado y parametros. Para la función, se utilizan variables como periodos de incubación, de hospitalización y la probabilidad de contagio. 
+
+### **Ecuaciones**
+
+ Primero se plantean las ecuaciones a utilizar. Para ello se define que el 5% de las personas sintomáticas requieres hospitalización y el 95% no necesita hospitalización; se toma como unidad de tiempo 1 día y se definen los parámetros σ, k y γ como conocidos (fijados con los valores σ = 7, k = 14 y γ = .45.). Cabe destacar que los valores de los parámetros por estimar son λ, δ, β, l, y d. Las ecuaciones son las siguientes: 
+
+$\frac{dS(t)}{dt}=-l\cdot \beta\cdot (\frac{S(t)\cdot A(t)}{N}+\frac{S(t)\cdot I(t)}{N}+\frac{S(t)\cdot H(t)}{N})$
+$\frac{dE(t)}{dt}=-l\cdot \beta\cdot (\frac{S(t)\cdot A(t)}{N}+\frac{S(t)\cdot I(t)}{N}+\frac{S(t)\cdot H(t)}{N})-(\sigma+d)\cdot E$
+$\frac{dA(t)}{dt}=(1-\gamma) \cdot \sigma \cdot E -(k+d) \cdot A$
+$\frac{dI(t)}{dt}=\gamma \cdot\sigma\cdot E-0.05 \cdot \lambda \cdot I -0.95 \cdot(k+d)\cdot I$
+$\frac{dH(t)}{dt}= 0.5 \cdot \lambda \cdot I -k \cdot H -(\delta+d)\cdot H$
+$\frac{dR(t)}{dt}= k \cdot (A+0.95\cdot I+H) + d \cdot (A+I+H+E) + \delta \cdot H$
+
+* $\beta$ es el coeficiente de transmisión de los asintomáticos, sintomáticos, y casos hospitalizados a los susceptibles.  
+* $σ^-1$ es el periodo promedio de incubación promedio,
+* $λ^-1$ es el tiempo promedio entre la manifestación de síntomas y la hospitalización,
+* $k^-1$ es el periodo promedio de infección a recuperación,
+* $δ^-1$ es el tiempo promedio desde la hospitalización a la muerte,
+* $γ$ es la tasa de brote clínico (puede ser la tasa de ataque),
+* $l$ representa las medidas autoprotectoras tomadas por los individuos,
+* $d$ representa medidas de mitigación tomadas por el gobierno. 
+
+*NOTA:* El sistema de ecuaciones diferenciales se resuelve usando la función de R. 
+
+#### **Resultados**
+
+
+Tabla 1: Valores obtenidos de los parámetros 
+
+| Parámetro   | Valores ajustados  |
+|-------------|--------------------|
+| $\lambda$   | 0.07330932         | 
+| $\delta$    | 0.08680489         | 
+| $\beta$     | 1                  | 
+| $l$         | 0.95068003         |
+| $d$         | 0.15794335         |
+
+Estos valores representan: 
+
+* $\lambda$ indica que hay 13.640831 días entre la manifestación de los síntomas a la hospitalización.
+* $\delta$ indica que hay 11.520089 días desde la hospitalización a la muerte 
+* El valor de $\beta$ combinado con el $\sigma$ permite estimar el número de reproducción básico de $R_0=\beta \cdot \sigma =7$
+* $l$ combinado con $\beta$ permiten estimar el númerode reproducción efectivo $R_{eff}=l\cdot \beta = 0.95068003$. 
+
+**Escenarios**
+
+Tabla 2: Valores obtenidos de los parámetros 
+
+| Parámetro   | Valores ajustados |
+|-------------|-------------------|
+| $\lambda$   | 0.1614022         | 
+| $\delta$    | 0.2109250         | 
+| $\beta$     | 0.4369304         | 
+| $l$         | 0.3545568         |
+| $d$         | 0                 |
+
+Estos valores representan: 
+
+* $\lambda$ indica que  hay 6.195702 días entre la manifestación de los síntomas a la hospitalización.
+* $\delta$ indica que hay 4.741022 días desde la hospitalización a la muerte.
+* El valor de $\beta$ combinado con el $\sigma$ permite estimar el número de reproducción básico $R_0 = \beta · σ = 3.058513$
+
+
+## **4. Función utilizada para la estimación**
+
+
+La función utilizada es la siguiente: 
+
+```r
+set.seed(123)
+SEAIHR <- function(time, state, parameters) {
+  par <- as.list(c(state, parameters))
+  with(par, {
+    sigma<-1/7  #7 días de incubación
+    k<-1/12     #16 días de hospitalización 
+    gamma<-.45   
+    dS <- -l * beta *  (S * A / N + S * I / N + S * H / N )
+    dE <-  l * beta * (S * A / N + S * I / N + S * H / N ) - (sigma + d) * E
+    dA <-  (1-gamma) * sigma * E - (k + d) * A 
+    dI <- gamma * sigma * E - .10 * lambda * I - .90 * (k + d) * I #10% requieren hospitalización
+    dH <- .30 * lambda * I - k * H - (delta + d) * H
+    dR <- k * (A + .70 * I + H ) + d * (A + I + H + E) + delta * H
+    list(c(dS,dE,dA,dI,dH,dR))
+  })
+}
+Infected <- acumulados 
+Day <- 1:(length(Infected))
+```
+
+
+Seguidamente, la función saca cada uno de los componentes que lleva a el modelo y se hace una inicialización de cada uno de los parametros para incluirlos en las funciones epidemiológicas que se plantean más adelante. En el siguiente código se plantea la forma en la que se hace la inicialización; cabe destacar que **N** siempre es el total de la población de Costa Rica.  
+
+```r
+# valores de S,E,A,I,H,R
+N <-  5111221  #population of CR
+init <- c(
+  S = N-Infected[1],
+  E = 0,
+  A = 0,
+  I = Infected[1],
+  H = 0,
+  R = 0
+)
+```
+
+
+El modelo RSS utiliza ecuaciones (lineales, polinomiales y exponenciales) para poder estimar cuanto es la cantidad de personas que han estado enfermos en cada una de las fechas. Esto permite estimar cuando serían los puntos máximos de casos en cada uno de los componentes. 
+
+```r
+RSS <- function(parameters) {
+  names(parameters) <- c("beta","lambda","delta","l","d")
+  out <- ode(y = init, times = Day, func = SEAIHR, parms = parameters)
+  fit <- out[, 5]
+  sum((Infected - fit)^2)
+}
+```
+
+
+Además, se plantea un modelo de optimización. Los parametros utilizados se pueden ajustar a mano o se puede poner la función a que los encuentre con respecto a la función anterior **(c("beta","lambda","delta","l","d"))**. Sin embargo, a lo largo de la pandemia se ha manejado en estos valores **(c(.8,.5,.5,.5,.4))** y por eso se mantienen fijos. Para este modelo se utiliza el siguiente código: 
+
+```r
+#library(deSolve)
+result <- optim(c(.8,.5,.5,.5,.4), #optim(c(.8,.5,.5,.5,.4)
+             RSS,
+             method = "L-BFGS-B",
+             lower = c(0,0,0,0,0),
+             upper = c(1,1,1,1,1)
+)
+```
+
+
+Ahora bien, el siguiente código se utiliza para generar los estimadores para cada una de las variables del modelo y la estimación de asintomáticos, casos nuevos, fallecimientos, entre otros. 
+
+```r
+result$message
+result_par <- setNames(result$par, c("beta","lambda","delta","l","d"))
+result_par
+1/result_par
+#aprox 5 días desde hospitalización grave a la muerte
+#aprox 5 días para que se manifiesten los síntomas
+```
+
+
+Luego de plantear los modelos, se procede a estimar los datos de cada una de las olas pandemicas en función de la fecha de inicio y finalización de la siguiente forma: 
+
+### **Todos los datos**
+
+```r
+#library(lubridate)
+sir_start_date <- "2020-03-06"
+sir_end_date <- "2022-01-05"
+```
+
+
+#### **Evento 0**
+
+```r
+#library(lubridate)
+sir_start_date <- "2020-03-06"
+sir_end_date <- "2020-05-24"
+```
+
+
+#### **Primera Ola**
+
+```r
+#library(lubridate)
+sir_start_date <- "2020-05-25"
+sir_end_date <- "2021-02-20"
+```
+
+
+#### **Segunda Ola**
+
+```r
+#library(lubridate)
+sir_start_date <- "2020-05-26"
+sir_end_date <- "2021-07-28"
+```
+
+
+#### **Tercera Ola**
+
+```r
+#library(lubridate)
+sir_start_date <- "2020-07-29"
+sir_end_date <- "2021-12-16"
+```
+
+
+#### **Cuarta Ola**
+
+```r
+#library(lubridate)
+sir_start_date <- "2021-12-17"
+sir_end_date <- "2022-01-05"
+```
+
+
+## **5. Estimación de los datos**
+
+Seguido de la definición de cada ola de acuerdo a su fecha de inicio y final, se genera un modelo de estimación a 700 días en función del parametro actual. A partir de esto se plantean las funciones para generar los modelos de estimación; una se encarga de obtener los valores estimados del modelo SEAIHR planteado anteriormente y la otra ajusta los datos, se agrega una columna y se procede a unir los datos observados de incidencia.
+
+### **Tiempo**
+
+```r
+#library(dplyr)
+# time in days for predictions
+t <- 1:700
+```
+
+
+#### **Valores estimados del modelo ¿SEAIHR?**
+
+```r
+# get the fitted values from our ¿SEIIIR? model
+ajuste_acum_datos <- data.frame(ode(
+  y = init, times = t,
+  func = SEAIHR, parms = result_par
+))
+```
+
+
+#### **Ajuste de datos**
+
+```r
+# add a Date column and join the observed incidence data
+ajuste_acum_datos <- ajuste_acum_datos %>%
+  mutate(
+    Días = ymd(sir_start_date) + days(t - 1),
+    Country = "Costa Rica",
+   # cumulative_incident_cases = c(datos$activo, rep(NA, length(t) - length(covid_19_cr$activo) ) )
+    cumulative_incident_cases = c(Activecases, rep(NA, length(t) - length(Activecases) ) ) #No se si jala los casos activos de la misma base yo los puse por aparte. 
+  )
+```
+
+
+## **6. Graficación de los datos**
+
+Una vez estimados los datos con los modelos anteriores, se procede a graficar la información obtenida.Estos graficos estiman la cantidad se casos suceptibles, personas expuestas al virus, casos asintomáticos, personas infectadas, personas hospitalizadas, internados en UCI y fallecimientos por Covid-19 o recuperadas. 
+
+### **Estimación de Casos Suceptibles**
+
+```r
+plot((round((ajuste_acum_datos$S))/1000000),type="l",lwd="2",las=1,xlim = c(0,700),
+     xlab = "Días",ylab= "Casos por millón de Habitantes", main="Estimación de Casos Suceptibles para Costa Rica",
+     sub="Elaborado por OdD. Dr. Rojas / MSI. Gómez") #supceptibles
+mtext("Estimación a partir del modelo SEAIHR",line=0,cex=0.8)
+```
+
+
+#### **Estimación de personas Expuestos al Covid-19**
+
+```r
+plot((round(ajuste_acum_datos$E)/1000),type="l",lwd="3",xlim = c(0,700),las=1,
+    xlab = "Días",ylab= "Casos por cada 1000 personas",main="Estimación de personas Expuestos al Covid-19",
+    sub="Elaborado por OdD. Dr. Rojas / MSI. Gómez") # Expuestos
+    mtext("Estimación a partir del modelo SEAIHR",line=0,cex=0.8)
+```
+
+
+#### **Estimación de casos Asintomáticos**
+
+```r
+plot((round(ajuste_acum_datos$A)/1000),type="l",lwd="3",xlim = c(0,700),ylim=c(0,150), las=1, 
+     xlab = "Días",ylab= "Casos por cada 1000 personas",main="Estimación de casos Asintomáticos de Covid-19 para Costa Rica",
+     sub="Elaborado por OdD. Dr. Rojas / MSI. Gómez")  # cantidad de asintomáticos
+     mtext("Estimación a partir del modelo SEAIHR",line=0,cex=0.8)
+```
+
+
+#### **Estimación de personas infectadas**
+
+```r
+plot((round(round(ajuste_acum_datos$I))/1000),type="l",lwd="3",xlim = c(0,700), ylim=c(0,150),las=1,
+     xlab = "Días",ylab= "Casos por cada 1000 personas",main="Estimación de personas infectados por Covid-19 para Costa Rica",
+     sub="Elaborado por OdD. Dr. Rojas / MSI. Gómez")  #activos infectados
+     mtext("Estimación a partir del modelo SEAIHR",line=0,cex=0.8)
+     lines((Activecases/1000),col="red",lwd="3")
+     lines((acumulados/10000),col="green",lwd="3")
+     legend(40, 100, legend=c("Infectados", "Acumulados * 10 mil hab", "Activos * 1000  hab"),
+            col=c("black", "Green","Red"), lty=1, cex=0.9)
+```
+
+
+#### **Estimación de personas hospitalizadas**
+
+```r
+plot((round(ajuste_acum_datos$H)/1000),type="l",lwd="3",xlim = c(0,700),xlab = "Días",ylab= "Hospitalizaciones por cada 1000 contagios",las=1,
+     main="Estimación de personas hospitalizadas por Covid-19",sub="Elaborado por OdD. Dr. Rojas / MSI. Gómez")
+     mtext("Estimación a partir del modelo SEAIHR",line=0,cex=0.8) #Hospitalizaciones.
+```
+
+
+#### **Estimación de personas hospitalizadas en UCI**
+
+```r
+plot(round(ajuste_acum_datos$H*.025),type="l",lwd="3",ylim=c(0,20),xlim = c(0,700),xlab = "Días",ylab= "Casos",las=1,
+     main="Estimación de personas en UCI",
+     sub="Elaborado por OdD. Dr. Rojas / MSI. Gómez") #UCI
+     mtext("Estimación a partir del modelo SEAIHR",line=0,cex=0.8)
+     lines(Datos$CuidadosIntensivos/100,col="red",lwd="3")
+     legend(40, 18, legend=c("Estimación UCI", "Acumulados UCI por 100 personas"),
+            col=c("black", "red"), lty=1, cex=0.9)
+```
+
+
+#### **Estimación de personas fallecidas o recuperadas**
+
+```r
+plot((round(ajuste_acum_datos$R)/1000000),type="l",lwd="3",las=1,xlab = "Días",ylab= "Cantidad por millón de habitantes",las=1,
+     main="Estimación de personas Fallecidas o Recuperadas por Covid-19",sub="Elaborado por OdD. Dr. Rojas / MSI. Gómez")
+    mtext("Estimación a partir del modelo SEAIHR",line=0,cex=0.8) #removidos o inmunes(muertes y recuperados)
+```
+
+
+#### **Otros**
+
+```r
+barplot(ajuste_acum_datos$H[1:700],xlab = "Días",ylab= "Casos", main="Hospitalizados")
+barplot(ajuste_acum_datos$H[1:700]*.05,xlab = "Días",ylab= "Casos", main="UCI")
+barplot(ajuste_acum_datos$A[1:700],xlab = "Días",ylab= "Casos", main="Asintomáticos")
+barplot(ajuste_acum_datos$E[1:700],xlab = "Días",ylab= "Casos",main="Expuestos")
+barplot(ajuste_acum_datos$R[1:700],xlab = "Días",ylab= "Casos",main="R")
+```
+
+
+## **7. Exportación los datos**
+
+Para exportar los datos se crea un objeto llamado HH con el fin de almacenar los datos que vienen de la función ***ajuste_acum_datos*** y poder exportarlos de acuerdo a cada uno de los parámetros, de la siguiente forma: 
+
+```r
+HH <-ajuste_acum_datos
+```
+
+
+Este HH al final genera un archivo que va a tener cada uno de los parámetros de acuerdo a cada ola de la pandemia. Para poder exportar estos archivos se utiliza el siguiente código que permite tener la información en archivos de excel: 
+
+```r
+#Exportar las proyecciones
+writexl::write_xlsx(HH,"SEAIHR.xlsx")
+writexl::write_xlsx(HH,"SEAIHREVENTO0.xlsx")
+writexl::write_xlsx(HH,"SEAIHRPRIMER.xlsx")
+writexl::write_xlsx(HH,"SEAIHRSEGUNDO.xlsx")
+writexl::write_xlsx(HH,"SEAIHRTERCER.xlsx")
+writexl::write_xlsx(HH,"SEAIHRCUARTO.xlsx")
+```
+
+
+## **NOTA ACLARATORIA**
+
+El modelo se indefine en varios momentos para poder estimar hospitalización. Esto pasa porque el modelo no encuentra o no converge por la rápida velocidad en la que se están reproduciendo los casos, entonces el modelo no lo capta. Es decir, cuando los datos son muy exponenciales el modelo se indefine en una de las gradientes, esta tiende a 0 entonces el modelo no funciona. 
+Para corregir eso, se estima (manualmente) a partir de los infectados que brinda el modelo y en función del promedio de personas hospitalizadas, cuanto es ese porcentaje y se le multiplica para generar cuántas serían las personas hospitalizadas en UCI y en Salón.

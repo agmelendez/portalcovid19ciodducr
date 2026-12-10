@@ -1,0 +1,149 @@
+columna,tipo,etiqueta,valores_no_nulos
+CUESTIONARIO,numeric,Número de cuestionario,2003
+ID,numeric,Cuestionario,2003
+HI,haven_labelled/vctrs_vctr/double,Hora de inicio,2003
+MI,haven_labelled/vctrs_vctr/double,Minutos de inicio,2003
+HF,haven_labelled/vctrs_vctr/double,Hora final,2003
+MF,haven_labelled/vctrs_vctr/double,Minutos finales,2003
+SP1,haven_labelled/vctrs_vctr/double,Seguridad ciudadana,2003
+SP2,haven_labelled/vctrs_vctr/double,Generación de empleo,2003
+SP3,haven_labelled/vctrs_vctr/double,Lucha contra el coronavirus,2003
+SP4,haven_labelled/vctrs_vctr/double,Lucha contra la corrupción,2003
+SP5,haven_labelled/vctrs_vctr/double,Lucha contra la pobreza,2003
+SP6,haven_labelled/vctrs_vctr/double,Crisis económica,2003
+RP1,haven_labelled/vctrs_vctr/double,Se ha contagiado con el coronavirus,2002
+RP2,haven_labelled/vctrs_vctr/double,Tipo de diagnóstico,473
+RP3,haven_labelled/vctrs_vctr/double,Posibilidades de lleguar a contagiarse del coronavirus,1938
+RP4,haven_labelled/vctrs_vctr/double,Gravedad para su salud si contrae el coronavirus,1908
+RP5,haven_labelled/vctrs_vctr/double,Alguien de su burbuja social ha estado infectado con el coronavirus,1992
+RP6,haven_labelled/vctrs_vctr/double,Alguna persona cercana que no vive con Usted ha estado infectada con el coronavirus,1990
+RP7,haven_labelled/vctrs_vctr/double,Alguna persona de su burbuja social o fuera de ella ha muerto por coronavirus,1637
+CR1,haven_labelled/vctrs_vctr/double,Usa la mascarilla al estar fuera de su casa,2003
+CR2,haven_labelled/vctrs_vctr/double,Lava sus manos con agua y jabón al llegar a su casa,2003
+CR3,haven_labelled/vctrs_vctr/double,Saluda con contacto físico a personas que no viven con Usted,2003
+CR4,haven_labelled/vctrs_vctr/double,"Va a fiestas, reuniones sociales o está con grupos de amigos(as) que no viven con Usted",2003
+AF1,haven_labelled/vctrs_vctr/double,Días que hizo actividades físicas vigorosas,2003
+AF2_HORAS,haven_labelled/vctrs_vctr/double,Horas por día de actividad física vigorosa,820
+AF2_MINUTOS,haven_labelled/vctrs_vctr/double,Minutos por día de actividad física vigorosa,820
+AF3,haven_labelled/vctrs_vctr/double,Días que hizo actividades físicas moderadas,2003
+AF4_HORAS,haven_labelled/vctrs_vctr/double,Horas por día de actividad física moderadad,769
+AF4_MINUTOS,haven_labelled/vctrs_vctr/double,Minutos por día de activida física moderada,769
+AF5,haven_labelled/vctrs_vctr/double,Días que caminó,2003
+AF6_HORAS,haven_labelled/vctrs_vctr/double,Horas por día que caminó,1617
+AF6_MINUTOS,haven_labelled/vctrs_vctr/double,Minutos por día que caminó,1617
+AF7_HORAS,haven_labelled/vctrs_vctr/double,Horas por día que pasó sentado(a),2003
+AF7_MINUTOS,haven_labelled/vctrs_vctr/double,Minutos por día que pasó sentado(a),2003
+AF8,haven_labelled/vctrs_vctr/double,Valoración de la actividad física desde que apareció el coronavirus,2003
+RV1,haven_labelled/vctrs_vctr/double,"Restricción por placa diurna, de lunes a viernes",2003
+RV2,haven_labelled/vctrs_vctr/double,Restricción por placa de sábados y domingos,2003
+RV3,haven_labelled/vctrs_vctr/double,Restricción vehicular nocturna,2003
+RV4,haven_labelled/vctrs_vctr/double,Opinión sobre la multa de 110.000 colones por no cumplir con la restricción vehicular,2003
+RV5,haven_labelled/vctrs_vctr/double,"Maneja carro propio, de su casa o del trabajo",2003
+RV6,haven_labelled/vctrs_vctr/double,Ha incumplido la restricción vehicular en alguna oportunidad,853
+RV7,haven_labelled/vctrs_vctr/double,Su situación laboral,2003
+RV8,haven_labelled/vctrs_vctr/double,Tiempo que pasa con su familia,2003
+RV9,haven_labelled/vctrs_vctr/double,Tiempo que comparte con sus amigos(as),2003
+RV10,haven_labelled/vctrs_vctr/double,Situación económica de su hogar,2003
+RV11,haven_labelled/vctrs_vctr/double,Seguridad ciudadana,2003
+RV12,haven_labelled/vctrs_vctr/double,Seguridad en las carreteras,2003
+RV13,haven_labelled/vctrs_vctr/double,Medio ambiente,2003
+RV14,haven_labelled/vctrs_vctr/double,Su derecho a movilizarse,2003
+VM1,haven_labelled/vctrs_vctr/double,Contiene sustancias que afectan la salud,2003
+VM2,haven_labelled/vctrs_vctr/double,Causa infertilidad,2003
+VM3,haven_labelled/vctrs_vctr/double,Contiene microchips para controlar a las personas,2003
+VM4,haven_labelled/vctrs_vctr/double,Causa el COVID-19,2003
+VM5,haven_labelled/vctrs_vctr/double,Provoca autismo,2003
+VM6,haven_labelled/vctrs_vctr/double,Produce cáncer,2003
+CV1,haven_labelled/vctrs_vctr/double,Restaurantes,2003
+CV2,haven_labelled/vctrs_vctr/double,"Bares, discotecas, salones de baile",2003
+CV3,haven_labelled/vctrs_vctr/double,Centros educativos,2003
+CV4,haven_labelled/vctrs_vctr/double,Estadios,2003
+CV5,haven_labelled/vctrs_vctr/double,Transporte público,2003
+CV6,haven_labelled/vctrs_vctr/double,Gimnasios,2003
+CV7,haven_labelled/vctrs_vctr/double,Supermercados,2003
+CV8,haven_labelled/vctrs_vctr/double,Templos religiosos,2003
+VA1,haven_labelled/vctrs_vctr/double,Pesonas de 18 años y más,2003
+VA2,character,Por qué considera que no debe ser obligatoria,2003
+VA3,haven_labelled/vctrs_vctr/double,Personas de 12 a 17 años,2003
+VA4,haven_labelled/vctrs_vctr/double,Personas de 5 a 12 años,2003
+VA5,haven_labelled/vctrs_vctr/double,Sabe sobre ley o normativa legal en Costa Rica que obligue a las personas a vacunarse en caso de una pandemia,2003
+VA6,haven_labelled/vctrs_vctr/double,Vacunación,2003
+VA7,character,Por qué no quiere vacunarse,2003
+VA7R,haven_labelled/vctrs_vctr/double,Por qué no quiere vacunarse,97
+AN1,haven_labelled/vctrs_vctr/double,Se sintió mareado(a) o aturdido(a) cuando leyó o escuchó noticias sobre el coronavirus,2003
+AN2,haven_labelled/vctrs_vctr/double,Tuvo problemas para dormir por pensar en el coronavirus,2003
+AN3,haven_labelled/vctrs_vctr/double,Se sintió paralizado(a) cuando pensó o se informó sobre el coronavirus,2003
+AN4,haven_labelled/vctrs_vctr/double,Perdió el interés en comer cuando pensó o se informó sobre el coronavirus,2003
+AN5,haven_labelled/vctrs_vctr/double,Sintió náuseas o problemas estomacales cuando pensó o se informó sobre el coronavirus,2003
+AN6,haven_labelled/vctrs_vctr/double,Ha oído hablar del trastorno de ansiedad,2003
+AN7,haven_labelled/vctrs_vctr/double,La persona que tiene ansiedad es débil,1393
+AN8,haven_labelled/vctrs_vctr/double,La ansiedad es un problema menor,1393
+AN9,haven_labelled/vctrs_vctr/double,La ansiedad es un invento,1393
+AN10,haven_labelled/vctrs_vctr/double,Las situaciones que generan ansiedad pueden evitarse,1393
+AN11,haven_labelled/vctrs_vctr/double,La ansiedad desaparece sin tratamiento,1393
+AN12,haven_labelled/vctrs_vctr/double,Son pocas las personas que sufren de ansiedad,1393
+EF1,haven_labelled/vctrs_vctr/double,Impacto del coronavirus en la situación económica de su hogar,2003
+EF2,haven_labelled/vctrs_vctr/double,Disminución del ingreso que reciben en su hogar por el coronavirus,1021
+EF3,haven_labelled/vctrs_vctr/double,Suspendido temporalmente del trabajo,2003
+EF4,haven_labelled/vctrs_vctr/double,Jornada laboral reducida,2003
+EF5,haven_labelled/vctrs_vctr/double,No tiene trabajo porque fue despedido,2003
+EF6,haven_labelled/vctrs_vctr/double,Cerró un negocio propio,2003
+EF7,haven_labelled/vctrs_vctr/double,Está haciendo teletrabajo,2003
+EF8,haven_labelled/vctrs_vctr/double,Está buscado nuevas formas de ganar dinero en lo que hace,2003
+EF9,haven_labelled/vctrs_vctr/double,Está trabajando en otro oficio para ganar dinero,2003
+EF10,haven_labelled/vctrs_vctr/double,Ingreso subjetivo,2003
+NF1,haven_labelled/vctrs_vctr/double,"Usted, o algún miembro de su hogar, ha sido estafado o han intentado estafarlo por medios digitales",2003
+NF2,haven_labelled/vctrs_vctr/double,La última vez que les sucedió ¿los estafaron o  intentaron estafarlos?,719
+NF3,haven_labelled/vctrs_vctr/double,Medio por el que fue/fueron contactado(s),718
+NF3AA,character,Especifique,2003
+NF4,haven_labelled/vctrs_vctr/double,Qué le pidieron que hiciera,708
+NF4A,character,Especifique,2003
+NF5,haven_labelled/vctrs_vctr/double,¿Qué le ofrecieron,718
+NF5A,character,Especifique,2003
+FA1,haven_labelled/vctrs_vctr/double,Piensa compartir con las personas que viven con Usted la próxima noche del 24 de diciembre,2003
+FA2,haven_labelled/vctrs_vctr/double,Piensa compartir esa noche con otros amigos o familiares,2003
+FA3,haven_labelled/vctrs_vctr/double,Piensa compartir con las personas que viven con Usted la próxima noche del 31 de diciembre,2003
+FA4,haven_labelled/vctrs_vctr/double,Piensa compartir esa noche con otros amigos o familiares,2003
+CS1,haven_labelled/vctrs_vctr/double,Sexo,2003
+CS2,numeric,Edad,2003
+CS3,haven_labelled/vctrs_vctr/double,Peso aproximado en kilos,2003
+CS4,haven_labelled/vctrs_vctr/double,Estatura aproximada en centímetros,2003
+CS5,haven_labelled/vctrs_vctr/double,Nivel educativo,2003
+CS6A,haven_labelled/vctrs_vctr/double,A qué se dedica,2003
+CS6B,character,Cúal otro tipo de trabajo,2003
+CS7,haven_labelled/vctrs_vctr/double,Es costarricense,2003
+CS8,haven_labelled/vctrs_vctr/double,Algún médico le ha dicho que padece alguna enfermedad crónica que sea un factor de riesgo para el COVID-19?,2003
+CS9,haven_labelled/vctrs_vctr/double,Es Usted una persona fumadora,2003
+CS10A,haven_labelled/vctrs_vctr/double,Practica alguna religión,2003
+CS10B,character,Cuál,2003
+CS10BR,haven_labelled/vctrs_vctr/double,Práctica religiosa específica,2003
+CS10BR2,haven_labelled/vctrs_vctr/double,Práctica religiosa resumida,2003
+CS10C,haven_labelled/vctrs_vctr/double,Tiene actualmente alguna limitación permanente o discapacidad,2003
+CS11A,haven_labelled/vctrs_vctr/double,Personas que forman su hogar,1949
+CS11B,numeric,Personas con 18 años y más,1949
+CS11C,numeric,Personas con menos de 18 años,1949
+CS12A,haven_labelled/vctrs_vctr/double,Provincia,2003
+CS12B,haven_labelled/vctrs_vctr/double,Cantón,2003
+CS12C,character,Distrito,2003
+CS13A,haven_labelled/vctrs_vctr/double,Permitiría llamarlo(a) si es necesario,2003
+CS15A,numeric,Día de la entrevista,2003
+CS15B,numeric,Mes de la entrevista,2003
+CS17,haven_labelled/vctrs_vctr/double,Código del entrevistador,2003
+edad3,haven_labelled/vctrs_vctr/double,1 2 3,2003
+educa3,haven_labelled/vctrs_vctr/double,1 2 3,2003
+factor,numeric,,2003
+p_contagio,numeric,Ha tenido covid,2002
+cs11r,haven_labelled/vctrs_vctr/double,1 2 3,1949
+contagiado,numeric,,2002
+tipo,numeric,,473
+resultado1,haven_labelled/vctrs_vctr/double,1 2 3,1937
+alguno1,numeric,,2003
+dentro,numeric,,1992
+fuera,numeric,,1990
+muerte,numeric,,2003
+tuvo,numeric,,2003
+QCL_1,numeric,Cluster Number of Case,1938
+riesgor,numeric,,1938
+QCL_2,numeric,Cluster Number of Case,1908
+gravedad,numeric,,1908
+id_anonimo,character,,2003

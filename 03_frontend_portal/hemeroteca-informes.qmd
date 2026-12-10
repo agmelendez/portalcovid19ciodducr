@@ -1,0 +1,231 @@
+---
+title: "Hemeroteca de Informes Técnicos y Publicaciones en PDF"
+subtitle: "543 informes, boletines, artículos, compilados y notas de divulgación propios del acervo curado CIOdD-UCR"
+toc: false
+---
+
+```{r setup-hem}
+library(jsonlite)
+library(dplyr)
+library(htmltools)
+
+pdfs <- fromJSON("data/hemeroteca_pdfs.json")
+by_ser <- pdfs %>% count(s, sort = TRUE)
+h <- function(x) htmlEscape(as.character(x), attribute = TRUE)
+```
+
+::: {.banner-historico}
+**Acceso directo local a documentos PDF:** Esta hemeroteca organiza los **`r nrow(pdfs)` documentos PDF propios** curados en `05_HEMEROTECA_Y_PUBLICACIONES/` (excluyendo bibliografía de terceros y archivos restringidos en cuarentena). Al navegar localmente, el botón **«Abrir PDF local»** abre el documento original directamente desde la carpeta `PortalWebCOVID_CR/` sin duplicar cientos de megabytes en el sitio compilado.
+:::
+
+## Colecciones destacadas de informes
+
+<div class="kpi-grid" role="region" aria-label="Resumen de colecciones de informes PDF">
+```{r kpi-hem, results='asis'}
+cards <- apply(by_ser, 1, function(r) {
+  sprintf('<div class="kpi-card"><div class="kpi-label">%s</div><div class="kpi-value">%s</div><div class="kpi-meta">Documentos PDF verificados</div></div>',
+          h(r[["s"]]), h(r[["n"]]))
+})
+cat('\n```{=html}\n', paste(cards, collapse = "\n"), '\n```\n', sep = "")
+```
+</div>
+
+## Informes y libros emblemáticos recomendados
+
+<div class="cards-grid">
+  <div class="portal-card">
+<div>
+<span class="badge-estado badge-archived">Serie UCR–MS–MIDEPLAN</span>
+<h3>Informes Conjuntos de Vulnerabilidad Sociosanitaria (1 al 16)</h3>
+<p>Serie oficial entregada al Ministerio de Salud y MIDEPLAN con conglomerados cantonales/distritales, corredores, tasa <i>R</i><sub>t</sub> y probabilidad de contención pública (2020–2021).</p>
+</div>
+<button type="button" class="btn-ucr-sec" data-quick-serie="Informes Conjuntos UCR–MS–MIDEPLAN">Filtrar serie UCR–MS (36 PDFs)</button>
+  </div>
+  <div class="portal-card">
+<div>
+<span class="badge-estado badge-vigente">Libros y Antologías</span>
+<h3>Compilados, Antología CIOdD-UCR y Lecciones Aprendidas</h3>
+<p>Incluye <em>Antología Práctica Profesional Estadística CIOdD-UCR 2021</em>, <em>Lo que la pandemia no se llevó: lecciones aprendidas</em> y <em>COVID-19 y desarrollo rural territorial</em>.</p>
+</div>
+<button type="button" class="btn-ucr-sec" data-quick-serie="Compilados, Libros y Antologías">Filtrar compilados (6 PDFs)</button>
+  </div>
+  <div class="portal-card">
+<div>
+<span class="badge-estado badge-kanon">Producción Académica</span>
+<h3>Artículos Científicos, Preprints y Ponencias</h3>
+<p>Estudios sobre modelado estadístico de los primeros tres meses, delimitación de olas, <i>R</i><sub>t</sub> distrital, uso de mascarilla y estimación de costos / AVPP.</p>
+</div>
+<button type="button" class="btn-ucr-sec" data-quick-serie="Artículos Científicos y Ponencias">Filtrar artículos (15 PDFs)</button>
+  </div>
+</div>
+
+## Buscador de informes en PDF
+
+<div class="buscador-controles" role="search" aria-label="Filtros de la hemeroteca de informes PDF">
+  <div>
+<label for="hem-q">Buscar por título o palabra clave</label>
+<input id="hem-q" type="search" placeholder="Ej.: Informe 15, Ola, Rt, mascarilla, corredores..." autocomplete="off">
+  </div>
+  <div>
+<label for="hem-serie">Serie documental</label>
+<select id="hem-serie">
+<option value="">Todas las series (`r nrow(pdfs)` PDFs)</option>
+</select>
+  </div>
+  <div>
+<label for="hem-anio">Año</label>
+<select id="hem-anio">
+<option value="">Todos los años</option>
+</select>
+  </div>
+</div>
+
+<div class="buscador-status-bar">
+  <p id="hem-status" role="status" aria-live="polite" class="buscador-status-text">Cargando hemeroteca...</p>
+  <button id="hem-clear" type="button" class="btn-ucr-sec">Limpiar filtros</button>
+</div>
+
+<div class="table-scroll" style="max-height: 540px;">
+  <table class="tabla-ucr" aria-describedby="hem-status">
+<thead>
+<tr>
+<th scope="col">Documento / Informe</th>
+<th scope="col">Serie</th>
+<th scope="col">Fecha</th>
+<th scope="col">Tamaño</th>
+<th scope="col">Acceso local</th>
+</tr>
+</thead>
+<tbody id="hem-tbody"></tbody>
+  </table>
+</div>
+
+<div style="margin-top:14px;">
+  <button id="hem-more" type="button" class="btn-ucr" style="display:none;">Mostrar 100 informes más</button>
+</div>
+
+```{r embed-hem-json, results='asis'}
+raw_j <- paste(readLines("data/hemeroteca_pdfs.json", warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+safe_j <- gsub("&", "\\u0026", gsub(">", "\\u003e", gsub("<", "\\u003c", raw_j, fixed = TRUE), fixed = TRUE), fixed = TRUE)
+cat('\n```{=html}\n<script id="hemeroteca-data" type="application/json">', safe_j, '</script>\n```\n', sep = "")
+```
+
+```{=html}
+<script>
+(function() {
+  "use strict";
+  const el = document.getElementById("hemeroteca-data");
+  if (!el) return;
+  const items = JSON.parse(el.textContent);
+
+  const qIn = document.getElementById("hem-q");
+  const sSer = document.getElementById("hem-serie");
+  const sYr = document.getElementById("hem-anio");
+  const tbody = document.getElementById("hem-tbody");
+  const st = document.getElementById("hem-status");
+  const btnMore = document.getElementById("hem-more");
+  const btnClr = document.getElementById("hem-clear");
+
+  function fill(sel, vals) {
+    vals.forEach(v => {
+      const o = document.createElement("option");
+      o.value = v; o.textContent = v;
+      sel.appendChild(o);
+    });
+  }
+  fill(sSer, [...new Set(items.map(x => x.s))].sort());
+  fill(sYr, [...new Set(items.map(x => x.y).filter(Boolean))].sort().reverse());
+
+  function localHref(rel) {
+    return "../../../" + String(rel).split("/").map(encodeURIComponent).join("/");
+  }
+
+  let filtered = items;
+  let limit = 100;
+
+  function render() {
+    tbody.textContent = "";
+    const frag = document.createDocumentFragment();
+    const slice = filtered.slice(0, limit);
+
+    for (const x of slice) {
+      const tr = document.createElement("tr");
+
+      const tdT = document.createElement("td");
+      const strong = document.createElement("strong");
+      strong.textContent = x.t;
+      tdT.appendChild(strong);
+      tr.appendChild(tdT);
+
+      const tdS = document.createElement("td");
+      const b = document.createElement("span");
+      b.className = "badge-estado badge-archived";
+      b.textContent = x.s;
+      tdS.appendChild(b);
+      tr.appendChild(tdS);
+
+      const tdD = document.createElement("td");
+      tdD.textContent = x.d;
+      tr.appendChild(tdD);
+
+      const tdM = document.createElement("td");
+      tdM.textContent = `${x.mb} MB`;
+      tr.appendChild(tdM);
+
+      const tdA = document.createElement("td");
+      const res = window.UCR_URLS
+        ? window.UCR_URLS.resolveAsset(x, "pdf")
+        : { href: localHref(x.rel), label: "Abrir PDF local", mode: "local" };
+      if (window.UCR_URLS) {
+        window.UCR_URLS.renderActionCell(tdA, res);
+      } else {
+        const a = document.createElement("a");
+        a.className = "btn-ucr-sec";
+        a.href = res.href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = res.label;
+        tdA.appendChild(a);
+      }
+      tr.appendChild(tdA);
+
+      frag.appendChild(tr);
+    }
+    tbody.appendChild(frag);
+    st.textContent = `Mostrando ${slice.length.toLocaleString("es-CR")} de ${filtered.length.toLocaleString("es-CR")} informes PDF (total curado: ${items.length.toLocaleString("es-CR")}).`;
+    btnMore.style.display = filtered.length > limit ? "inline-flex" : "none";
+  }
+
+  function apply() {
+    const q = (qIn.value || "").trim().toLowerCase();
+    const ser = sSer.value;
+    const yr = sYr.value;
+    filtered = items.filter(x => {
+      if (ser && x.s !== ser) return false;
+      if (yr && x.y !== yr) return false;
+      if (q && !(x.t + " " + x.s + " " + x.f).toLowerCase().includes(q)) return false;
+      return true;
+    });
+    limit = 100;
+    render();
+  }
+
+  qIn.addEventListener("input", apply);
+  sSer.addEventListener("change", apply);
+  sYr.addEventListener("change", apply);
+  btnMore.addEventListener("click", () => { limit += 100; render(); });
+  btnClr.addEventListener("click", () => { qIn.value = ""; sSer.value = ""; sYr.value = ""; apply(); });
+
+  document.querySelectorAll("[data-quick-serie]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      sSer.value = btn.getAttribute("data-quick-serie");
+      apply();
+      document.getElementById("hem-q").scrollIntoView();
+    });
+  });
+
+  render();
+  if (window.UCR_URLS) window.UCR_URLS.onReady(render);
+})();
+</script>
+```

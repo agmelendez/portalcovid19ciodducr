@@ -1,0 +1,319 @@
+---
+title: "Vigilancia Epidemiológica, Olas, Rt y Vacunación"
+subtitle: "Ejes 1 y 3 · Gráficos SVG interactivos locales (0 jQuery · 0 CDN · Paul Tol / Okabe-Ito) con tablas y descargas"
+---
+
+```{r setup-vig}
+library(readr)
+library(dplyr)
+library(jsonlite)
+library(htmltools)
+
+nac  <- read_csv("data/nacional_diario.csv", show_col_types = FALSE) %>% mutate(fecha = as.character(as.Date(fecha)))
+se   <- read_csv("data/semanal_covid19_cr.csv", show_col_types = FALSE) %>% filter(!is.na(fecha_inicio) & !is.na(casos_semanales)) %>% mutate(fecha_inicio = as.character(as.Date(fecha_inicio)))
+olas <- read_csv("data/resumen_olas.csv", show_col_types = FALSE) %>% mutate(fecha_inicio = as.character(as.Date(fecha_inicio)), fecha_fin = as.character(as.Date(fecha_fin)))
+rt   <- read_csv("data/rt_nacional_diario.csv", show_col_types = FALSE) %>% filter(!is.na(rt_media) & rt_media < 5) %>% mutate(fecha = as.character(as.Date(fecha)))
+vac  <- read_csv("data/vacunacion_semanal_total.csv", show_col_types = FALSE) %>% mutate(fecha_informe = as.character(as.Date(fecha_informe)))
+
+fmt_int <- function(x) ifelse(is.na(x), "—", format(round(as.numeric(x)), big.mark = ",", scientific = FALSE))
+h <- function(x) htmlEscape(as.character(x), attribute = TRUE)
+safe_json <- function(obj) {
+  s <- toJSON(obj, auto_unbox = TRUE, na = "null")
+  s <- gsub("<", "\\u003c", s, fixed = TRUE)
+  s <- gsub(">", "\\u003e", s, fixed = TRUE)
+  gsub("&", "\\u0026", s, fixed = TRUE)
+}
+```
+
+::: {.banner-alerta-corte}
+**Lectura responsable de las series:** Los gráficos 1, 3, 4 y 5 muestran series históricas verificadas (`archived`) previas al quiebre operativo del ciberataque a la CCSS. El **Gráfico 2** documenta la transición hacia la vigilancia por **Semana Epidemiológica (`post-apagón`, 2020–2024)** señalando explícitamente la línea de ruptura del **31 de mayo de 2022**.
+:::
+
+## 1. Casos diarios confirmados, promedio móvil de 7 días y olas pandémicas (2020–2022)
+
+::: {.panel-tabset}
+
+### Gráfico interactivo
+
+```{=html}
+<div id="chart-casos-olas"></div>
+```
+
+### Tabla de datos (Olas y hitos)
+
+```{r tab-casos-olas, results='asis'}
+rows <- apply(olas, 1, function(r) {
+  sprintf("<tr><td><strong>%s</strong></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>",
+          h(r[["ola"]]), h(r[["fecha_inicio"]]), h(r[["fecha_fin"]]), h(r[["duracion_dias"]]),
+          h(fmt_int(r[["casos_totales_ola"]])), h(fmt_int(r[["promedio_diario"]])), h(fmt_int(r[["pico_diario"]])))
+})
+cat('\n```{=html}\n<div class="table-scroll"><table class="tabla-ucr"><thead><tr>')
+cat('<th scope="col">Ola pandémica</th><th scope="col">Inicio</th><th scope="col">Fin</th><th scope="col">Duración (días)</th><th scope="col">Casos totales</th><th scope="col">Promedio diario</th><th scope="col">Pico diario</th>')
+cat('</tr></thead><tbody>', paste(rows, collapse = "\n"), '</tbody></table></div>\n```\n')
+```
+
+### Fuentes y metodología
+
+::: {.citacion-box}
+- **Fuente primaria original:** Ministerio de Salud de Costa Rica (reportes diarios oficiales, marzo 2020 – mayo 2022).
+- **Curación y delimitación de olas:** CIOdD-UCR, productos `producto01_serie_nacional_diaria` y `producto05_olas_pandemicas`.
+- **Estado:** <span class="badge-estado badge-archived">archived</span> (cerrada el 30 de mayo de 2022) · **Licencia:** CC BY 4.0.
+:::
+
+### Descargar CSV
+
+- [Descargar serie nacional diaria completa (`nacional_diario.csv`, 816 días, UTF-8)](data/nacional_diario.csv)
+- [Descargar tabla resumen de olas pandémicas (`resumen_olas.csv`)](data/resumen_olas.csv)
+
+:::
+
+## 2. Continuidad semanal y quiebre Post-Apagón CCSS (2020–2024)
+
+::: {.panel-tabset}
+
+### Gráfico interactivo
+
+```{=html}
+<div id="chart-semanal-apagon"></div>
+```
+
+### Tabla de datos (Resumen por año)
+
+```{r tab-semanal-anio, results='asis'}
+se_yr <- se %>%
+  mutate(anio = substr(fecha_inicio, 1, 4)) %>%
+  group_by(anio, periodo_serie) %>%
+  summarise(
+    semanas = n(),
+    casos_totales = sum(casos_semanales, na.rm = TRUE),
+    fallecidos_tot = sum(fallecidos_semana, na.rm = TRUE),
+    pico_semanal = max(casos_semanales, na.rm = TRUE),
+    .groups = "drop"
+  )
+rows <- apply(se_yr, 1, function(r) {
+  per <- ifelse(r[["periodo_serie"]] == "pre_apagon_ccss_semanal", "Pre-Apagón CCSS", "Post-Apagón CCSS")
+  sprintf("<tr><td><strong>%s</strong></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>",
+          h(r[["anio"]]), h(per), h(r[["semanas"]]),
+          h(fmt_int(r[["casos_totales"]])), h(fmt_int(r[["fallecidos_tot"]])), h(fmt_int(r[["pico_semanal"]])))
+})
+cat('\n```{=html}\n<div class="table-scroll"><table class="tabla-ucr"><thead><tr>')
+cat('<th scope="col">Año</th><th scope="col">Régimen de vigilancia</th><th scope="col">Semanas (SE)</th><th scope="col">Casos reportados</th><th scope="col">Fallecimientos</th><th scope="col">Pico semanal</th>')
+cat('</tr></thead><tbody>', paste(rows, collapse = "\n"), '</tbody></table></div>\n```\n')
+```
+
+### Fuentes y metodología
+
+::: {.citacion-box}
+- **Fuente primaria original:** Ministerio de Salud de Costa Rica y CCSS (boletines semanales epidemiológicos 2020–2024).
+- **Estandarización:** CIOdD-UCR (`producto04_serie_semanal_post_apagon`).
+- **Estado:** <span class="badge-estado badge-postapagon">post-apagón</span> (235 Semanas Epidemiológicas) · **Licencia:** CC BY 4.0.
+:::
+
+### Descargar CSV
+
+- [Descargar serie semanal completa 2020–2024 (`semanal_covid19_cr.csv`, 235 SE)](data/semanal_covid19_cr.csv)
+
+:::
+
+## 3. Tasa de Reproducción Efectiva (<i>R</i><sub>t</sub>) Nacional e Intervalo al 95%
+
+::: {.panel-tabset}
+
+### Gráfico interactivo
+
+```{=html}
+<div id="chart-rt"></div>
+```
+
+### Tabla de datos (Últimos 20 cortes diarios)
+
+```{r tab-rt, results='asis'}
+rt_tail <- tail(rt, 20)
+rows <- apply(rt_tail, 1, function(r) {
+  sprintf("<tr><td>%s</td><td><strong>%.2f</strong></td><td>%.2f</td><td>%.2f</td><td>%.2f</td></tr>",
+          h(r[["fecha"]]), as.numeric(r[["rt_media"]]), as.numeric(r[["rt_mediana"]]),
+          as.numeric(r[["rt_q025"]]), as.numeric(r[["rt_q975"]]))
+})
+cat('\n```{=html}\n<div class="table-scroll"><table class="tabla-ucr"><thead><tr>')
+cat('<th scope="col">Fecha</th><th scope="col">Rt medio</th><th scope="col">Rt mediana</th><th scope="col">IC 95% inf. (Q2.5%)</th><th scope="col">IC 95% sup. (Q97.5%)</th>')
+cat('</tr></thead><tbody>', paste(rows, collapse = "\n"), '</tbody></table></div>\n```\n')
+```
+
+### Fuentes y metodología
+
+::: {.citacion-box}
+- **Fuente primaria:** Casos diarios del Ministerio de Salud de Costa Rica.
+- **Modelo estadístico:** Estimación bayesiana con ventana móvil (`EpiEstim`, Cori et al., marco técnico OPS/OMS) calculada por el CIOdD-UCR (`producto06_tasa_reproduccion_rt`).
+- **Estado:** <span class="badge-estado badge-archived">archived</span> (809 días nacionales + 82 cantones + 133 SE hospitalarias) · **Licencia:** CC BY 4.0.
+:::
+
+### Descargar CSV
+
+- [Descargar <i>R</i><sub>t</sub> nacional diario (`rt_nacional_diario.csv`)](data/rt_nacional_diario.csv)
+- [Descargar <i>R</i><sub>t</sub> hospitalario semanal (`rt_hospitalario_semanal.csv`)](data/rt_hospitalario_semanal.csv)
+
+:::
+
+## 4. Avance de la vacunación COVID-19 (1ra a 4ta dosis) {#vacunacion}
+
+::: {.panel-tabset}
+
+### Gráfico interactivo
+
+```{=html}
+<div id="chart-vac"></div>
+```
+
+### Tabla de datos (Últimos 15 reportes)
+
+```{r tab-vac, results='asis'}
+v_tail <- tail(vac, 15)
+rows <- apply(v_tail, 1, function(r) {
+  sprintf("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td><strong>%s</strong></td></tr>",
+          h(r[["fecha_informe"]]),
+          h(fmt_int(r[["dosis_1_acum"]])), h(fmt_int(r[["dosis_2_acum"]])),
+          h(fmt_int(r[["dosis_3_acum"]])), h(fmt_int(r[["dosis_4_acum"]])),
+          h(fmt_int(r[["total_dosis_acum"]])))
+})
+cat('\n```{=html}\n<div class="table-scroll"><table class="tabla-ucr"><thead><tr>')
+cat('<th scope="col">Fecha informe</th><th scope="col">1ra dosis</th><th scope="col">2da dosis</th><th scope="col">3ra dosis</th><th scope="col">4ta dosis</th><th scope="col">Total acumulado</th>')
+cat('</tr></thead><tbody>', paste(rows, collapse = "\n"), '</tbody></table></div>\n```\n')
+```
+
+### Fuentes y metodología
+
+::: {.citacion-box}
+- **Fuente primaria original:** Caja Costarricense de Seguro Social (CCSS — informes semanales de vacunación COVID-19).
+- **Consolidación:** CIOdD-UCR (`producto07_vacunacion_covid`). Incluye desagregación 5–11 años y &ge;12 años.
+- **Estado:** <span class="badge-estado badge-archived">archived</span> (90 cortes semanales hasta septiembre 2022) · **Licencia:** CC BY 4.0.
+:::
+
+### Descargar CSV
+
+- [Descargar avance semanal total de vacunación (`vacunacion_semanal_total.csv`)](data/vacunacion_semanal_total.csv)
+
+:::
+
+## 5. Ocupación hospitalaria diaria: Salón vs. Cuidados Intensivos (UCI)
+
+::: {.panel-tabset}
+
+### Gráfico interactivo
+
+```{=html}
+<div id="chart-hosp"></div>
+```
+
+### Tabla de datos (Resumen anual Salón y UCI)
+
+```{r tab-hosp-anual, results='asis'}
+hosp_yr <- nac %>%
+  filter(!is.na(hospital_salon) | !is.na(hospital_uci)) %>%
+  mutate(anio = substr(fecha, 1, 4)) %>%
+  group_by(anio) %>%
+  summarise(
+    dias_reporte = n(),
+    prom_salon = round(mean(hospital_salon, na.rm = TRUE)),
+    pico_salon = max(hospital_salon, na.rm = TRUE),
+    prom_uci   = round(mean(hospital_uci, na.rm = TRUE)),
+    pico_uci   = max(hospital_uci, na.rm = TRUE),
+    .groups = "drop"
+  )
+rows <- apply(hosp_yr, 1, function(r) {
+  sprintf("<tr><td><strong>%s</strong></td><td>%s</td><td>%s</td><td><strong>%s</strong></td><td>%s</td><td><strong>%s</strong></td></tr>",
+          h(r[["anio"]]), h(r[["dias_reporte"]]),
+          h(fmt_int(r[["prom_salon"]])), h(fmt_int(r[["pico_salon"]])),
+          h(fmt_int(r[["prom_uci"]])), h(fmt_int(r[["pico_uci"]])))
+})
+cat('\n```{=html}\n<div class="table-scroll"><table class="tabla-ucr"><thead><tr>')
+cat('<th scope="col">Año</th><th scope="col">Días con registro</th><th scope="col">Promedio Salón</th><th scope="col">Pico Salón</th><th scope="col">Promedio UCI</th><th scope="col">Pico UCI</th>')
+cat('</tr></thead><tbody>', paste(rows, collapse = "\n"), '</tbody></table></div>\n```\n')
+```
+
+### Fuentes y metodología
+
+::: {.citacion-box}
+- **Fuente primaria original:** CCSS y Ministerio de Salud de Costa Rica (reporte diario de camas ocupadas en Salón y UCI).
+- **Producto:** `producto01_serie_nacional_diaria`. La hospitalización pediátrica del Hospital Nacional de Niños (HNN, 970 días) se encuentra en `producto04_serie_semanal_post_apagon`.
+:::
+
+### Descargar CSV
+
+- [Descargar serie nacional diaria con hospitalización (`nacional_diario.csv`)](data/nacional_diario.csv)
+
+:::
+
+```{r embed-vig-data, results='asis'}
+wave_fills <- c("rgba(0,68,136,0.06)", "rgba(0,114,178,0.09)", "rgba(179,71,0,0.08)",
+                "rgba(136,34,85,0.08)", "rgba(20,108,75,0.08)", "rgba(0,68,136,0.10)")
+bands_list <- lapply(seq_len(nrow(olas)), function(i) {
+  list(start = olas$fecha_inicio[i], end = olas$fecha_fin[i], label = olas$ola[i],
+       fill = wave_fills[((i - 1) %% length(wave_fills)) + 1])
+})
+hosp <- nac %>% filter(!is.na(hospitalizados) | !is.na(hospital_uci))
+
+payload <- list(
+  casos = list(
+    dates = nac$fecha,
+    yTitle = "Casos confirmados por día",
+    ariaLabel = "Casos diarios confirmados, promedio móvil de 7 días y seis olas pandémicas en Costa Rica",
+    bands = bands_list,
+    series = list(
+      list(name = "Casos nuevos diarios", type = "bar", color = "rgba(0, 114, 178, 0.35)", values = nac$casos_nuevos, decimals = 0),
+      list(name = "Promedio móvil 7 días", type = "line", color = "#004488", width = 2.6, values = nac$casos_nuevos_mm7, decimals = 1)
+    )
+  ),
+  semanal = list(
+    dates = se$fecha_inicio,
+    yTitle = "Casos confirmados por semana",
+    ariaLabel = "Serie semanal epidemiológica pre y post ciberataque a la CCSS 2020-2024",
+    vLine = list(date = "2022-05-31", color = "#9E3447", label = "Ciberataque CCSS (31 may 2022)"),
+    series = list(
+      list(name = "Pre-Apagón CCSS (2020–May 2022)", type = "line", color = "#004488", width = 2.6,
+           values = ifelse(se$periodo_serie == "pre_apagon_ccss_semanal", se$casos_semanales, NA_real_), decimals = 0),
+      list(name = "Post-Apagón CCSS (Jun 2022–Ago 2024)", type = "line", color = "#B34700", width = 2.6, dash = "6,4",
+           values = ifelse(se$periodo_serie == "post_apagon_ccss_semanal", se$casos_semanales, NA_real_), decimals = 0)
+    )
+  ),
+  rt = list(
+    dates = rt$fecha,
+    yTitle = "Número reproductivo efectivo (Rt)",
+    yMin = 0, yMax = 3.2, yDecimals = 2,
+    ariaLabel = "Tasa de reproducción efectiva Rt nacional con intervalo de credibilidad del 95%",
+    hLine = list(value = 1.0, color = "#B34700", label = "Umbral epidémico Rt = 1.0 (expansión arriba / contracción abajo)"),
+    ribbon = list(low = pmin(rt$rt_q025, 3.2), high = pmin(rt$rt_q975, 3.2), fill = "rgba(136, 34, 85, 0.18)"),
+    series = list(
+      list(name = "Rt medio nacional (EpiEstim)", type = "line", color = "#882255", width = 2.4, values = rt$rt_media, decimals = 2)
+    )
+  ),
+  vac = list(
+    dates = vac$fecha_informe,
+    yTitle = "Dosis acumuladas aplicadas",
+    ariaLabel = "Avance semanal acumulado de vacunación COVID-19 primera a cuarta dosis",
+    series = list(
+      list(name = "1ra dosis acumulada", type = "line", color = "#004488", width = 2.6, values = vac$dosis_1_acum, decimals = 0),
+      list(name = "2da dosis acumulada", type = "line", color = "#0072B2", width = 2.4, dash = "6,4", values = vac$dosis_2_acum, decimals = 0),
+      list(name = "3ra dosis (refuerzo)", type = "line", color = "#146C4B", width = 2.5, values = vac$dosis_3_acum, decimals = 0),
+      list(name = "4ta dosis", type = "line", color = "#882255", width = 2.3, dash = "3,3", values = vac$dosis_4_acum, decimals = 0)
+    )
+  ),
+  hosp = list(
+    dates = hosp$fecha,
+    yTitle = "Personas hospitalizadas por día",
+    ariaLabel = "Ocupación hospitalaria diaria en Salón y Cuidados Intensivos UCI",
+    series = list(
+      list(name = "Pacientes en Salón", type = "line", color = "#0072B2", width = 2.4, values = hosp$hospital_salon, decimals = 0),
+      list(name = "Pacientes en UCI", type = "line", color = "#B34700", width = 2.6, values = hosp$hospital_uci, decimals = 0)
+    )
+  )
+)
+
+cat('\n```{=html}\n<script id="vig-charts-data" type="application/json">', safe_json(payload), '</script>\n',
+    '<script src="assets/ucr-charts.js"></script>\n',
+    '<script>(function(){const d=JSON.parse(document.getElementById("vig-charts-data").textContent);',
+    'UCRCharts.renderTimeChart("chart-casos-olas",d.casos);',
+    'UCRCharts.renderTimeChart("chart-semanal-apagon",d.semanal);',
+    'UCRCharts.renderTimeChart("chart-rt",d.rt);',
+    'UCRCharts.renderTimeChart("chart-vac",d.vac);',
+    'UCRCharts.renderTimeChart("chart-hosp",d.hosp);})();</script>\n```\n', sep = "")
+```

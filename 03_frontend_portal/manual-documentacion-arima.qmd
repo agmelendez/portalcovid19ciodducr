@@ -1,0 +1,74 @@
+---
+title: "Documentación ARIMA"
+subtitle: "Series de Tiempo (ARIMA) · Manual técnico reproducible (Documentación ARIMA.Rmd · 5 bloques de código R)"
+toc: true
+execute:
+  eval: false
+---
+
+<div class="manual-breadcrumb">
+<a class="btn-ucr-sec" href="modelos-y-sistema-r.html">&larr; Volver a Sistema en R y Laboratorio de Modelos</a>
+<a class="btn-ucr" href="../../../02_CODIGO_Y_MODELOS/03_manuales_codigo_rmd_qmd/Documentación ARIMA.Rmd" data-repo-rel="02_CODIGO_Y_MODELOS/03_manuales_codigo_rmd_qmd/Documentación ARIMA.Rmd" data-asset-kind="code" target="_blank" rel="noopener noreferrer">Abrir archivo fuente original (Documentación ARIMA.Rmd)</a>
+</div>
+
+<div class="banner-historico">
+<strong>Manual histórico curado del CIOdD-UCR (GPL-3.0-only):</strong> Modelado estocástico ARIMA y verificación de convergencia sobre casos, Rt y UCI.<br>
+<strong>Autoría registrada:</strong> MSI. Agustín Gómez Meléndez, Dr. Guaner Rojas Rojas & María Jesús Mora Vásquez · <strong>Bloques de código:</strong> 5 · <strong>Nota técnica:</strong> Este documento se renderiza en HTML de solo lectura preservando íntegramente el código R original (con rutas personales locales sustituidas por <code>&lt;RUTA_LOCAL&gt;</code> en cumplimiento de la auditoría de ciberseguridad SEC-07).
+</div>
+
+El objetivo de este documento es explicar cada parte del código utilizado para ver si el modelo converge para poder utilizar series de tiempo. Se analizan los casos por día, el promedio móvil de casos cada 7 días, la tasa de reproducibilidad (Rt), internados en UCI por día, fallecimientos diarios y el promedio de 7 días.  
+
+## **1. Librerías y bases**
+
+Es necesario cargar algunas librerias con el fin de poder generar las funcionalidades del código. Estas liberías son necesarias para que las funciones que contiene cada una, se puedan utilizar en el código. A continuación se presenta el código para cargar todas las liberías utilizadas: 
+
+```r
+library(arimaUI)
+library(devtools)
+library(readxl)
+library(radiant)
+```
+
+
+Después de cargar las librerias es necesario cargar el archivo de excel que contiene los datos a utilizar. Para ello se utiliza el siguiente código: 
+
+```r
+excel_sheets("Olas.xlsx")
+```
+
+
+Además, se debe ajustar el archivo de excel para que cada variable a utilizar tome los valores correctos: 
+
+```r
+Datos <- read_excel("Olas.xlsx", sheet = "Datos")
+Series <- read_excel("Olas.xlsx", sheet = "Series")
+```
+
+
+Con el fin de hacer más fácil la programación, se renombran algunas de las columnas o variables de la siguiente forma:
+
+```r
+diarios <- Datos$CasosporDia
+acumulados <- Datos$CasosAcumulados
+dia <- Datos$Dia...1
+inter <-Datos$InternadosDiaPromedio
+```
+
+
+## **2. Análisis**
+
+Con la función Arima se brinda un interfaz para poder hacer una visualización del modelo de las series de tiempo. Entonces lo que hace es una descomposición a partir de los valores y muestra todos los componentes de un modelo de regresión en series de tiempo para poder si hay autocorrelación o no, y da algunos valores para poder identificar los modelos en función de los parametros (si se ajusta o no se ajusta a cada estimación). 
+
+```r
+arimaUI(Datos$CasosporDia)
+arimaUI(Datos$PromedioMovilCasos7días)
+arimaUI(Datos$Rt)
+arimaUI(Datos$UCIDia)
+arimaUI(Datos$FallecidosDiarios)
+arimaUI(Datos$Prome7DiasMenor)
+```
+
+
+## **NOTA ACLARATORIA**
+
+Hay algunas variables que no muestran todos los cálculos de la función Arimas por la particularidad de los datos. Sin embargo, es útil para ver si hay convergencia o no a la hora de utilizar los modelos de series de tiempo.

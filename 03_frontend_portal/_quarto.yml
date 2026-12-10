@@ -1,0 +1,94 @@
+project:
+  type: website
+  output-dir: _site
+  post-render:
+    - "python3 ../02_pipeline_etl_datos/07_postrender_wcag_higiene.py"
+  resources:
+    - "data/**"
+    - "assets/**"
+    - "_headers"
+    - "robots.txt"
+    - ".nojekyll"
+    - ".well-known/**"
+
+lang: es
+language:
+  title-block-published: "Última actualización"
+  toc-title-document: "Contenido de esta sección"
+  search-label: "Buscar en el portal"
+  search-no-results-text: "Sin resultados"
+
+website:
+  title: "MEGAREPOSITORIO COVID-19 Costa Rica · CIOdD-UCR"
+  site-url: "https://agmelendez.github.io/portalcovid19ciodducr"
+  favicon: "assets/identidad-ucr/favicon.png"
+  description: "Portal de Memoria Científica, Datos Abiertos y Vigilancia Retrospectiva de la Pandemia COVID-19 en Costa Rica (2020–2024). Centro de Investigación Observatorio del Desarrollo, Universidad de Costa Rica."
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    pinned: false
+    background: "#FFFFFF"
+    foreground: "#1A1A1A"
+    title: "COVID-19 CR"
+    left:
+      - text: "Inicio"
+        href: index.qmd
+      - text: "Red y Premios"
+        href: proyecto-historia.qmd
+      - text: "Vigilancia"
+        menu:
+          - text: "Vigilancia Epidemiológica, Olas, Rt y Vacunación"
+            href: vigilancia.qmd
+          - text: "Pediatría HNN, IRAG/ETIS, Movilidad y Sectoriales"
+            href: pediatria-hnn-y-respiratoria.qmd
+      - text: "SIG Territorial"
+        href: mapa-cantonal.qmd
+      - text: "Sistema R y Modelos"
+        href: modelos-y-sistema-r.qmd
+      - text: "Biblioteca"
+        menu:
+          - text: "Galería de Mapas e Infografías Históricas (206)"
+            href: galeria-mapas.qmd
+          - text: "Presentaciones y Recursos (PPTX / Rmd / PBIX)"
+            href: biblioteca-recursos.qmd
+          - text: "Hemeroteca de Informes PDF (543)"
+            href: hemeroteca-informes.qmd
+          - text: "Videoteca de Eventos y Congresos (46)"
+            href: videoteca-eventos.qmd
+          - text: "Catálogo Maestro DataCite (4,901)"
+            href: catalogo-buscador.qmd
+      - text: "Datos Abiertos"
+        menu:
+          - text: "Catálogo de 16 Productos de Datos (01–16)"
+            href: datos-abiertos.qmd
+          - text: "Explorador de 4 Encuestas y Tablas MINSA (k ≥ 5)"
+            href: encuestas-y-minsa.qmd
+      - text: "Glosario"
+        menu:
+          - text: "Glosario, Privacidad y Ciberseguridad"
+            href: glosario.qmd
+          - text: "Declaración de Accesibilidad (WCAG 2.2 AA)"
+            href: accesibilidad.qmd
+
+format:
+  html:
+    theme:
+      - styles/ucr-ciodd.scss
+    html-math-method: plain
+    toc: true
+    toc-depth: 3
+    toc-location: right
+    smooth-scroll: false
+    link-external-newwindow: true
+    include-in-header: includes/head-security.html
+    include-before-body: includes/header-ucr.html
+    include-after-body: includes/footer-ucr.html
+    anchor-sections: true
+    code-fold: false
+    page-layout: full
+
+execute:
+  echo: false
+  warning: false
+  message: false

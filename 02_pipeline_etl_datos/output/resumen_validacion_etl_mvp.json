@@ -1,0 +1,64 @@
+{
+  "generated_at": "2026-11-25T21:12:48-0600",
+  "corte_diario_inicio": "2020-03-06",
+  "corte_diario_fin": "2022-05-30",
+  "dias_monitoreo_diario": 816,
+  "casos_acumulados_corte_diario": 904934,
+  "fallecidos_corte_diario": 8525,
+  "pico_diario_casos": 7302,
+  "fecha_pico_casos": "2022-01-28",
+  "pico_hospital_uci": 545,
+  "fecha_pico_uci": "2021-05-25",
+  "total_dosis_vacuna": 11976209,
+  "semanas_serie_extendida": 235,
+  "cantones_mapeados": 82,
+  "distritos_mapeados": 487,
+  "all_tests_passed": true,
+  "tests": [
+    {
+      "test": "P01_filas_y_monotonia",
+      "passed": true,
+      "detail": "816 días (2020-03-06 a 2022-05-30), max acum=904934, max fall=8525"
+    },
+    {
+      "test": "P02_82_cantones",
+      "passed": true,
+      "detail": "83 cantones en corte 2022-05-30; 64749 filas diarias; suma acum=904934"
+    },
+    {
+      "test": "P03_distritos",
+      "passed": true,
+      "detail": "570 distritos en corte 2022-05-30; 406980 filas diarias"
+    },
+    {
+      "test": "P04_semanal_y_hnn",
+      "passed": true,
+      "detail": "SE=235 filas (2020-03-01..2024-08-30), HNN=970 filas"
+    },
+    {
+      "test": "P05_olas",
+      "passed": true,
+      "detail": "6 olas, 397 hitos de lineamientos"
+    },
+    {
+      "test": "P06_rt",
+      "passed": true,
+      "detail": "Rt nac=809 días, Rt cantonal=82 cantones (56744 filas), Rt hosp=133 SE"
+    },
+    {
+      "test": "P07_vacunacion",
+      "passed": true,
+      "detail": "90 cortes semanales (2020-12-02..2022-09-12), max total dosis=11,976,209"
+    },
+    {
+      "test": "P08_indices",
+      "passed": true,
+      "detail": "ISS cantonal=7046 filas (81 cortes), ISS distrital=39366 filas, RISK=570 distritos"
+    },
+    {
+      "test": "P15_geojson_82_487",
+      "passed": true,
+      "detail": "Cantones=82 (82/82 con COVID, 308 KB); Distritos=487 (487/487 con COVID, 962 KB)"
+    }
+  ]
+}

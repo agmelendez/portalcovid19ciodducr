@@ -1,0 +1,330 @@
+---
+title: "Sistema en R, Laboratorio de Modelos y Manuales Técnicos"
+subtitle: "Innovación científica costarricense (2020–2026) · Simuladores en vivo (SEAIHR, Richards, Rt) + 13 manuales Rmd en HTML + 456 activos de código"
+toc: false
+---
+
+```{r setup-mod}
+library(jsonlite)
+library(readr)
+library(dplyr)
+library(htmltools)
+
+mods <- fromJSON("data/ecosistema_modelos_codigo.json")
+mans <- fromJSON("data/manuales_rmd_indice.json")
+nac  <- read_csv("data/nacional_diario.csv", show_col_types = FALSE) %>% mutate(fecha = as.character(as.Date(fecha)))
+olas <- read_csv("data/resumen_olas.csv", show_col_types = FALSE) %>% mutate(fecha_inicio = as.character(as.Date(fecha_inicio)), fecha_fin = as.character(as.Date(fecha_fin)))
+rt   <- read_csv("data/rt_nacional_diario.csv", show_col_types = FALSE) %>% filter(!is.na(rt_media) & rt_media < 5)
+
+by_fam <- mods %>% count(fam, sort = TRUE)
+h <- function(x) htmlEscape(as.character(x), attribute = TRUE)
+safe_json <- function(obj) {
+  s <- toJSON(obj, auto_unbox = TRUE, na = "null")
+  s <- gsub("<", "\\u003c", s, fixed = TRUE)
+  s <- gsub(">", "\\u003e", s, fixed = TRUE)
+  gsub("&", "\\u0026", s, fixed = TRUE)
+}
+
+waves_payload <- lapply(seq_len(nrow(olas)), function(i) {
+  w <- olas[i, ]
+  sub <- nac %>% filter(fecha >= w$fecha_inicio & fecha <= w$fecha_fin) %>% arrange(fecha)
+  daily <- ifelse(is.na(sub$casos_nuevos) | sub$casos_nuevos < 0, 0, sub$casos_nuevos)
+  cum_w <- cumsum(daily)
+  list(
+    ola = as.character(w$ola),
+    fecha_inicio = as.character(w$fecha_inicio),
+    fecha_fin = as.character(w$fecha_fin),
+    total = round(sum(daily)),
+    dates = sub$fecha,
+    daily = round(daily),
+    cum = round(cum_w)
+  )
+})
+
+lab_payload <- list(
+  waves = waves_payload,
+  rt_hist = round(rt$rt_media, 3)
+)
+```
+
+::: {.banner-historico}
+**Enfoque híbrido de ciencia abierta (`GNU GPL-3.0-only`):** Esta sección combina un **Laboratorio Interactivo en vivo** (corre en tu navegador en tiempo real sin servidor externo para experimentar con los modelos **SEAIHR**, **Curva de Richards** sobre las 6 olas reales de Costa Rica y **Tasa de Reproducción <i>R</i><sub>t</sub>**), la **colección navegable en HTML de los 13 manuales técnicos `.Rmd`/`.qmd`** del CIOdD-UCR y el explorador completo de los **`r nrow(mods)` activos de código y visores Power BI**.
+:::
+
+## 1. Laboratorio Interactivo de Modelos (Ejecución en Vivo en el Navegador) {#laboratorio}
+
+<div id="ucr-lab-modelos">Cargando simuladores interactivos SEAIHR, Richards y Rt...</div>
+
+```{r embed-lab-json, results='asis'}
+cat('\n```{=html}\n<script id="lab-modelos-data" type="application/json">', safe_json(lab_payload), '</script>\n',
+    '<script src="assets/ucr-lab-modelos.js"></script>\n',
+    '<script>UCRLabModelos.initLab("lab-modelos-data","ucr-lab-modelos");</script>\n```\n', sep = "")
+```
+
+## 2. Manuales Técnicos Reproducibles en HTML (`r nrow(mans)` documentos `.Rmd` / `.qmd`) {#manuales-html}
+
+Cada manual original del acervo `02_CODIGO_Y_MODELOS/03_manuales_codigo_rmd_qmd/` fue curado, saneado (rutas personales anonimizadas) y compilado a **HTML navegable** con resaltado de sintaxis en R para consulta directa en celular, tableta o computadora, conservando el acceso al archivo fuente original.
+
+<div class="cards-grid">
+```{r render-manuales-cards, results='asis'}
+m_cards <- apply(mans, 1, function(r) {
+  sprintf(
+    '<div class="portal-card"><div><span class="badge-estado badge-archived">%s</span> <span class="badge-estado badge-licencia">%s bloques R · %s KB</span><h3>%s</h3><p>%s</p></div><a class="btn-ucr-sec" href="%s">Leer manual en HTML</a></div>',
+    h(r[["cat"]]), h(r[["chunks"]]), h(r[["kb"]]), h(r[["title"]]), h(r[["summary"]]), h(r[["html"]])
+  )
+})
+cat('\n```{=html}\n', paste(m_cards, collapse = "\n"), '\n```\n', sep = "")
+```
+</div>
+
+## 3. Evolución cronológica del sistema de monitoreo y modelado (2020–2026)
+
+<div class="table-scroll">
+<table class="tabla-ucr">
+<thead>
+<tr>
+<th scope="col">Etapa y fecha</th>
+<th scope="col">Salto metodológico e innovación</th>
+<th scope="col">Tecnologías y modelos clave</th>
+<th scope="col">Entregables emblemáticos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fase I · Mar–May 2020</strong><br><em>Arquitectura de respuesta rápida</em></td>
+<td>Creación del protocolo diario de validación de reportes del Ministerio de Salud (314 variables consolidadas en <code>COVID19CR.xlsx</code>), cálculo de tasas estandarizadas, primeras proyecciones polinomiales y <strong>curva logística generalizada de Richards</strong> (<code>covid_richard_fpred.R</code>).</td>
+<td>R base, <code>tidyverse</code>, modelos polinomiales (<code>covid_polinomial01_OdD.R</code>), NetLogo (<code>infections.nlogo</code>), Wolfram Mathematica y Power BI inicial.</td>
+<td>Reportes diarios UCR–OdD, modelo de los primeros 3 meses y análisis de impacto PYMES (MEIC).</td>
+</tr>
+<tr>
+<td><strong>Fase II · Jun–Dic 2020</strong><br><em>Vigilancia bayesiana y plataforma territorial MS–UCR</em></td>
+<td>Estimación bayesiana continua del número reproductivo efectivo <strong><i>R</i><sub>t</sub> nacional y para los 82 cantones</strong> (paquete <code>EpiEstim</code> / marco OPS-OMS), <strong>Índice de Vulnerabilidad Sociosanitaria (ISS)</strong> cantonal y distrital, análisis de <strong>conglomerados espaciales</strong>, <strong>corredores distritales</strong> y modelo de <strong>Probabilidad de Contención (P y Q)</strong>.</td>
+<td>R (<code>EpiEstim</code>, <code>sf</code>, autocorrelación espacial I de Moran), MATLAB (CIMPA-UCR: <code>fitVirusCV19.m</code>, <code>calcR0.m</code>), Power BI (<em>Visor 5.0</em> de 37 páginas) y SIG WGS84/CRTM05.</td>
+<td>Informes Conjuntos UCR–MS–MIDEPLAN (1–7), <code>Visor 5.0.pbix</code> y Plan Nacional de Capacitación MS–UCR.</td>
+</tr>
+<tr>
+<td><strong>Fase III · Ene–Dic 2021</strong><br><em>Ecosistema Shiny, SEAIHR y proyecciones hospitalarias</em></td>
+<td>Despliegue de la aplicación modular <strong>R/Shiny <em>Territorio Vivo</em></strong> (50 scripts estructurados UI/Server para SIR, <i>R</i><sub>0</sub>/<i>R</i><sub>t</sub> cantonal, semanal y mensual), implementación de <strong>modelos compartimentales SEAIHR</strong> (<code>appMod.R</code> y escenarios <code>SEAIHR_0..5</code>), <strong>modelos ARIMA</strong> (diarios, semanales y por edad) y animaciones tipo Gapminder / burbujas en R.</td>
+<td>R/Shiny (<code>Auto.R</code>, <code>bases.R</code>, módulos <code>*_server.R</code>), <code>deSolve</code> (SEAIHR), <code>forecast</code> (ARIMA), <code>gganimate</code>, Stata (<code>ECE</code>/<code>ENAHO</code> imputación censo) y Power BI (<em>Covid-19.pbix</em> de 52 páginas).</td>
+<td>Informes 8–16 UCR–MS, <em>Antología de Práctica Profesional CIOdD-UCR</em>, I Congreso (1 año) y proyecciones de camas UCI/Salón.</td>
+</tr>
+<tr>
+<td><strong>Fase IV · Ene–Nov 2022</strong><br><em>Documentación reproducible y resiliencia Post-Apagón CCSS</em></td>
+<td>Sistematización metodológica en <strong>13 manuales ejecutables R Markdown (<code>.Rmd</code>)</strong> (SEAIHR, ARIMA, Movilidad, Olas 1–5, <i>R</i><sub>t</sub> y GIFs). Tras el <strong>ciberataque a la CCSS (31 mayo 2022)</strong>, reconversión hacia vigilancia semanal continua (235 SE), hospitalización pediátrica HNN y cruces con ETIS/IRAS/IRAG.</td>
+<td>R Markdown (<code>Documentación SEAIHR.Rmd</code>, <code>ARIMA.Rmd</code>, <code>Modelados Olas1/2.Rmd</code>), SPSS/R para encuestas (Mascarillas y II Encuesta COVID-19).</td>
+<td>II Congreso (2 años), Preprint de Olas, <code>producto04_serie_semanal_post_apagon</code> y análisis 4ta/5ta ola.</td>
+</tr>
+<tr>
+<td><strong>Fase V · 2023–2024</strong><br><em>Analítica de redes sociales con DuckDB</em></td>
+<td>Incorporación de motores analíticos columnares modernos (<strong>R + DuckDB</strong>) para la ingesta y búsqueda de conversación pública en redes sociales sobre salud y pandemia (<code>etl_redes</code>).</td>
+<td>R + <strong>DuckDB</strong> (<code>create_server.R</code>, <code>facebook.R</code>, <code>twitter.R</code> saneados sin secretos).</td>
+<td>Base analítica de conversación digital e informes de cierre 2023–2024.</td>
+</tr>
+<tr>
+<td><strong>Fase VI · 2026</strong><br><em>Megarepositorio FAIR4RS y Laboratorio Estático Blindado</em></td>
+<td>Consolidación de un <strong>pipeline ETL reproducible</strong> (<code>01_etl_mvp</code>), anonimización auditable Ley 8968 (<i>k</i> &ge; 5), metadatos <code>DataCite 4.5</code>/<code>codemeta.json</code>, simuladores interactivos en vivo (SEAIHR/Richards/<i>R</i><sub>t</sub>) y 13 manuales `.Rmd` en HTML (8/8 PASS en ciberseguridad).</td>
+<td>R + Python + Quarto 1.8 + SVG ES2022 + Frictionless DataPackage + <code>GPL-3.0</code> / <code>CC BY 4.0</code>.</td>
+<td>MEGAREPOSITORIO COVID-19 Costa Rica (4,901 activos curados, 82 cantones y 487 distritos).</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+## 4. Arquitectura del sistema en R y familias de modelos
+
+<div class="kpi-grid" role="region" aria-label="Resumen de familias de modelos y código">
+```{r kpi-mod, results='asis'}
+cards <- apply(by_fam, 1, function(r) {
+  sprintf('<div class="kpi-card"><div class="kpi-label">%s</div><div class="kpi-value">%s</div><div class="kpi-meta">Scripts, notebooks o visores</div></div>',
+          h(r[["fam"]]), h(r[["n"]]))
+})
+cat('\n```{=html}\n', paste(cards, collapse = "\n"), '\n```\n', sep = "")
+```
+</div>
+
+### ¿Por qué el núcleo en R fue una novedad metodológica nacional?
+
+<div class="cards-grid">
+<div class="portal-card">
+<h3>1. Modularidad R/Shiny (Territorio Vivo)</h3>
+<p>Cincuenta módulos desacoplados (<code>bases.R</code>, <code>Auto.R</code>, <code>Variable_SIR_server.R</code>, <code>Rcero_canton/semana/mes_server.R</code>) permitieron recalcular diariamente las curvas cantonales y publicarlas en minutos tras cada comunicado del Ministerio de Salud.</p>
+</div>
+<div class="portal-card">
+<h3>2. Ensamble Multimodelo (SEAIHR + Richards + ARIMA + EpiEstim)</h3>
+<p>En lugar de depender de un único supuesto epidemiológico, el equipo contrastó simultáneamente modelos compartimentales (<strong>SEAIHR</strong> con 6 escenarios), curvas paramétricas (<strong>Richards</strong> y polinomiales), series estocásticas (<strong>ARIMA</strong>) y transmisión instantánea bayesiana (<strong>EpiEstim</strong>).</p>
+</div>
+<div class="portal-card">
+<h3>3. Puente Directo R → SIG → Power BI</h3>
+<p>R fungió como motor de validación, limpieza y modelado que alimentaba tanto la cartografía de 82 cantones / 487 distritos como los visores ejecutivos Power BI de hasta 52 páginas (<em>Covid-19.pbix</em>, <em>Visor 5.0.pbix</em> y <em>CoronavirusCostaRIca.pbix</em>).</p>
+</div>
+<div class="portal-card">
+<h3>4. Documentación Reproducible en R Markdown</h3>
+<p>Trece manuales técnicos (<code>Documentación SEAIHR.Rmd</code>, <code>ARIMA.Rmd</code>, <code>MOVILIDAD.Rmd</code>, <code>Modelados Olas1/2.Rmd</code>, <code>Gráficos Rt_Oladia.Rmd</code>) preservan las ecuaciones, supuestos y código ejecutable para futuras emergencias sanitarias.</p>
+</div>
+</div>
+
+## 5. Explorador interactivo del código fuente y visores (`r nrow(mods)` activos · GPL-3.0)
+
+<div class="buscador-controles" role="search" aria-label="Filtros del explorador de código y modelos">
+<div>
+<label for="mod-q">Buscar script, modelo o visor</label>
+<input id="mod-q" type="search" placeholder="Ej.: SEAIHR, ARIMA, EpiEstim, Richards, Shiny, DuckDB, Visor 5.0..." autocomplete="off">
+</div>
+<div>
+<label for="mod-fam">Familia / Lenguaje</label>
+<select id="mod-fam">
+<option value="">Todas las familias (`r nrow(mods)` archivos)</option>
+</select>
+</div>
+<div>
+<label for="mod-ext">Extensión</label>
+<select id="mod-ext">
+<option value="">Todas las extensiones</option>
+</select>
+</div>
+</div>
+
+<div class="buscador-status-bar">
+<p id="mod-status" role="status" aria-live="polite" class="buscador-status-text">Cargando catálogo de modelos...</p>
+<button id="mod-clear" type="button" class="btn-ucr-sec">Limpiar filtros</button>
+</div>
+
+<div class="table-scroll" style="max-height: 520px;">
+<table class="tabla-ucr" aria-describedby="mod-status">
+<thead>
+<tr>
+<th scope="col">Archivo / Modelo</th>
+<th scope="col">Familia metodológica</th>
+<th scope="col">Lenguaje</th>
+<th scope="col">Fecha</th>
+<th scope="col">Acceso local</th>
+</tr>
+</thead>
+<tbody id="mod-tbody"></tbody>
+</table>
+</div>
+
+<div style="margin-top:14px;">
+<button id="mod-more" type="button" class="btn-ucr" style="display:none;">Mostrar 100 archivos más</button>
+</div>
+
+```{r embed-mod-json, results='asis'}
+raw_m <- paste(readLines("data/ecosistema_modelos_codigo.json", warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+safe_m <- gsub("&", "\\u0026", gsub(">", "\\u003e", gsub("<", "\\u003c", raw_m, fixed = TRUE), fixed = TRUE), fixed = TRUE)
+cat('\n```{=html}\n<script id="modelos-data" type="application/json">', safe_m, '</script>\n```\n', sep = "")
+```
+
+```{=html}
+<script>
+(function() {
+  "use strict";
+  const el = document.getElementById("modelos-data");
+  if (!el) return;
+  const items = JSON.parse(el.textContent);
+
+  const qIn = document.getElementById("mod-q");
+  const sFam = document.getElementById("mod-fam");
+  const sExt = document.getElementById("mod-ext");
+  const tbody = document.getElementById("mod-tbody");
+  const st = document.getElementById("mod-status");
+  const btnMore = document.getElementById("mod-more");
+  const btnClr = document.getElementById("mod-clear");
+
+  function fill(sel, vals) {
+    vals.forEach(v => {
+      const o = document.createElement("option");
+      o.value = v; o.textContent = v;
+      sel.appendChild(o);
+    });
+  }
+  fill(sFam, [...new Set(items.map(x => x.fam))].sort());
+  fill(sExt, [...new Set(items.map(x => x.ext))].sort());
+
+  function localHref(rel) {
+    return "../../../" + String(rel).split("/").map(encodeURIComponent).join("/");
+  }
+
+  let filtered = items;
+  let limit = 100;
+
+  function render() {
+    tbody.textContent = "";
+    const frag = document.createDocumentFragment();
+    const slice = filtered.slice(0, limit);
+    for (const x of slice) {
+      const tr = document.createElement("tr");
+
+      const tdT = document.createElement("td");
+      const strong = document.createElement("strong");
+      strong.textContent = x.t;
+      tdT.appendChild(strong);
+      tdT.appendChild(document.createElement("br"));
+      const sp = document.createElement("span");
+      sp.style.cssText = "font-size:0.8rem;color:#4A4A4A;";
+      sp.textContent = x.f;
+      tdT.appendChild(sp);
+      tr.appendChild(tdT);
+
+      const tdF = document.createElement("td");
+      tdF.textContent = x.fam;
+      tr.appendChild(tdF);
+
+      const tdE = document.createElement("td");
+      const b = document.createElement("span");
+      b.className = x.ext === "R" || x.ext === "RMD" ? "badge-estado badge-archived" : (x.ext === "PBIX" ? "badge-estado badge-postapagon" : "badge-estado badge-licencia");
+      b.textContent = x.ext;
+      tdE.appendChild(b);
+      tr.appendChild(tdE);
+
+      const tdD = document.createElement("td");
+      tdD.textContent = x.d;
+      tr.appendChild(tdD);
+
+      const tdA = document.createElement("td");
+      const res = window.UCR_URLS
+        ? window.UCR_URLS.resolveAsset(x, "code")
+        : { href: localHref(x.rel), label: "Abrir archivo local", mode: "local" };
+      if (window.UCR_URLS) {
+        window.UCR_URLS.renderActionCell(tdA, res);
+      } else {
+        const a = document.createElement("a");
+        a.className = "btn-ucr-sec";
+        a.href = res.href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = res.label;
+        tdA.appendChild(a);
+      }
+      tr.appendChild(tdA);
+
+      frag.appendChild(tr);
+    }
+    tbody.appendChild(frag);
+    st.textContent = `Mostrando ${slice.length.toLocaleString("es-CR")} de ${filtered.length.toLocaleString("es-CR")} scripts, manuales y visores (total: ${items.length.toLocaleString("es-CR")}).`;
+    btnMore.style.display = filtered.length > limit ? "inline-flex" : "none";
+  }
+
+  function apply() {
+    const q = (qIn.value || "").trim().toLowerCase();
+    const fam = sFam.value;
+    const ext = sExt.value;
+    filtered = items.filter(x => {
+      if (fam && x.fam !== fam) return false;
+      if (ext && x.ext !== ext) return false;
+      if (q && !(x.t + " " + x.f + " " + x.fam + " " + x.cat).toLowerCase().includes(q)) return false;
+      return true;
+    });
+    limit = 100;
+    render();
+  }
+
+  qIn.addEventListener("input", apply);
+  sFam.addEventListener("change", apply);
+  sExt.addEventListener("change", apply);
+  btnMore.addEventListener("click", () => { limit += 100; render(); });
+  btnClr.addEventListener("click", () => { qIn.value = ""; sFam.value = ""; sExt.value = ""; apply(); });
+  render();
+  if (window.UCR_URLS) window.UCR_URLS.onReady(render);
+})();
+</script>
+```

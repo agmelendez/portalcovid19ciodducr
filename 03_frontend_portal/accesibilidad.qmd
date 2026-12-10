@@ -1,0 +1,127 @@
+---
+title: "Declaración de Accesibilidad Web"
+subtitle: "Compromiso con el Lineamiento CI-10-2025 de la Universidad de Costa Rica y el estándar WCAG 2.2 Nivel AA"
+---
+
+## Compromiso institucional
+
+El **Centro de Investigación Observatorio del Desarrollo (CIOdD)** de la **Universidad de Costa Rica (UCR)** se compromete a garantizar que el **MEGAREPOSITORIO COVID-19 Costa Rica** sea plenamente accesible para todas las personas, independientemente de sus capacidades visuales, auditivas, motoras o cognitivas, en cumplimiento de la **Ley N.º 7600 (Igualdad de Oportunidades para las Personas con Discapacidad)**, el **Lineamiento CI-10-2025 de la UCR** y las **Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2 Nivel AA** del W3C.
+
+## Medidas técnicas implementadas en este portal
+
+1. **Identidad visual oficial UCR (Manual ODI-UCR, 3.ª ed., 2019) con diseño plano y alto contraste:**
+   - Cintillo superior oficial en **Azul UCR (`#005da4`)** sin gradientes, firma oficial horizontal en una línea versión reverso (enlazada a `ucr.ac.cr`), identificador compuesto reglamentario **CIOdD** sin enlaces distractores y línea gris separadora de **4 px** (págs. 40, 50–53 y 117).
+   - Fondo de sitio gris claro uniforme (`#E6E6E6`), contenedores de contenido en blanco puro (`#FFFFFF`) con texto `#1A1A1A` (contraste **17.4:1 AAA**) y **pie de sitio oficial en gris oscuro `#323232`** (pág. 118) con firma promocional UCR en blanco y texto blanco (**12.8:1 AAA**).
+   - Familias tipográficas oficiales (`Trueno` / `Myriad Pro` con sustituto reglamentario `Arial`, págs. 24–25) sin sombras ni degradados.
+   - El **Celeste UCR (`#00c0f3`)** se emplea estrictamente como acento gráfico en filetes y líneas separadoras (nunca para texto pequeño sobre blanco, donde no alcanzaría el contraste mínimo 4.5:1 AA).
+2. **Navegación completa por teclado, lectores de pantalla y barra interactiva de accesibilidad:**
+   - **Barra Interactiva de Accesibilidad** disponible en la esquina inferior derecha de todas las páginas (operable con ratón, pantalla táctil o teclado mediante `Tab` / `Escape`, con persistencia local de preferencias): permite ajustar el **tamaño del texto (90%–135%)**, activar **Modo Alto Contraste (WCAG AAA)**, **Escala de Grises**, **Espaciado de Lectura Amplio (WCAG 1.4.12)**, **Subrayado permanente de enlaces**, **Guía de Lectura horizontal** y **Reducción manual de movimiento**.
+   - Enlaces visibles al enfocar **«Saltar al contenido principal»** y **«Abrir opciones de accesibilidad»** al inicio de cada página.
+   - Regiones semánticas HTML5 (`banner`, `navigation`, `main`, `contentinfo`), encabezados jerárquicos estrictos (`H1`–`H3`) y anuncios `aria-live="polite"` en buscadores, gráficos y visor SIG.
+   - Anillo de enfoque visible de alto contraste (`3px solid #005da4`) y áreas interactivas táctiles con tamaño mínimo de **44 × 44 px** (WCAG 2.5.8).
+   - Optimización responsiva integral para **teléfonos celulares, tabletas y computadoras de escritorio**, sin desbordamiento horizontal y con control táctil y por teclado (`←`/`→`, `Home`/`End`, `Enter`) en gráficos y mapa SIG.
+   - Respeto automático de la preferencia del sistema `prefers-reduced-motion`.
+3. **Visualización científica accesible para personas con daltonismo (CVD-safe):**
+   - Todas las gráficas de series temporales y mapas coropléticos utilizan paletas científicamente auditadas (**Paul Tol**, **Okabe-Ito** y **Viridis**), evitando pares rojo/verde sin diferenciación redundante y excluyendo tonos claros de bajo contraste sobre blanco.
+   - **Equivalencia tabular obligatoria:** Cada gráfico interactivo y mapa cantonal incluye una pestaña dedicada **«Tabla de datos»** en HTML semántico y descarga directa del archivo CSV/GeoJSON crudo.
+
+## Auditoría de contraste de la paleta del portal (verificación matemática WCAG 2.2)
+
+<div class="table-scroll">
+<table class="tabla-ucr">
+  <thead>
+<tr>
+<th scope="col">Uso en el portal</th>
+<th scope="col">Color primer plano</th>
+<th scope="col">Color de fondo</th>
+<th scope="col">Contraste verificado</th>
+<th scope="col">Estado WCAG 2.2</th>
+</tr>
+  </thead>
+  <tbody>
+<tr>
+<td>Cintillo superior OCI-UCR</td>
+<td><code>#FFFFFF</code></td>
+<td><code>#005da4</code></td>
+<td>6.77 : 1</td>
+<td><span class="badge-estado badge-vigente">APROBADO AA</span></td>
+</tr>
+<tr>
+<td>Texto principal y encabezados</td>
+<td><code>#1A1A1A</code> / <code>#004488</code></td>
+<td><code>#FFFFFF</code></td>
+<td>17.40 : 1 / 9.62 : 1</td>
+<td><span class="badge-estado badge-vigente">APROBADO AAA</span></td>
+</tr>
+<tr>
+<td>Texto secundario y metadatos</td>
+<td><code>#4A4A4A</code></td>
+<td><code>#FFFFFF</code></td>
+<td>8.86 : 1</td>
+<td><span class="badge-estado badge-vigente">APROBADO AAA</span></td>
+</tr>
+<tr>
+<td>Pie de sitio oficial ODI-UCR (pág. 118)</td>
+<td><code>#FFFFFF</code></td>
+<td><code>#323232</code></td>
+<td>12.82 : 1</td>
+<td><span class="badge-estado badge-vigente">APROBADO AAA</span></td>
+</tr>
+<tr>
+<td>Serie principal / Enlaces / Botones (Azul UCR)</td>
+<td><code>#005da4</code> / <code>#004488</code></td>
+<td><code>#FFFFFF</code></td>
+<td>6.77 : 1 / 9.62 : 1</td>
+<td><span class="badge-estado badge-vigente">APROBADO AA/AAA</span></td>
+</tr>
+<tr>
+<td>Alertas / Post-Apagón / Ruptura (Café 2 y 3 UCR)</td>
+<td><code>#7b3400</code> / <code>#670000</code></td>
+<td><code>#FFFFFF</code></td>
+<td>9.00 : 1 / 13.32 : 1</td>
+<td><span class="badge-estado badge-vigente">APROBADO AAA</span></td>
+</tr>
+<tr>
+<td>Vacunación / Estados vigentes (Verde 4 UCR)</td>
+<td><code>#008641</code></td>
+<td><code>#FFFFFF</code></td>
+<td>4.68 : 1</td>
+<td><span class="badge-estado badge-vigente">APROBADO AA</span></td>
+</tr>
+<tr>
+<td>Etiquetas de estado (<code>archived</code> / <code>post-apagon</code> / <code>vigente</code> / <code>k &ge; 5</code> / licencia)</td>
+<td><code>#004488</code> · <code>#7b3400</code> · <code>#006631</code> · <code>#5C1A4A</code> · <code>#262626</code></td>
+<td><code>#EAF5FC</code> · <code>#FFF4E8</code> · <code>#E8F6EE</code> · <code>#F4EFF7</code> · <code>#F2F2F2</code></td>
+<td>8.71 · 8.31 · 6.59 · 11.46 · 13.42 : 1</td>
+<td><span class="badge-estado badge-vigente">APROBADO AA/AAA</span></td>
+</tr>
+<tr>
+<td>Modo Alto Contraste (texto / énfasis)</td>
+<td><code>#FFFFFF</code> / <code>#FFD700</code></td>
+<td><code>#000000</code></td>
+<td>21.00 : 1 / 14.70 : 1</td>
+<td><span class="badge-estado badge-vigente">APROBADO AAA</span></td>
+</tr>
+  </tbody>
+</table>
+</div>
+
+## Validación Fase 4 (QA Integral, Teclado y Soporte Bilingüe ES/EN)
+
+- **Auditoría automatizada y manual (`06_auditoria_qa_wcag22_y_cifras.py`):** 0 errores críticos ni altos en todas las páginas compiladas (`31` páginas HTML: 15 módulos en español, 13 manuales técnicos `.Rmd`/`.qmd` con jerarquía de encabezados normalizada `H1 → H2 → H3` y 3 páginas ejecutivas nativas en inglés `lang="en"`).
+- **Trampa de foco modal y teclado:** La Barra Interactiva de Accesibilidad (`#ucr-a11y-panel`) y el visor ampliado de la galería (`<dialog id="gal-lightbox">`) implementan gestión completa de foco (`Tab` / `Shift+Tab`), cierre mediante `Escape` y retorno de foco al control disparador.
+- **Tamaños táctiles (WCAG 2.5.8):** Todos los controles interactivos (botones de navegación, selector bilingüe `ES/EN`, píldoras de Corredores Distritales, barra de accesibilidad y controles SIG) garantizan un mínimo de **44 × 44 px**.
+- **Soporte bilingüe ES/EN:** Selector `ES | EN` operable por teclado y lector de pantalla en la barra superior, con páginas nativas en inglés ([English Portal](en-index.html), [Open Data Catalog EN](en-open-data.html), [About, Privacy &amp; Accessibility EN](en-about.html)).
+
+## Limitaciones conocidas en documentos históricos (Archivo 2020–2022)
+
+Algunos documentos históricos heredados dentro de la hemeroteca (por ejemplo, PDFs escaneados de 2020, archivos `.pbix` de Power BI o grabaciones de prensa sin subtítulos previos) se conservan íntegros por fidelidad archivística. El equipo del CIOdD trabaja progresivamente en proveer resúmenes estructurados en HTML accesible y tablas CSV equivalentes para cada serie principal.
+
+## Canal de reporte y mejora continua
+
+Si encuentra alguna barrera de accesibilidad o requiere un conjunto de datos en un formato alternativo accesible, comuníquese con el equipo técnico del CIOdD-UCR:
+
+- **Unidad responsable:** Centro de Investigación Observatorio del Desarrollo (CIOdD), Universidad de Costa Rica.
+- **Sitio institucional:** [odd.ucr.ac.cr](https://odd.ucr.ac.cr/)
+- **Teléfono:** (506) 2511-2870
+- **Fecha de última revisión de accesibilidad:** PMV v1.4 Local — Auditoría Integral Fase 4 (3 de diciembre de 2026).

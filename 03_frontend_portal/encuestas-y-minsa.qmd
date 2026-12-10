@@ -1,0 +1,206 @@
+---
+title: "Encuestas Nacionales y Tablas MINSA (k ≥ 5)"
+subtitle: "Exploradores interactivos 100% locales bajo cumplimiento estricto de la Ley N.º 8968 de Costa Rica (0 PII · k-anonimato verificado)"
+toc: true
+---
+
+```{r setup-enc-minsa}
+library(jsonlite)
+library(readr)
+library(dplyr)
+library(htmltools)
+
+enc_raw <- paste(readLines("data/encuestas_resumen_interactivo.json", warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+enc_obj <- fromJSON(enc_raw, simplifyDataFrame = FALSE)
+
+pack_csv <- function(path) {
+  d <- read_csv(path, show_col_types = FALSE, col_types = cols(.default = col_character()))
+  list(cols = names(d), rows = unname(lapply(seq_len(nrow(d)), function(i) unname(as.list(d[i, ])))))
+}
+
+minsa_pack <- list(
+  factores         = pack_csv("data/minsa_k5_factores_riesgo.csv"),
+  vacunacion       = pack_csv("data/minsa_k5_vacunacion.csv"),
+  se_provincia     = pack_csv("data/minsa_k5_se_provincia.csv"),
+  trimestre_canton = pack_csv("data/minsa_k5_trimestre_canton.csv")
+)
+
+safe_json_str <- function(s) {
+  s <- gsub("<", "\\u003c", s, fixed = TRUE)
+  s <- gsub(">", "\\u003e", s, fixed = TRUE)
+  gsub("&", "\\u0026", s, fixed = TRUE)
+}
+
+tot_enc <- sum(vapply(enc_obj, function(x) as.integer(x$n_registros), integer(1)))
+tot_pregs <- sum(vapply(enc_obj, function(x) length(x$preguntas), integer(1)))
+tot_k5 <- sum(vapply(minsa_pack, function(x) length(x$rows), integer(1)))
+```
+
+::: {.banner-historico}
+**Resguardo ético y legal (Ley N.º 8968 de Protección de la Persona frente al Tratamiento de sus Datos Personales):** Todas las encuestas y tablas estadísticas exploradas en esta sección fueron depuradas y auditadas mediante `00_protocolo_anonimizacion_ley8968.R` y `05_etl_fase3_productos_09_14_y_16.R` (**0 teléfonos, 0 nombres, 0 cédulas**). Las celdas con frecuencias `1 <= n < 5` se suprimen explícitamente para impedir reidentificación indirecta.
+:::
+
+<div class="kpi-grid" role="region" aria-label="Resumen de encuestas y tablas k-anónimas">
+<div class="kpi-card">
+<div class="kpi-label">Encuestas nacionales anonimizadas</div>
+<div class="kpi-value">4 estudios</div>
+<div class="kpi-meta">`r format(tot_enc, big.mark = ",")` entrevistas y empresas · `r tot_pregs` preguntas interactivas</div>
+</div>
+<div class="kpi-card kpi-verde">
+<div class="kpi-label">Tablas MINSA con <i>k</i>-anonimato</div>
+<div class="kpi-value">4 tablas</div>
+<div class="kpi-meta">`r format(tot_k5, big.mark = ",")` celdas auditadas · 0 violaciones de <i>k</i> &ge; 5</div>
+</div>
+<div class="kpi-card kpi-purpura">
+<div class="kpi-label">Producto de datos asociado</div>
+<div class="kpi-value">Producto 13</div>
+<div class="kpi-meta">CSV UTF-8 + diccionarios completos · Licencia CC BY 4.0</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label">Cobertura temporal</div>
+<div class="kpi-value">2020–2022</div>
+<div class="kpi-meta">PYMES Abr 2020 · Actualidades 2021 · Mascarillas Jun 2022 · COVID-19 Oct 2022</div>
+</div>
+</div>
+
+## 1. Explorador interactivo de las 4 encuestas nacionales anonimizadas {#encuestas}
+
+Seleccione una de las cuatro encuestas nacionales del acervo **CIOdD-UCR / EEs-UCR / MEIC**, elija una pregunta clave del cuestionario y, opcionalmente, crúcela por sexo, grupo etario, nivel educativo, provincia o sector productivo.
+
+```{=html}
+<div class="buscador-controles f3-controls-3" role="search" aria-label="Controles del explorador de encuestas nacionales">
+  <div>
+    <label for="enc-select">1. Encuesta nacional (4 estudios)</label>
+    <select id="enc-select"></select>
+  </div>
+  <div>
+    <label for="enc-pregunta">2. Pregunta del cuestionario</label>
+    <select id="enc-pregunta"></select>
+  </div>
+  <div>
+    <label for="enc-cruce">3. Variable de cruce (desagregación)</label>
+    <select id="enc-cruce"></select>
+  </div>
+</div>
+```
+
+<div id="enc-meta" class="f3-meta-grid" aria-label="Ficha técnica de la encuesta seleccionada"></div>
+
+<p id="enc-status" role="status" aria-live="polite" class="buscador-status-text">Cargando resultados de encuestas...</p>
+
+::: {.panel-tabset}
+
+### Gráfico interactivo
+
+```{=html}
+<div id="enc-chart" class="f3-chart-card"></div>
+```
+
+### Tabla equivalente (Accesible)
+
+```{=html}
+<div class="table-scroll" style="max-height: 480px;">
+  <table class="tabla-ucr" aria-describedby="enc-status">
+    <thead id="enc-thead">
+      <tr><th scope="col">Categoría</th><th scope="col">Frecuencia</th><th scope="col">Porcentaje</th></tr>
+    </thead>
+    <tbody id="enc-tbody"></tbody>
+  </table>
+</div>
+```
+
+### Descarga de bases y diccionarios
+
+- Todos los microdatos anonimizados (`CSV UTF-8` + diccionarios de variables) se encuentran en `02_pipeline_etl_datos/output/producto13_encuestas_nacionales_covid_2022/`.
+- [Descargar resumen estructurado interactivo de las 4 encuestas (`encuestas_resumen_interactivo.json`)](data/encuestas_resumen_interactivo.json)
+
+:::
+
+<div id="enc-longcovid-box" class="f3-highlight-panel" hidden>
+  <h3>Módulo especial: Prevalencia de síntomas persistentes (COVID Prolongado · Oct 2022)</h3>
+  <p>Porcentaje de personas entrevistadas en la <strong>II Encuesta Nacional COVID-19 (N = 664)</strong> que reportaron haber experimentado cada síntoma persistente después de superar la infección aguda (solo síntomas con <i>n</i> &ge; 5).</p>
+  <div id="enc-longcovid-bars"></div>
+</div>
+
+---
+
+## 2. Explorador interactivo de tablas estadísticas MINSA (k ≥ 5) {#tablas-minsa-k5}
+
+Explore en tiempo real las cuatro tablas estadísticas derivadas de los registros del Ministerio de Salud con supresión verificada de celdas pequeñas (`1 <= n < 5`) para proteger la privacidad en todos los niveles territoriales y demográficos.
+
+```{=html}
+<div class="buscador-controles f3-controls-5" role="search" aria-label="Filtros del explorador de tablas MINSA k mayor o igual a 5">
+  <div>
+    <label for="k5-tabla">Tabla auditada (k &ge; 5)</label>
+    <select id="k5-tabla">
+      <option value="factores">Factores de riesgo por edad y sexo (55 celdas)</option>
+      <option value="vacunacion">Estado vacunal en casos 2021–2022 (73 celdas)</option>
+      <option value="se_provincia">Casos por SE, Provincia, Sexo y Edad (7,143 celdas)</option>
+      <option value="trimestre_canton">Casos por Trimestre, Cantón, Sexo y Edad (7,496 celdas)</option>
+    </select>
+  </div>
+  <div>
+    <label for="k5-anio">Año</label>
+    <select id="k5-anio"></select>
+  </div>
+  <div>
+    <label for="k5-geo">Provincia / Cantón</label>
+    <select id="k5-geo"></select>
+  </div>
+  <div>
+    <label for="k5-sexo">Sexo</label>
+    <select id="k5-sexo"></select>
+  </div>
+  <div>
+    <label for="k5-edad">Grupo etario</label>
+    <select id="k5-edad"></select>
+  </div>
+</div>
+```
+
+<div id="k5-kpis" class="kpi-grid" role="region" aria-label="Indicadores filtrados de la tabla MINSA"></div>
+
+<div class="buscador-status-bar">
+  <p id="k5-status" role="status" aria-live="polite" class="buscador-status-text">Cargando tabla MINSA...</p>
+  <a id="k5-dl" class="btn-ucr-sec" href="data/minsa_k5_factores_riesgo.csv" download>Descargar CSV completo</a>
+</div>
+
+::: {.panel-tabset}
+
+### Distribución visual (Casos visibles)
+
+```{=html}
+<div id="k5-bars" class="f3-chart-card"></div>
+```
+
+### Tabla explorable (Primeras 200 celdas)
+
+```{=html}
+<div class="table-scroll" style="max-height: 520px;">
+  <table class="tabla-ucr" aria-describedby="k5-status">
+    <thead id="k5-thead">
+      <tr><th scope="col">Dimensión</th><th scope="col">Casos visibles (k &ge; 5)</th></tr>
+    </thead>
+    <tbody id="k5-tbody"></tbody>
+  </table>
+</div>
+```
+
+### Metodología de anonimización
+
+::: {.citacion-box}
+- **Fuente primaria original:** Ministerio de Salud de Costa Rica (microdatos epidemiológicos procesados por CIOdD-UCR bajo resguardo institucional).
+- **Garantía técnica:** Supresión automática de toda celda con `1 <= n < 5` en casos, hospitalizaciones o fallecimientos (`*_suprimido_k5 = TRUE`). Los ceros reales (`n = 0`) se mantienen visibles porque no exponen registros individuales.
+- **Acta técnica completa:** `00_GOBERNANZA_Y_METADATOS/ACTA_TECNICA_ANONIMIZACION_LEY8968.md`.
+:::
+
+:::
+
+```{r embed-fase3-enc-minsa, results='asis'}
+minsa_json <- toJSON(minsa_pack, auto_unbox = TRUE, na = "null")
+cat('\n```{=html}\n',
+    '<script id="encuestas-f3-data" type="application/json">', safe_json_str(enc_raw), '</script>\n',
+    '<script id="minsa-k5-data" type="application/json">', safe_json_str(minsa_json), '</script>\n',
+    '<script src="assets/ucr-fase3-explorador.js"></script>\n',
+    '```\n', sep = "")
+```

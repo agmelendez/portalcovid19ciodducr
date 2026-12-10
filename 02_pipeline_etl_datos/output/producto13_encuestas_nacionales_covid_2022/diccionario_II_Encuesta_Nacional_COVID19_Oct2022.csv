@@ -1,0 +1,125 @@
+columna,tipo,etiqueta,valores_no_nulos
+id,numeric,id,664
+submitdate,POSIXct/POSIXt,submitdate,664
+lastpage,numeric,lastpage,664
+startlanguage,character,startlanguage,664
+startdate,POSIXct/POSIXt,startdate,664
+datestamp,POSIXct/POSIXt,datestamp,664
+A1,numeric,# Cuestionario:,664
+A3,haven_labelled/vctrs_vctr/character,¿Usted tiene 18 años o más?,664
+A4,haven_labelled/vctrs_vctr/character,"Si usted acepta participar en este estudio, se le solicitará responder un cuestionario acerca de sus actitudes en temas relacionados al Covid-19.  La participación en esta aplicación no conlleva riesgos directos para usted.  Con su participación en est",664
+M1,haven_labelled/vctrs_vctr/character,Actualmente. ¿Usted usa mascarilla?,664
+M2,haven_labelled/vctrs_vctr/character,¿Por qué no la usa?,73
+M2_other,character,[Otro] ¿Por qué no la usa?,664
+M2_Other_cod,character,[Otro] ¿Por qué no la usa?,664
+M3_SQ001,haven_labelled/vctrs_vctr/double,"[Centro de estudio (Escuela, Colegio, Universidad, etc.)] ¿En cuáles espacios utiliza usted la mascarilla",525
+M3_SQ002,haven_labelled/vctrs_vctr/double,[Iglesia] ¿En cuáles espacios utiliza usted la mascarilla,525
+M3_SQ003,haven_labelled/vctrs_vctr/double,[Transporte público] ¿En cuáles espacios utiliza usted la mascarilla,525
+M3_SQ004,haven_labelled/vctrs_vctr/double,[Lugar de trabajo] ¿En cuáles espacios utiliza usted la mascarilla,525
+M3_SQ005,haven_labelled/vctrs_vctr/double,"[Lugar de vacaciones (Hoteles, playas, parques nacionales, etc.)] ¿En cuáles espacios utiliza usted la mascarilla",525
+M3_SQ006,haven_labelled/vctrs_vctr/double,"[Espacios públicos ( Tiendas, restaurantes, etc.)] ¿En cuáles espacios utiliza usted la mascarilla",525
+M3_SQ007,haven_labelled/vctrs_vctr/double,[NS/NR] ¿En cuáles espacios utiliza usted la mascarilla,525
+M3_other,character,[Otro] ¿En cuáles espacios utiliza usted la mascarilla,664
+M3_other_cod,character,[Otro] ¿En cuáles espacios utiliza usted la mascarilla,146
+M4,haven_labelled/vctrs_vctr/character,"¿Está a favor del regreso del uso de la mascarilla, tanto en los centros educativos como en el transporte público?",664
+CN1,haven_labelled/vctrs_vctr/character,"Con respecto al COVID-19, ¿Usted se ha contagiado del virus?",664
+CN1_Num,haven_labelled/vctrs_vctr/double,"Con respecto al COVID-19, ¿Usted se ha contagiado del virus?",664
+CN2,haven_labelled/vctrs_vctr/character,¿Se ha contagiado más de una vez?,244
+CN2_Cod,numeric,¿Se ha contagiado más de una vez?,72
+CN3_SQ001,character,[Mes:] ¿En qué mes y año fue la última vez que se contagió?,664
+CN3_SQ001_mes,haven_labelled/vctrs_vctr/double,¿En qué mes fue la última vez que se contagió?,200
+CN3_SQ002,character,[Año:] ¿En qué mes y año fue la última vez que se contagió?,233
+CN4,haven_labelled/vctrs_vctr/character,¿Presentó síntomas?,244
+CN5,haven_labelled/vctrs_vctr/character,¿Fue diagnosticado por un examen o por nexo?,244
+CN6,haven_labelled/vctrs_vctr/character, ¿Le dieron una orden sanitaria?,244
+CN7,haven_labelled/vctrs_vctr/character,¿Alguna persona de su núcleo familiar se contagió por Covid-19?,664
+CN8,haven_labelled/vctrs_vctr/character,¿Usted tuvo que ser hospitalizado a causa del contagio del virus?,244
+CN9,numeric,¿Cuantos días estuvo hospitalizado?,424
+CN10,haven_labelled/vctrs_vctr/character,¿Estuvo internado en un salón o Unidad de Cuidados Intensivos?,244
+CN11,numeric,¿Cuantos días estuvo internado en la Unidad de Cuidados Intensivos?,420
+LC1,haven_labelled/vctrs_vctr/character,¿Ha tenido alguna afección persistente una vez superado el COVID-19?,244
+LC2_SQ001,haven_labelled/vctrs_vctr/double,[Cansancio o fatiga que interfiere con la vida diaria] ¿Ha sentido alguno de estos síntomas 12 meses después de haberse contagiado por Covid-19?,244
+LC2_SQ002,haven_labelled/vctrs_vctr/double,[Síntomas que se agravan al realizar un esfuerzo físico o mental] ¿Ha sentido alguno de estos síntomas 12 meses después de haberse contagiado por Covid-19?,244
+LC2_SQ003,haven_labelled/vctrs_vctr/double,[Fiebre] ¿Ha sentido alguno de estos síntomas 12 meses después de haberse contagiado por Covid-19?,244
+LC2_SQ004,haven_labelled/vctrs_vctr/double,[Dificultad para respirar o falta de aire] ¿Ha sentido alguno de estos síntomas 12 meses después de haberse contagiado por Covid-19?,244
+LC2_SQ005,haven_labelled/vctrs_vctr/double,[Tos] ¿Ha sentido alguno de estos síntomas 12 meses después de haberse contagiado por Covid-19?,244
+LC2_SQ006,haven_labelled/vctrs_vctr/double,[Dolor de pecho] ¿Ha sentido alguno de estos síntomas 12 meses después de haberse contagiado por Covid-19?,244
+LC2_SQ007,haven_labelled/vctrs_vctr/double,[Corazón que late rápido o muy fuerte (conocido como palpitaciones)] ¿Ha sentido alguno de estos síntomas 12 meses después de haberse contagiado por Covid-19?,244
+LC2_SQ008,haven_labelled/vctrs_vctr/double,[Dificultad para pensar o concentrarse ] ¿Ha sentido alguno de estos síntomas 12 meses después de haberse contagiado por Covid-19?,244
+LC2_SQ009,haven_labelled/vctrs_vctr/double,[Dolor de cabeza] ¿Ha sentido alguno de estos síntomas 12 meses después de haberse contagiado por Covid-19?,244
+LC2_SQ010,haven_labelled/vctrs_vctr/double,[Depresión o ansiedad] ¿Ha sentido alguno de estos síntomas 12 meses después de haberse contagiado por Covid-19?,244
+LC2_SQ011,haven_labelled/vctrs_vctr/double,[Mareos ] ¿Ha sentido alguno de estos síntomas 12 meses después de haberse contagiado por Covid-19?,244
+LC2_SQ012,haven_labelled/vctrs_vctr/double,[Dolor de cabeza] ¿Ha sentido alguno de estos síntomas 12 meses después de haberse contagiado por Covid-19?,244
+LC2_SQ013,haven_labelled/vctrs_vctr/double,[Problemas para dormir] ¿Ha sentido alguno de estos síntomas 12 meses después de haberse contagiado por Covid-19?,244
+LC2_SQ014,haven_labelled/vctrs_vctr/double,[Alteraciones del gusto o el olfato] ¿Ha sentido alguno de estos síntomas 12 meses después de haberse contagiado por Covid-19?,244
+LC2_SQ015,haven_labelled/vctrs_vctr/double,[Dolor muscular o en las articulaciones] ¿Ha sentido alguno de estos síntomas 12 meses después de haberse contagiado por Covid-19?,244
+LC2_SQ016,haven_labelled/vctrs_vctr/double,[Sarpullido] ¿Ha sentido alguno de estos síntomas 12 meses después de haberse contagiado por Covid-19?,244
+LC2_SQ017,haven_labelled/vctrs_vctr/double,[Disfunción eréctil] ¿Ha sentido alguno de estos síntomas 12 meses después de haberse contagiado por Covid-19?,244
+LC2_SQ018,haven_labelled/vctrs_vctr/double,[Cambios en los ciclos menstruales] ¿Ha sentido alguno de estos síntomas 12 meses después de haberse contagiado por Covid-19?,244
+LC2_SQ019,haven_labelled/vctrs_vctr/double,[Ninguna de las anteriores] ¿Ha sentido alguno de estos síntomas 12 meses después de haberse contagiado por Covid-19?,244
+LC2_SQ020,haven_labelled/vctrs_vctr/double,[NS/NR] ¿Ha sentido alguno de estos síntomas 12 meses después de haberse contagiado por Covid-19?,244
+SintomasCovidSuma,numeric,Indice de LongCovid,132
+IndiceLCovid19,numeric,LongCovid Index Syntoms,132
+LC2_other,character,[Otro] ¿Ha sentido alguno de estos síntomas 12 meses después de haberse contagiado por Covid-19?,664
+V1,haven_labelled/vctrs_vctr/character,"Sobre el tema de las vacunas contra COVID-19, ¿usted ya se vacunó?",664
+V2,haven_labelled/vctrs_vctr/character,¿Por qué no se ha vacunado?,41
+V3,haven_labelled/vctrs_vctr/character,¿Cuántas dosis de vacunas de COVID-19 tiene?,623
+V4,haven_labelled/vctrs_vctr/character,¿Se pondría la vacuna de refuerzo? (TERCERA O CUARTA DOSÍS),404
+V5,haven_labelled/vctrs_vctr/character,¿Dentro de cuántas semanas debe ponerse la dosis de refuerzo?,404
+V6_SQ001,haven_labelled/vctrs_vctr/double,[Si hay menores de entre 5 y 12 años ] En su familia inmediata hay menores de edad entre 5 a 12 años o menores de 5 años?,664
+V6_SQ002,haven_labelled/vctrs_vctr/double,[Si hay menores de 5 años ] En su familia inmediata hay menores de edad entre 5 a 12 años o menores de 5 años?,664
+V6_SQ003,haven_labelled/vctrs_vctr/double,[No hay menores de edad] En su familia inmediata hay menores de edad entre 5 a 12 años o menores de 5 años?,664
+V6A,haven_labelled/vctrs_vctr/character,Me podría indicar si los menores de edad entre 5 y 12 años se han vacunado contra la Covid-19,664
+V6A_comment_Cod,haven_labelled/vctrs_vctr/double,Me podría indicar si los menores de edad entre 5 y 12 años se han vacunado contra la Covid-19,164
+V6AB,haven_labelled/vctrs_vctr/character,¿Por qué no los ha vacunado?,14
+V6B,haven_labelled/vctrs_vctr/character,Me podría indicar si llevaría a vacunar a los menores de 5 años contra la Covid-19,135
+V6BB,haven_labelled/vctrs_vctr/character,¿Por qué no los vacunará?,28
+V7,haven_labelled/vctrs_vctr/character,¿Los niños menores de edad en su hogar cuentan con las vacunas contra otras enfermedades obligatorias según el Esquema Ampliado de Vacunas Obligatorias en Costa Rica (libro azul de los niños)? ,282
+V8,haven_labelled/vctrs_vctr/character,¿Por qué no cuentan con las vacunas?,664
+GB1,haven_labelled/vctrs_vctr/character,"¿Durante los últimos 12 meses, ha recibido consulta médica en la CCSS?",664
+GB2_SQ001,numeric,"[...el EBAIS?] ¿En los últimos 12 meses, cuantas consultas recibió en...",340
+GB2_SQ002,numeric,"[...la clínica?] ¿En los últimos 12 meses, cuantas consultas recibió en...",312
+GB2_SQ003,numeric,"[...el Hospital?] ¿En los últimos 12 meses, cuantas consultas recibió en...",326
+GB3_SQ001,haven_labelled/vctrs_vctr/double,"[Medicamentos] ¿Durante los últimos 12 meses, por parte de la CCSS, le realizarón o recibió...",361
+GB3_SQ002,haven_labelled/vctrs_vctr/double,"[Exámenes de Laboratorio] ¿Durante los últimos 12 meses, por parte de la CCSS, le realizarón o recibió...",361
+GB3_SQ003,haven_labelled/vctrs_vctr/double,"[Exámenes Radiológicos] ¿Durante los últimos 12 meses, por parte de la CCSS, le realizarón o recibió...",361
+GB3_SQ004,haven_labelled/vctrs_vctr/double,"[Tratamientos especializados] ¿Durante los últimos 12 meses, por parte de la CCSS, le realizarón o recibió...",361
+GB3_SQ005,haven_labelled/vctrs_vctr/double,"[No recibió medicamentos ni le realizaron exámenes] ¿Durante los últimos 12 meses, por parte de la CCSS, le realizarón o recibió...",361
+GB3_other,character,"[Otro] ¿Durante los últimos 12 meses, por parte de la CCSS, le realizarón o recibió...",664
+GB4,haven_labelled/vctrs_vctr/character,"¿Durante los últimos 12 meses, ha estado hospitalizado en la CCSS?",361
+GB5,numeric,¿Cuantas veces ha estado internado?,33
+GB6,numeric,"¿En este mismo período, por cuantos días estuvo internado?",33
+GB7,haven_labelled/vctrs_vctr/character,¿Durante los últimos 12 meses ha recibido atención en servicios médicos privados?,664
+GB8_SQ001,haven_labelled/vctrs_vctr/double,[Consultas medicina general] ¿En cuales servicios son sus gastos en atenciones privadas?,213
+GB8_SQ002,haven_labelled/vctrs_vctr/double,[Consultas medicina especializada] ¿En cuales servicios son sus gastos en atenciones privadas?,213
+GB8_SQ003,haven_labelled/vctrs_vctr/double,[Consultas en odontología] ¿En cuales servicios son sus gastos en atenciones privadas?,213
+GB8_SQ004,haven_labelled/vctrs_vctr/double,"[Terapias (Fisioterapia, nutrición, psicología, etc).] ¿En cuales servicios son sus gastos en atenciones privadas?",213
+GB8_SQ005,haven_labelled/vctrs_vctr/double,"[Exámenes (Laboratorio, imágenes médicas, pruebas de esfuerzo, etc.)] ¿En cuales servicios son sus gastos en atenciones privadas?",213
+GB8_SQ006,haven_labelled/vctrs_vctr/double,[Compra de medicinas] ¿En cuales servicios son sus gastos en atenciones privadas?,213
+GB8_other,character,[Otro] ¿En cuales servicios son sus gastos en atenciones privadas?,664
+GB9,haven_labelled/vctrs_vctr/character,¿Posee un servicio de atención rápida de salud privada? (ejemplo: Emergencias Médicas),664
+GB10,haven_labelled/vctrs_vctr/character,"¿Los gastos en atención privada son mensuales, anuales o ambas?",213
+GB11,haven_labelled/vctrs_vctr/character,¿Cuánto gasta al mes en servicios médicos privados fuera de la CCSS?,213
+GB12,numeric,¿Cuánto gasta al año en servicios médicos privados fuera de la CCSS?,84
+GB13,haven_labelled/vctrs_vctr/character,¿Usted cree que sus gastos en servicios de salud se han incrementado desde el inicio de la pandemia por Covid-19?,213
+GB14,haven_labelled/vctrs_vctr/character,¿Usted utiliza parte de su aguinaldo o salario escolar para pagar sus gastos en servicios de salud?,213
+CS1,haven_labelled/vctrs_vctr/character,Anote el sexo de la persona entrevistada:,664
+Sexo,haven_labelled/vctrs_vctr/double,Sexo de la persona entrevistada,664
+CS2,numeric,¿Cuál es su edad actual?,664
+EdadRecod,haven_labelled/vctrs_vctr/double,¿Cuál es su edad actual?,664
+EducaRecod,haven_labelled/vctrs_vctr/double,¿Cuál es su nivel educativo?,661
+CS3,haven_labelled/vctrs_vctr/character,¿Cuál es su nivel educativo?,664
+CS4,haven_labelled/vctrs_vctr/character,¿Cuál es su estado conyugal?(PUEDE LEER LAS OPCIONES),664
+CS5,haven_labelled/vctrs_vctr/character,¿Es Usted el principal sostén económico de la vivienda donde vive?,664
+CS5A,haven_labelled/vctrs_vctr/character,¿Cuál es el ingreso promedio mensual de su hogar?,664
+CS6,haven_labelled/vctrs_vctr/character,¿Cuál es su condición laboral? (PUEDE LEER OPCIONES),664
+CS6_other,character,[Otro] ¿Cuál es su condición laboral? (PUEDE LEER OPCIONES),664
+CS7,haven_labelled/vctrs_vctr/character,¿Usted diría que el ingreso total que su familia recibe mensualmente les alcanza o no les alcanza para vivir? (SONDEE LA MEJOR RESPUESTA),664
+CS8,haven_labelled/vctrs_vctr/character,¿Me podría indicar en qué provincia reside usted?,664
+CS9,haven_labelled/vctrs_vctr/character,"He tratado de anotar sus respuestas al pie de la letra, pero al revisarlas puede ser que me falte algún detalle, que surjan dudas o que la persona supervisora quiera verificar que realmente la(o) entrevisté.  ¿Usted me permitiría llamarlo(a) si es nece",664
+Factor,numeric,,664
+FAC1_1,numeric,REGR factor score   1 for analysis 1,244
+FAC2_1,numeric,REGR factor score   2 for analysis 1,244
+FAC3_1,numeric,REGR factor score   3 for analysis 1,244
+FAC4_1,numeric,REGR factor score   4 for analysis 1,244
+id_anonimo,character,,664

@@ -1,0 +1,96 @@
+---
+title: "Galería Histórica de Mapas, Corredores Distritales e Infografías"
+subtitle: "206 piezas cartográficas e infográficas curadas (2020–2022) · Línea de tiempo de los 12 cortes de Corredores Distritales · Visor local con lightbox accesible"
+toc: false
+---
+
+```{r setup-galeria}
+library(jsonlite)
+library(dplyr)
+library(htmltools)
+
+gal_raw <- paste(readLines("data/galeria_mapas_infografias.json", warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+gal_df  <- fromJSON(gal_raw)
+by_col  <- gal_df %>% count(col, sort = TRUE)
+h <- function(x) htmlEscape(as.character(x), attribute = TRUE)
+safe_json_str <- function(s) {
+  s <- gsub("<", "\\u003c", s, fixed = TRUE)
+  s <- gsub(">", "\\u003e", s, fixed = TRUE)
+  gsub("&", "\\u0026", s, fixed = TRUE)
+}
+```
+
+::: {.banner-historico}
+**Memoria cartográfica y visual de la pandemia (2020–2022):** Esta galería curada reúne los mapas históricos del **Índice de Riesgo de Contagio**, el **Índice Sociosanitario**, los **12 cortes cronológicos de Corredores Distritales prioritarios**, los mapas de **mortalidad, morbilidad y *Rt***, y las infografías divulgativas del CIOdD-UCR y el Congreso de 2 Años. Todas las imágenes se visualizan en local con visor ampliado operable por teclado (`Escape` para cerrar).
+:::
+
+## Colecciones curadas (`r nrow(gal_df)` piezas seleccionadas)
+
+<div class="kpi-grid" role="region" aria-label="Resumen de colecciones de la galería histórica">
+```{r kpi-gal, results='asis'}
+cards <- apply(by_col, 1, function(r) {
+  sprintf('<div class="kpi-card"><div class="kpi-label">%s</div><div class="kpi-value">%s</div><div class="kpi-meta">Mapas / infografías curadas</div></div>',
+          h(r[["col"]]), h(r[["n"]]))
+})
+cat('\n```{=html}\n', paste(cards, collapse = "\n"), '\n```\n', sep = "")
+```
+</div>
+
+## Línea de tiempo rápida: los 12 cortes de Corredores Distritales (Oct 2020 – Nov 2021)
+
+Seleccione cualquier fecha de corte para inspeccionar directamente los mapas y animaciones GIF de los 15, 20, 40 y 50 distritos prioritarios de transmisión en Costa Rica:
+
+```{=html}
+<div id="gal-corredores-pills" class="f3-pills-bar" role="group" aria-label="Selector cronológico de los 12 cortes de Corredores Distritales"></div>
+```
+
+## Buscador y galería interactiva
+
+<div class="buscador-controles f3-controls-3" role="search" aria-label="Filtros de la galería de mapas e infografías">
+<div>
+<label for="gal-q">Buscar por título, fecha o tema</label>
+<input id="gal-q" type="search" placeholder="Ej.: Riesgo, Corredor 15, Morbilidad, Mortalidad, Mayo 2022, Congreso..." autocomplete="off">
+</div>
+<div>
+<label for="gal-col">Colección curada</label>
+<select id="gal-col">
+<option value="">Todas las colecciones (`r nrow(gal_df)` piezas)</option>
+</select>
+</div>
+<div>
+<label for="gal-corte">Corte de Corredores Distritales</label>
+<select id="gal-corte">
+<option value="">Todos los cortes</option>
+</select>
+</div>
+</div>
+
+<div class="buscador-status-bar">
+  <p id="gal-status" role="status" aria-live="polite" class="buscador-status-text">Cargando galería...</p>
+  <button id="gal-clear" type="button" class="btn-ucr-sec">Mostrar todas las colecciones</button>
+</div>
+
+```{=html}
+<div id="gal-grid" class="f3-gal-grid" aria-live="polite"></div>
+
+<dialog id="gal-lightbox" class="f3-lightbox" aria-labelledby="gal-lb-title">
+  <div class="f3-lb-head">
+    <h3 id="gal-lb-title">Vista ampliada</h3>
+    <div class="f3-lb-controls">
+      <button id="gal-lb-prev" type="button" class="btn-ucr-sec">Anterior</button>
+      <button id="gal-lb-next" type="button" class="btn-ucr-sec">Siguiente</button>
+      <a id="gal-lb-open" class="btn-ucr-sec" href="#" target="_blank" rel="noopener">Abrir archivo</a>
+      <button id="gal-lb-close" type="button" class="btn-ucr">Cerrar (Esc)</button>
+    </div>
+  </div>
+  <div class="f3-lb-body">
+    <img id="gal-lb-img" src="" alt="">
+  </div>
+  <p id="gal-lb-meta" class="f3-lb-meta"></p>
+</dialog>
+```
+
+```{r embed-gal-data, results='asis'}
+cat('\n```{=html}\n<script id="galeria-f3-data" type="application/json">', safe_json_str(gal_raw), '</script>\n',
+    '<script src="assets/ucr-fase3-explorador.js"></script>\n```\n', sep = "")
+```

@@ -1,0 +1,39 @@
+GNU GENERAL PUBLIC LICENSE
+Version 3, 29 June 2007
+
+Copyright (C) 2026 Agustín Gómez Meléndez
+Afiliación institucional: Centro de Investigación Observatorio del Desarrollo (CIOdD),
+Universidad de Costa Rica (UCR).
+Alcance: Sistema MEGAREPOSITORIO COVID-19 Costa Rica, arquitectura reproducible,
+pipelines ETL, módulos interactivos y portal web estático Quarto (2026).
+
+Copyright (C) 2020-2024 Equipo Interdisciplinario del Proyecto UCR 748-C0-245
+(CIOdD-UCR y unidades académicas colaboradoras).
+Alcance: Scripts, cuadernos analíticos y modelos epidemiológicos históricos
+producidos en el marco del proyecto original (2020-2024).
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, version 3 of the License (GPL-3.0-only).
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details:
+https://www.gnu.org/licenses/gpl-3.0.html
+
+NOTA DE LICENCIAMIENTO DUAL Y AUTORÍA DIFERENCIADA:
+1. Sistema, arquitectura ETL y código del portal web Quarto (2026):
+   Autoría y Copyright exclusivos de Agustín Gómez Meléndez (CIOdD-UCR),
+   liberado como software libre bajo GNU General Public License v3.0 (GPL-3.0-only).
+2. Código fuente y modelos históricos del Proyecto UCR 748-C0-245 (2020-2024):
+   Autoría colectiva del equipo interdisciplinario del proyecto (R, Python, MATLAB,
+   Stata, SPSS), liberados bajo GNU General Public License v3.0 (GPL-3.0-only).
+3. Datos abiertos, productos CSV/GeoJSON, informes epidemiológicos, presentaciones,
+   mapas, encuestas anonimizadas y memoria audiovisual:
+   Uso libre bajo Creative Commons Attribution 4.0 International (CC BY 4.0).
+   Ver LICENSE-DATA-CC-BY-4.0.txt y CITATION.cff para el esquema de doble citación.
+
+RECONOCIMIENTO TECNOLÓGICO:
+Desarrollado con el apoyo de una licencia especial de Google Antigravity para
+ingeniería, curación científica y desarrollo del portal.

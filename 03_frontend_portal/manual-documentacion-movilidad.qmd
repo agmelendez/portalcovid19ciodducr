@@ -1,0 +1,95 @@
+---
+title: "Documentación Movilidad Google"
+subtitle: "Movilidad y Contención · Manual técnico reproducible (Documentación MOVILIDAD.Rmd · 9 bloques de código R)"
+toc: true
+execute:
+  eval: false
+---
+
+<div class="manual-breadcrumb">
+<a class="btn-ucr-sec" href="modelos-y-sistema-r.html">&larr; Volver a Sistema en R y Laboratorio de Modelos</a>
+<a class="btn-ucr" href="../../../02_CODIGO_Y_MODELOS/03_manuales_codigo_rmd_qmd/Documentación MOVILIDAD.Rmd" data-repo-rel="02_CODIGO_Y_MODELOS/03_manuales_codigo_rmd_qmd/Documentación MOVILIDAD.Rmd" data-asset-kind="code" target="_blank" rel="noopener noreferrer">Abrir archivo fuente original (Documentación MOVILIDAD.Rmd)</a>
+</div>
+
+<div class="banner-historico">
+<strong>Manual histórico curado del CIOdD-UCR (GPL-3.0-only):</strong> Procesamiento de indicadores de movilidad ciudadana y su relación con la transmisión.<br>
+<strong>Autoría registrada:</strong> MSI. Agustín Gómez Meléndez, Dr. Guaner Rojas Rojas & María Jesús Mora Vásquez · <strong>Bloques de código:</strong> 9 · <strong>Nota técnica:</strong> Este documento se renderiza en HTML de solo lectura preservando íntegramente el código R original (con rutas personales locales sustituidas por <code>&lt;RUTA_LOCAL&gt;</code> en cumplimiento de la auditoría de ciberseguridad SEC-07).
+</div>
+
+El objetivo de este documento es explicar el funcionamiento del código utilizado para crear un gráfico que permita visualizar la movilidad que ha existido en el país de acuerdo a la información analizada por google. Es necesario ingresar a este link **https://www.google.com/covid19/mobility/** y descargar el archivo *CSV Global*. Este archivo contiene la información de movilidad de acuerdo a los lugares visitados: Tiendas y ocio, Supermercados y farmacias, Parques, Estaciones de transporte, Lugares de trabajo y Zonas residenciales.   
+
+## **1. Librerías y bases**
+
+Es necesario cargar algunas librerias con el fin de poder generar las funcionalidades del código. Estas liberías son necesarias para que las funciones que contiene cada una, se puedan utilizar en el código. A continuación se presenta el código para cargar todas las liberías utilizadas:
+
+```r
+library(readr)
+library(dplyr)
+library(dplyr)
+library(EpiEstim)
+library(readxl)
+library(plotly)
+library(readxl)
+```
+
+
+Después de cargar las librerias es necesario cargar el archivo de excel que contiene los datos a utilizar. Para ello se utiliza el siguiente código:
+
+```r
+Global_Mobility_Report <- read_csv("Global_Mobility_Report.csv")
+```
+
+
+Además, con el objetivo de facilitar la programación más adelante se procede a renombrar la base y crear un filtro para utilizar unicamente los datos correspondientes a Costa Rica. Esto se hace de la siguiente forma:
+
+```r
+dat <- Global_Mobility_Report
+CR <- dplyr::filter(dat, country_region_code=="CR")
+```
+
+
+## **2. Análisis gráfico**
+
+
+Una vez filtrada la información se procede a realizar los gráficos con cada una de las variables de interés: Tiendas y ocio, Supermercados y farmacias, Parques, Estaciones de transporte, Lugares de trabajo y Zonas residenciales
+
+### **Tiendas y ocio**
+
+```r
+plot(CR$retail_and_recreation_percent_change_from_baseline,type="l",lwd="2",las=1)
+```
+
+
+### **Supermercados y farmacias**
+
+```r
+plot(CR$grocery_and_pharmacy_percent_change_from_baseline,type="l",lwd="2",las=1)
+```
+
+
+### **Parques**
+
+```r
+plot(CR$parks_percent_change_from_baseline,type="l",lwd="2",las=1)
+```
+
+
+### **Estaciones de transporte**
+
+```r
+plot(CR$transit_stations_percent_change_from_baseline,type="l",lwd="2",las=1)
+```
+
+
+### **Lugares de trabajo**
+
+```r
+plot(CR$workplaces_percent_change_from_baseline,type="l",lwd="2",las=1)
+```
+
+
+### **Zonas residenciales**
+
+```r
+plot(CR$residential_percent_change_from_baseline,type="l",lwd="2",las=1)
+```

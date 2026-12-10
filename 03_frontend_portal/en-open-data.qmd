@@ -1,0 +1,173 @@
+---
+title: "Open Data Products Catalog (Products 01–16)"
+subtitle: "Standardized reproducible datasets (Frictionless DataPackage · DataCite 4.5 · FAIR4RS) · CC BY 4.0 License"
+lang: en
+toc: true
+---
+
+```{r setup-en-datos}
+library(jsonlite)
+library(htmltools)
+
+dp <- fromJSON("data/datapackage.json", simplifyDataFrame = FALSE)
+dl_all <- fromJSON("data/productos_descargas.json", simplifyDataFrame = FALSE)
+h <- function(x) htmlEscape(as.character(x), attribute = TRUE)
+```
+
+::: {.banner-historico}
+**Reproducible Open Data Architecture (16/16 Products Verified):** All **16 numbered data products** are deterministically generated via open R ETL pipelines (`01_etl_mvp_productos_01_08_y_15.R` and `05_etl_fase3_productos_09_14_y_16.R`, licensed under **GNU GPL-3.0-only**), using UTF-8 encoding, standardized `snake_case` columns, automated integrity tests, CSV formula-injection sanitization, and **Frictionless DataPackage + DataCite 4.5** metadata. Data products are released under **CC BY 4.0 International**.
+:::
+
+<div class="manual-breadcrumb">
+  <a class="btn-ucr-sec" href="en-index.html">&larr; Back to English Portal</a>
+  <a class="btn-ucr-sec" href="datos-abiertos.html">Ver versión en Español (ES)</a>
+  <a class="btn-ucr" href="data/datapackage.json" download>Download Frictionless datapackage.json</a>
+</div>
+
+## 1. Complete 16 Open Data Products (`producto01`–`producto16`)
+
+```{r render-productos-en, results='asis'}
+badge_cls <- function(st) {
+  if (st == "post-apagon") return("badge-postapagon")
+  if (st == "vigente") return("badge-vigente")
+  "badge-archived"
+}
+
+dl_map <- list(
+  producto01_serie_nacional_diaria                   = "data/nacional_diario.csv",
+  producto02_serie_cantonal_diaria                   = "data/cantonal_resumen_ultimo_corte.csv",
+  producto03_serie_distrital_diaria                  = "data/distrital_resumen_ultimo_corte.csv",
+  producto04_serie_semanal_post_apagon               = "data/semanal_covid19_cr.csv",
+  producto05_olas_pandemicas                         = "data/resumen_olas.csv",
+  producto06_tasa_reproduccion_rt                    = "data/rt_nacional_diario.csv",
+  producto07_vacunacion_covid                        = "data/vacunacion_semanal_total.csv",
+  producto08_indice_riesgo_sociosanitario            = "data/factores_riesgo_territorial_distrital.csv",
+  producto09_vigilancia_respiratoria_irag_etis       = "data/irag_semanal_nacional_2018_2020.csv",
+  producto10_medidas_sanitarias_movilidad_escenarios = "data/movilidad_diaria_google_2021.csv",
+  producto11_cortes_diarios_minsa_auditoria          = "data/resumen_cobertura_cortes_minsa.csv",
+  producto12_clima_imn_y_educacion_mep               = "data/clima_imn_resumen_estaciones.csv",
+  producto13_encuestas_nacionales_covid_2022         = "data/encuestas_resumen_interactivo.json",
+  producto14_impacto_economico_meic_y_avpp           = "data/avpp_cantonal_2020_2021.csv",
+  producto15_cartografia_wgs84                       = "data/cantones_covid_resumen.geojson",
+  producto16_opinion_publica_redes_agregado          = "data/redes_resumen_consolidado.csv"
+)
+
+en_titles <- list(
+  producto01_serie_nacional_diaria                   = "Product 01 · National Daily Epidemiological Series (2020–2022)",
+  producto02_serie_cantonal_diaria                   = "Product 02 · Cantonal Daily Series (82 Cantons)",
+  producto03_serie_distrital_diaria                  = "Product 03 · District Daily Series (487 Districts)",
+  producto04_serie_semanal_post_apagon               = "Product 04 · Post-Cyberattack Weekly Series & Pediatric HNN (2020–2024)",
+  producto05_olas_pandemicas                         = "Product 05 · Six Pandemic Waves & Public Health Milestones",
+  producto06_tasa_reproduccion_rt                    = "Product 06 · Effective Reproduction Number Rt (National, Cantonal & Hospital)",
+  producto07_vacunacion_covid                        = "Product 07 · COVID-19 Vaccination Progress (1st–4th Doses)",
+  producto08_indice_riesgo_sociosanitario            = "Product 08 · Socio-Sanitary Index (ISS) & District RISK Factors",
+  producto09_vigilancia_respiratoria_irag_etis       = "Product 09 · SARI / ILI / ARI Respiratory Surveillance (2018–2020)",
+  producto10_medidas_sanitarias_movilidad_escenarios = "Product 10 · Sanitary Measures, Mobility (Google/FB) & Counterfactuals",
+  producto11_cortes_diarios_minsa_auditoria          = "Product 11 · Audit Index of 686 Historical MINSA Daily Workbooks",
+  producto12_clima_imn_y_educacion_mep               = "Product 12 · IMN Meteorological Stations (28) & MEP School Surveillance (27 DREs)",
+  producto13_encuestas_nacionales_covid_2022         = "Product 13 · 4 Anonymized National Surveys (5,883 Records · Long COVID)",
+  producto14_impacto_economico_meic_y_avpp           = "Product 14 · Years of Potential Life Lost (YPLL) & MEIC/CIIU Economic Impact",
+  producto15_cartografia_wgs84                       = "Product 15 · Official WGS84 Vector Cartography (82 Cantons & 487 Districts)",
+  producto16_opinion_publica_redes_agregado          = "Product 16 · Non-Nominal Aggregated Social Media Public Opinion (0 PII)"
+)
+
+cards <- vapply(dp$resources, function(res) {
+  nm <- res$name
+  st <- res$estado_serie
+  dl <- dl_map[[nm]]
+  if (is.null(dl)) dl <- "#"
+  en_t <- en_titles[[nm]]
+  if (is.null(en_t)) en_t <- res$title
+  files_txt <- paste(unlist(res$files), collapse = ", ")
+  prod_files <- dl_all[[nm]]
+  extra_html <- ""
+  if (!is.null(prod_files) && length(prod_files) > 1) {
+    li_items <- vapply(prod_files, function(pf) {
+      sprintf('<li><a href="%s" download>%s</a> <span style="color:#4A4A4A;font-size:0.82rem;">(%s · %s KB)</span></li>',
+              h(pf$href), h(pf$file), h(pf$ext), h(pf$kb))
+    }, character(1))
+    extra_html <- sprintf(
+      '<details style="margin-top:0.65rem;"><summary style="cursor:pointer;font-weight:700;color:#004488;font-size:0.88rem;">All downloadable files (%d)</summary><ul style="margin:0.45rem 0 0 1.1rem;padding:0;font-size:0.84rem;">%s</ul></details>',
+      length(prod_files), paste(li_items, collapse = "")
+    )
+  }
+  sprintf(
+    '<div class="portal-card"><div><span class="badge-estado %s">%s</span> <span class="badge-estado badge-licencia">%s</span> <span class="badge-estado badge-licencia">%s KB</span><h3>%s</h3><p><strong>Package ID:</strong> <code>%s</code><br><strong>Temporal coverage:</strong> %s<br><strong>Repository files:</strong> <code>%s</code></p></div><div><a class="btn-ucr-sec" href="%s" download>Download primary file (%s)</a>%s</div></div>',
+    h(badge_cls(st)), h(st), h(res$license), h(res$size_kb), h(en_t), h(nm), h(res$cobertura_temporal),
+    h(files_txt), h(dl), h(toupper(res$format)), extra_html
+  )
+}, character(1))
+
+cat("\n```{=html}\n<div class=\"cards-grid\">\n", paste(cards, collapse = "\n"), "\n</div>\n```\n", sep = "")
+```
+
+## 2. Privacy-Preserving MINSA Tables (k ≥ 5) & Anonymized Surveys
+
+All tables below passed automated disclosure-control verification (`00_protocolo_anonimizacion_ley8968.R`) under Costa Rica's **Personal Data Protection Law No. 8968** (`0` direct identifiers, `0` violations of *k*-anonymity with *k* ≥ 5):
+
+<div class="table-scroll">
+<table class="tabla-ucr">
+  <thead>
+<tr>
+<th scope="col">Audited dataset</th>
+<th scope="col">Privacy guarantee</th>
+<th scope="col">Size</th>
+<th scope="col">Direct access</th>
+</tr>
+  </thead>
+  <tbody>
+<tr>
+<td><strong>MINSA Cases by Epidemiological Week, Province, Sex &amp; Age Group</strong></td>
+<td><span class="badge-estado badge-kanon">k &ge; 5 verified (0 violations)</span></td>
+<td>7,143 cells</td>
+<td><a href="data/minsa_k5_se_provincia.csv" download>Download CSV</a> · <a href="encuestas-y-minsa.html#tablas-minsa-k5">Explore</a></td>
+</tr>
+<tr>
+<td><strong>MINSA Cases by Quarter, Canton, Sex &amp; Age Group</strong></td>
+<td><span class="badge-estado badge-kanon">k &ge; 5 verified (0 violations)</span></td>
+<td>7,496 cells</td>
+<td><a href="data/minsa_k5_trimestre_canton.csv" download>Download CSV</a> · <a href="encuestas-y-minsa.html#tablas-minsa-k5">Explore</a></td>
+</tr>
+<tr>
+<td><strong>MINSA Risk Factors by Age Group &amp; Sex</strong></td>
+<td><span class="badge-estado badge-kanon">k &ge; 5 verified (0 violations)</span></td>
+<td>55 cells</td>
+<td><a href="data/minsa_k5_factores_riesgo.csv" download>Download CSV</a> · <a href="encuestas-y-minsa.html#tablas-minsa-k5">Explore</a></td>
+</tr>
+<tr>
+<td><strong>MINSA Vaccination Status in Confirmed Cases (2021–2022)</strong></td>
+<td><span class="badge-estado badge-kanon">k &ge; 5 verified (0 violations)</span></td>
+<td>73 cells</td>
+<td><a href="data/minsa_k5_vacunacion.csv" download>Download CSV</a> · <a href="encuestas-y-minsa.html#tablas-minsa-k5">Explore</a></td>
+</tr>
+<tr>
+<td><strong>4 Anonymized National Surveys (Actualidades 2021, II COVID-19 Oct 2022 + Long COVID, Masks Jun 2022, MEIC SMEs Apr 2020)</strong></td>
+<td><span class="badge-estado badge-vigente">0 PII verified (40 variables)</span></td>
+<td>5,883 records</td>
+<td><a href="data/encuestas_resumen_interactivo.json" download>Download JSON</a> · <a href="encuestas-y-minsa.html#encuestas">Explore</a></td>
+</tr>
+  </tbody>
+</table>
+</div>
+
+## 3. Recommended Academic Citations (Dual Scheme · FAIR4RS)
+
+<div class="citacion-box">
+<p><strong>Citation 1 — MEGAREPOSITORY System, Reproducible Pipeline &amp; Web Portal (2026 · Sole Authorship):</strong><br>
+Gómez Meléndez, A. (2026). <em>MEGAREPOSITORIO COVID-19 Costa Rica: Scientific Curation System, Reproducible Pipeline, and Web Portal (PMV v1.4-local)</em> [Software &amp; Web Portal]. Development Observatory Research Center (CIOdD), University of Costa Rica. License: GNU GPL-3.0-only (Copyright &copy; 2026 Agustín Gómez Meléndez).</p>
+</div>
+
+<div class="citacion-box">
+<p><strong>Citation 2 — Scientific Archive, Open Data, Models &amp; Project 748-C0-245 Initiatives (2020–2024 · Dual Format):</strong><br>
+Gómez Meléndez, A., Rojas Rojas, G., Romero Redondo, R., &amp; CIOdD-UCR Interdisciplinary Research Team (2020–2024). <em>Scientific Archive, Open Data, District Cartography, and Epidemiological Models for COVID-19 in Costa Rica (UCR Project 748-C0-245)</em> [Open datasets, reports, cartography &amp; historical models]. Development Observatory Research Center (CIOdD), University of Costa Rica. Original primary data: Ministry of Health of Costa Rica (MINSA), CCSS, INEC, and IGN-SNIT. Licenses: CC BY 4.0 (data &amp; materials) / GNU GPL-3.0-only (historical models).</p>
+</div>
+
+::: {.banner-historico}
+**Technological Acknowledgment:** Developed with the support of a special **Google Antigravity** license for engineering, scientific curation, and portal development.
+:::
+
+## 4. Machine-Readable Metadata & Validation Audits
+
+- [Frictionless DataPackage manifest for all 16 products (`datapackage.json`)](data/datapackage.json)
+- [ETL Phase 2 Automated Validation Report (`resumen_validacion_etl_mvp.json`)](data/resumen_validacion_etl_mvp.json)
+- [ETL Phase 3 Automated Validation Report (`resumen_validacion_etl_fase3.json`)](data/resumen_validacion_etl_fase3.json)

@@ -1,0 +1,201 @@
+---
+title: "Catálogo y Buscador Facetado (4,901 Activos Curados)"
+subtitle: "Capa 2 · Metadatos unificados DataCite 4.5 + FAIR4RS + Schema.org (búsqueda 100% local · DOM seguro sin innerHTML)"
+toc: false
+---
+
+::: {.banner-historico}
+**Índice maestro verificado:** Este explorador indexa los **4,901 activos públicos curados** del MEGAREPOSITORIO (datos, códigos de modelos, informes epidemiológicos, cartografía, presentaciones y material audiovisual), excluyendo por diseño los **79 archivos restringidos en cuarentena** tras la auditoría Ley 8968 y ciberseguridad. Funciona completamente en local sin servidor externo.
+:::
+
+<div class="buscador-controles" role="search" aria-label="Filtros del catálogo de activos">
+  <div>
+<label for="filtro-texto">Palabra clave, archivo o ID</label>
+<input id="filtro-texto" type="search" placeholder="Ej.: SEAIHR, cantón, vacunación, Rt, informe..." autocomplete="off">
+  </div>
+  <div>
+<label for="filtro-eje">Eje temático</label>
+<select id="filtro-eje">
+<option value="">Todos los ejes (5)</option>
+</select>
+  </div>
+  <div>
+<label for="filtro-tipo">Tipo DataCite 4.5</label>
+<select id="filtro-tipo">
+<option value="">Todos los tipos</option>
+</select>
+  </div>
+  <div>
+<label for="filtro-anio">Año de versión</label>
+<select id="filtro-anio">
+<option value="">Todos los años</option>
+</select>
+  </div>
+  <div>
+<label for="filtro-lic">Licencia</label>
+<select id="filtro-lic">
+<option value="">Todas las licencias</option>
+</select>
+  </div>
+</div>
+
+<div class="buscador-status-bar">
+  <p id="conteo-resultados" role="status" aria-live="polite" class="buscador-status-text">
+Cargando índice maestro...
+  </p>
+  <button id="btn-limpiar" type="button" class="btn-ucr-sec">Limpiar filtros</button>
+</div>
+
+<div class="table-scroll" style="max-height: 540px;">
+  <table class="tabla-ucr" aria-describedby="conteo-resultados">
+<thead>
+<tr>
+<th scope="col">ID</th>
+<th scope="col">Activo / Título</th>
+<th scope="col">Eje temático</th>
+<th scope="col">Tipo DataCite</th>
+<th scope="col">Año</th>
+<th scope="col">Licencia</th>
+<th scope="col">Tamaño</th>
+</tr>
+</thead>
+<tbody id="tabla-activos-body"></tbody>
+  </table>
+</div>
+
+<div style="margin-top:14px; display:flex; align-items:center; gap:12px;">
+  <button id="btn-mas" type="button" class="btn-ucr" style="display:none;">Mostrar 100 resultados más</button>
+</div>
+
+```{r embed-catalog-json, results='asis'}
+raw_json <- paste(readLines("data/buscador_indice_activos.json", warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+safe_json <- gsub("&", "\\u0026", gsub(">", "\\u003e", gsub("<", "\\u003c", raw_json, fixed = TRUE), fixed = TRUE), fixed = TRUE)
+cat('\n```{=html}\n<script id="catalogo-data" type="application/json">', safe_json, '</script>\n```\n', sep = "")
+```
+
+```{=html}
+<script>
+(function() {
+  "use strict";
+  const dataEl = document.getElementById("catalogo-data");
+  if (!dataEl) return;
+  const payload = JSON.parse(dataEl.textContent);
+  const allItems = payload.items || [];
+
+  const qInput  = document.getElementById("filtro-texto");
+  const sEje    = document.getElementById("filtro-eje");
+  const sTipo   = document.getElementById("filtro-tipo");
+  const sAnio   = document.getElementById("filtro-anio");
+  const sLic    = document.getElementById("filtro-lic");
+  const tbody   = document.getElementById("tabla-activos-body");
+  const statusP = document.getElementById("conteo-resultados");
+  const btnMas  = document.getElementById("btn-mas");
+  const btnClr  = document.getElementById("btn-limpiar");
+
+  function fillSelect(sel, values) {
+    values.forEach(v => {
+      const opt = document.createElement("option");
+      opt.value = String(v);
+      opt.textContent = String(v);
+      sel.appendChild(opt);
+    });
+  }
+
+  fillSelect(sEje,  [...new Set(allItems.map(x => x.e))].sort());
+  fillSelect(sTipo, [...new Set(allItems.map(x => x.rt))].sort());
+  fillSelect(sAnio, [...new Set(allItems.map(x => x.y).filter(Boolean))].sort((a,b) => b - a));
+  fillSelect(sLic,  [...new Set(allItems.map(x => x.l))].sort());
+
+  let filtered = allItems;
+  let limit = 100;
+
+  function tdText(tr, text) {
+    const td = document.createElement("td");
+    td.textContent = text;
+    tr.appendChild(td);
+    return td;
+  }
+
+  function render() {
+    tbody.textContent = "";
+    const frag = document.createDocumentFragment();
+    const slice = filtered.slice(0, limit);
+
+    for (const x of slice) {
+      const tr = document.createElement("tr");
+
+      const tdId = document.createElement("td");
+      const code = document.createElement("code");
+      code.textContent = String(x.id || "");
+      tdId.appendChild(code);
+      tr.appendChild(tdId);
+
+      const tdTitle = document.createElement("td");
+      const st = document.createElement("strong");
+      st.textContent = String(x.t || "");
+      tdTitle.appendChild(st);
+      tdTitle.appendChild(document.createElement("br"));
+      const sub = document.createElement("span");
+      sub.style.cssText = "font-size:0.82rem;color:#4A4A4A;";
+      sub.textContent = `${x.p || ""} / ${x.f || ""}`;
+      tdTitle.appendChild(sub);
+      tr.appendChild(tdTitle);
+
+      tdText(tr, String(x.e || ""));
+      tdText(tr, String(x.rt || ""));
+      tdText(tr, x.y ? String(x.y) : "—");
+
+      const tdLic = document.createElement("td");
+      const badge = document.createElement("span");
+      const licCls = x.l === "GPL-3.0-only" ? "badge-archived" : (x.l === "CC-BY-4.0" ? "badge-vigente" : "badge-licencia");
+      badge.className = `badge-estado ${licCls}`;
+      badge.textContent = String(x.l || "");
+      tdLic.appendChild(badge);
+      tr.appendChild(tdLic);
+
+      tdText(tr, `${x.mb} MB`);
+      frag.appendChild(tr);
+    }
+
+    tbody.appendChild(frag);
+    statusP.textContent = `Mostrando ${slice.length.toLocaleString("es-CR")} de ${filtered.length.toLocaleString("es-CR")} activos coincidentes (total curado: ${allItems.length.toLocaleString("es-CR")}).`;
+    btnMas.style.display = filtered.length > limit ? "inline-flex" : "none";
+  }
+
+  function applyFilters() {
+    const q = (qInput.value || "").trim().toLowerCase();
+    const eje = sEje.value;
+    const tipo = sTipo.value;
+    const anio = sAnio.value;
+    const lic = sLic.value;
+
+    filtered = allItems.filter(x => {
+      if (eje && x.e !== eje) return false;
+      if (tipo && x.rt !== tipo) return false;
+      if (anio && String(x.y) !== anio) return false;
+      if (lic && x.l !== lic) return false;
+      if (q) {
+        const hay = `${x.id} ${x.t} ${x.f} ${x.p} ${x.e}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    limit = 100;
+    render();
+  }
+
+  qInput.addEventListener("input", applyFilters);
+  sEje.addEventListener("change", applyFilters);
+  sTipo.addEventListener("change", applyFilters);
+  sAnio.addEventListener("change", applyFilters);
+  sLic.addEventListener("change", applyFilters);
+  btnMas.addEventListener("click", () => { limit += 100; render(); });
+  btnClr.addEventListener("click", () => {
+    qInput.value = ""; sEje.value = ""; sTipo.value = ""; sAnio.value = ""; sLic.value = "";
+    applyFilters();
+  });
+
+  render();
+})();
+</script>
+```

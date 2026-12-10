@@ -1,0 +1,9 @@
+{
+  "_descripcion": "Configuración de rutas externas para despliegue en GitHub Pages / servidor institucional UCR. Deje vacías las bases externas que aún no estén publicadas; el portal detecta automáticamente si corre en local (PortalWebCOVID_CR) o en web.",
+  "modo": "auto",
+  "github_code_base": "",
+  "kerwa_base_url": "",
+  "youtube_channel_url": "https://www.youtube.com/@centroinvestigacionobserva465",
+  "external_assets_base": "",
+  "contacto_solicitud": "https://odd.ucr.ac.cr/"
+}

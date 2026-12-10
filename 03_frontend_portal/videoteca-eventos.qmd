@@ -1,0 +1,200 @@
+---
+title: "Videoteca de Eventos, Congresos y Divulgación"
+subtitle: "46 registros audiovisuales públicos curados · Congresos de 1 y 2 años, Premios VI-UCR, Cápsulas Divulgativas CIOdD-UCR y Animaciones Cartográficas"
+toc: false
+---
+
+```{r setup-vid}
+library(jsonlite)
+library(dplyr)
+library(htmltools)
+
+vids <- fromJSON("data/videoteca_eventos.json")
+by_col <- vids %>% group_by(c) %>% summarise(n = n(), gb = round(sum(mb, na.rm = TRUE) / 1024, 2), .groups = "drop") %>% arrange(desc(n))
+n_yt <- sum(!is.na(vids$yt) & nzchar(vids$yt))
+h <- function(x) htmlEscape(as.character(x), attribute = TRUE)
+```
+
+::: {.banner-historico}
+**Política de curación audiovisual (`r nrow(vids)` eventos públicos curados · Canal oficial YouTube CIOdD-UCR):** Esta videoteca conserva exclusivamente **eventos generales públicos, congresos académicos, Premios VI-UCR, cápsulas divulgativas oficiales del CIOdD-UCR y animaciones cartográficas de <i>R</i><sub>t</sub> y riesgo**. Por criterio editorial y de gobernanza, **se excluyeron 36 archivos correspondientes a entrevistas de trabajo, reuniones internas, capacitaciones grabadas en Zoom y clips de prensa sin autorización de redistribución**. En publicación web (GitHub Pages / UCR), los videos enlazan al canal oficial de YouTube del Observatorio del Desarrollo (y admiten enlaces individuales por video en `data/videoteca_youtube_urls.json`).
+
+<p style="margin:0.75rem 0 0;"><a class="btn-ucr" href="https://www.youtube.com/@centroinvestigacionobserva465" target="_blank" rel="noopener noreferrer">Ir al canal oficial de YouTube del CIOdD-UCR</a></p>
+:::
+
+## Colecciones de eventos audiovisuales públicos
+
+<div class="cards-grid">
+```{r cards-vid, results='asis'}
+cards <- apply(by_col, 1, function(r) {
+  sprintf(
+    '<div class="portal-card"><div><span class="badge-estado badge-kanon">%s videos · %s GB máster</span><h3>%s</h3></div><button type="button" class="btn-ucr-sec" data-quick-col="%s">Ver esta colección</button></div>',
+    h(r[["n"]]), h(r[["gb"]]), h(r[["c"]]), h(r[["c"]])
+  )
+})
+cat('\n```{=html}\n', paste(cards, collapse = "\n"), '\n```\n', sep = "")
+```
+</div>
+
+## Eventos insignia destacados
+
+1. **I Congreso «Un Año de COVID-19 en Costa Rica: Lecciones Aprendidas» (Marzo 2021 · 13 videos):** Ponencias magistrales del Dr. Luis Rosero-Bixby, Dr. Juan José Romero, Dr. Gilbert Brenes, M.Sc. Melvin Lizano, Dr. Guaner Rojas, MSI. Agustín Gómez, Ing. Rodolfo Romero, gestión institucional, medidas de contención, simulación, testimonios de asistentes de investigación y sesión plenaria de lecciones aprendidas.
+2. **II Congreso «Dos Años de COVID-19 en Costa Rica» (Marzo 2022 · 7 videos):** Sesiones oficiales sobre Análisis Epidemiológico, El Proceso de Vacunación, Métodos y Modelos, El Papel de los Medios de Comunicación y Lecciones Aprendidas.
+3. **Premios Vicerrectoría de Investigación UCR (`VI-017`, `VI-022`), Cápsulas Divulgativas CIOdD-UCR y Animaciones Cartográficas:** Videos oficiales de premiación, ponencia SIMMAC SEAIR, resultados de encuestas nacionales (Mascarillas y II Encuesta COVID-19) y animaciones de evolución territorial de <i>R</i><sub>t</sub> y riesgo.
+
+## Explorador de eventos y videos públicos
+
+<div class="buscador-controles" role="search" aria-label="Filtros de la videoteca de eventos">
+  <div>
+<label for="vid-q">Buscar por título, ponente o tema</label>
+<input id="vid-q" type="search" placeholder="Ej.: Premio, Rosero, Vacunación, 5.ª ola, Encuesta, SEAIR..." autocomplete="off">
+  </div>
+  <div>
+<label for="vid-col">Colección / Evento</label>
+<select id="vid-col">
+<option value="">Todas las colecciones (`r nrow(vids)` eventos públicos)</option>
+</select>
+  </div>
+  <div>
+<label for="vid-yr">Año</label>
+<select id="vid-yr">
+<option value="">Todos los años</option>
+</select>
+  </div>
+</div>
+
+<div class="buscador-status-bar">
+  <p id="vid-status" role="status" aria-live="polite" class="buscador-status-text">Cargando videoteca...</p>
+  <button id="vid-clear" type="button" class="btn-ucr-sec">Limpiar filtros</button>
+</div>
+
+<div class="table-scroll" style="max-height: 540px;">
+  <table class="tabla-ucr" aria-describedby="vid-status">
+<thead>
+<tr>
+<th scope="col">Título del evento / video</th>
+<th scope="col">Colección</th>
+<th scope="col">Fecha</th>
+<th scope="col">Formato / Máster</th>
+<th scope="col">Acceso (YouTube / Local)</th>
+</tr>
+</thead>
+<tbody id="vid-tbody"></tbody>
+  </table>
+</div>
+
+```{r embed-vid-json, results='asis'}
+raw_v <- paste(readLines("data/videoteca_eventos.json", warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+safe_v <- gsub("&", "\\u0026", gsub(">", "\\u003e", gsub("<", "\\u003c", raw_v, fixed = TRUE), fixed = TRUE), fixed = TRUE)
+cat('\n```{=html}\n<script id="videoteca-data" type="application/json">', safe_v, '</script>\n```\n', sep = "")
+```
+
+```{=html}
+<script>
+(function() {
+  "use strict";
+  const el = document.getElementById("videoteca-data");
+  if (!el) return;
+  const items = JSON.parse(el.textContent);
+
+  const qIn = document.getElementById("vid-q");
+  const sCol = document.getElementById("vid-col");
+  const sYr = document.getElementById("vid-yr");
+  const tbody = document.getElementById("vid-tbody");
+  const st = document.getElementById("vid-status");
+  const btnClr = document.getElementById("vid-clear");
+
+  function fill(sel, vals) {
+    vals.forEach(v => {
+      const o = document.createElement("option");
+      o.value = v; o.textContent = v;
+      sel.appendChild(o);
+    });
+  }
+  fill(sCol, [...new Set(items.map(x => x.c))].sort());
+  fill(sYr, [...new Set(items.map(x => x.y).filter(Boolean))].sort().reverse());
+
+  function resolveVid(x) {
+    if (window.UCR_URLS) return window.UCR_URLS.resolveAsset(x, "video");
+    if (x.yt) return { href: x.yt, label: "Ver en YouTube", mode: "youtube" };
+    return { href: "../../../" + String(x.rel).split("/").map(encodeURIComponent).join("/"), label: "Abrir video local", mode: "local" };
+  }
+
+  function render(list) {
+    tbody.textContent = "";
+    const frag = document.createDocumentFragment();
+    for (const x of list) {
+      const tr = document.createElement("tr");
+
+      const tdT = document.createElement("td");
+      const strong = document.createElement("strong");
+      strong.textContent = x.t;
+      tdT.appendChild(strong);
+      tr.appendChild(tdT);
+
+      const tdC = document.createElement("td");
+      const b = document.createElement("span");
+      b.className = "badge-estado badge-kanon";
+      b.textContent = x.c;
+      tdC.appendChild(b);
+      tr.appendChild(tdC);
+
+      const tdD = document.createElement("td");
+      tdD.textContent = x.d;
+      tr.appendChild(tdD);
+
+      const tdM = document.createElement("td");
+      tdM.textContent = `${String(x.ext).toUpperCase()} · ${x.mb} MB`;
+      tr.appendChild(tdM);
+
+      const tdA = document.createElement("td");
+      const res = resolveVid(x);
+      if (window.UCR_URLS) {
+        window.UCR_URLS.renderActionCell(tdA, res);
+      } else if (res.href) {
+        const a = document.createElement("a");
+        a.className = res.mode === "youtube" ? "btn-ucr" : "btn-ucr-sec";
+        a.href = res.href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = res.label;
+        tdA.appendChild(a);
+      }
+      tr.appendChild(tdA);
+
+      frag.appendChild(tr);
+    }
+    tbody.appendChild(frag);
+    st.textContent = `Mostrando ${list.length.toLocaleString("es-CR")} de ${items.length.toLocaleString("es-CR")} eventos audiovisuales públicos curados.`;
+  }
+
+  function apply() {
+    const q = (qIn.value || "").trim().toLowerCase();
+    const col = sCol.value;
+    const yr = sYr.value;
+    const filtered = items.filter(x => {
+      if (col && x.c !== col) return false;
+      if (yr && x.y !== yr) return false;
+      if (q && !(x.t + " " + x.c + " " + x.f).toLowerCase().includes(q)) return false;
+      return true;
+    });
+    render(filtered);
+  }
+
+  qIn.addEventListener("input", apply);
+  sCol.addEventListener("change", apply);
+  sYr.addEventListener("change", apply);
+  btnClr.addEventListener("click", () => { qIn.value = ""; sCol.value = ""; sYr.value = ""; apply(); });
+
+  document.querySelectorAll("[data-quick-col]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      sCol.value = btn.getAttribute("data-quick-col");
+      apply();
+      qIn.scrollIntoView();
+    });
+  });
+
+  render(items);
+  if (window.UCR_URLS) window.UCR_URLS.onReady(apply);
+})();
+</script>
+```

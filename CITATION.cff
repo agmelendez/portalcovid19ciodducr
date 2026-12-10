@@ -1,0 +1,57 @@
+cff-version: 1.2.0
+message: >-
+  Para citar el sistema, pipeline reproducible y portal web MEGAREPOSITORIO (creados
+  exclusivamente por Agustín Gómez Meléndez), utilice la referencia principal de este
+  archivo. Para citar el acervo científico, datos abiertos, modelos históricos e iniciativas
+  del Proyecto UCR 748-C0-245 (2020–2024), utilice la referencia del equipo interdisciplinario
+  incluida en la sección 'references'.
+title: "MEGAREPOSITORIO COVID-19 Costa Rica: Sistema de Curación, Pipeline Reproducible y Portal Web de Memoria Científica"
+version: "1.5.0-ghpages"
+date-released: "2026-12-10"
+license: GPL-3.0-only
+repository-code: "https://github.com/agmelendez/portalcovid19ciodducr"
+url: "https://agmelendez.github.io/portalcovid19ciodducr/"
+abstract: >-
+  Sistema de curación forense, pipeline ETL reproducible, anonimización auditable (Ley N.º 8968),
+  catálogo DataCite 4.5 y portal web estático accesible WCAG 2.2 AA creado exclusivamente por
+  Agustín Gómez Meléndez (afiliación institucional: CIOdD-UCR) para sistematizar, estandarizar y
+  preservar el acervo científico-epidemiológico de COVID-19 en Costa Rica (2020–2024).
+  Desarrollado con el apoyo de una licencia especial de Google Antigravity para ingeniería,
+  curación científica y desarrollo del portal.
+authors:
+  - family-names: "Gómez Meléndez"
+    given-names: "Agustín"
+    affiliation: "Centro de Investigación Observatorio del Desarrollo (CIOdD), Universidad de Costa Rica"
+references:
+  - type: dataset
+    title: "Acervo Científico, Datos Abiertos, Cartografía y Modelos Epidemiológicos COVID-19 Costa Rica (Proyecto UCR 748-C0-245)"
+    year: 2024
+    notes: >-
+      Periodo de producción 2020–2024. Licencia de datos, informes y cartografía: CC BY 4.0
+      Internacional; modelos históricos: GNU GPL-3.0-only. Datos primarios originales:
+      Ministerio de Salud de Costa Rica, CCSS, INEC e IGN-SNIT.
+    authors:
+      - family-names: "Gómez Meléndez"
+        given-names: "Agustín"
+        affiliation: "Centro de Investigación Observatorio del Desarrollo (CIOdD), Universidad de Costa Rica"
+      - family-names: "Rojas Rojas"
+        given-names: "Guaner"
+        affiliation: "Instituto de Investigaciones Psicológicas / CIOdD, Universidad de Costa Rica"
+      - family-names: "Romero Redondo"
+        given-names: "Rodolfo"
+        affiliation: "Escuela de Administración Pública / CIOdD, Universidad de Costa Rica"
+      - name: "Equipo Interdisciplinario CIOdD-UCR"
+        affiliation: "Universidad de Costa Rica"
+    publisher:
+      name: "Centro de Investigación Observatorio del Desarrollo (CIOdD), Universidad de Costa Rica"
+keywords:
+  - COVID-19
+  - Costa Rica
+  - Epidemiología
+  - Datos Abiertos
+  - Ciencia Abierta
+  - FAIR4RS
+  - SEAIHR
+  - Tasa de Reproducción Efectiva
+  - CIOdD-UCR
+  - Google Antigravity

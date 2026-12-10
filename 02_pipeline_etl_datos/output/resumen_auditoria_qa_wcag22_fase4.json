@@ -1,0 +1,178 @@
+{
+  "total_html_pages": 31,
+  "english_native_pages": 3,
+  "bilingual_switcher_present": true,
+  "datapackage_resources": 16,
+  "etl_mvp_passed": true,
+  "etl_fase3_passed": true,
+  "kpi_cross_checks": [
+    {
+      "metric": "Casos acumulados corte diario",
+      "expected": "904,934",
+      "verified_in_index": true
+    },
+    {
+      "metric": "Fallecimientos corte diario",
+      "expected": "8,525",
+      "verified_in_index": true
+    },
+    {
+      "metric": "Pico diario casos",
+      "expected": "7,302",
+      "verified_in_index": true
+    },
+    {
+      "metric": "Pico UCI",
+      "expected": "545",
+      "verified_in_index": true
+    },
+    {
+      "metric": "Total dosis vacunas",
+      "expected": "11,976,209",
+      "verified_in_index": true
+    },
+    {
+      "metric": "82 cantones / 487 distritos",
+      "expected": "82 / 487",
+      "verified_in_index": true
+    },
+    {
+      "metric": "816 días monitoreo",
+      "expected": "816",
+      "verified_in_index": true
+    }
+  ],
+  "contrast_checks": [
+    {
+      "pair": "Cintillo UCR (#FFFFFF / #005da4)",
+      "fg": "#FFFFFF",
+      "bg": "#005da4",
+      "ratio": 6.77,
+      "min": 4.5,
+      "passed": true
+    },
+    {
+      "pair": "Texto principal (#1A1A1A / #FFFFFF)",
+      "fg": "#1A1A1A",
+      "bg": "#FFFFFF",
+      "ratio": 17.4,
+      "min": 4.5,
+      "passed": true
+    },
+    {
+      "pair": "Encabezados (#004488 / #FFFFFF)",
+      "fg": "#004488",
+      "bg": "#FFFFFF",
+      "ratio": 9.62,
+      "min": 4.5,
+      "passed": true
+    },
+    {
+      "pair": "Texto secundario (#4A4A4A / #FFFFFF)",
+      "fg": "#4A4A4A",
+      "bg": "#FFFFFF",
+      "ratio": 8.86,
+      "min": 4.5,
+      "passed": true
+    },
+    {
+      "pair": "Pie UCR (#FFFFFF / #323232)",
+      "fg": "#FFFFFF",
+      "bg": "#323232",
+      "ratio": 12.82,
+      "min": 4.5,
+      "passed": true
+    },
+    {
+      "pair": "Enlaces sobre blanco (#005da4 / #FFFFFF)",
+      "fg": "#005da4",
+      "bg": "#FFFFFF",
+      "ratio": 6.77,
+      "min": 4.5,
+      "passed": true
+    },
+    {
+      "pair": "Alerta Café 2 (#7b3400 / #FFFFFF)",
+      "fg": "#7b3400",
+      "bg": "#FFFFFF",
+      "ratio": 9.0,
+      "min": 4.5,
+      "passed": true
+    },
+    {
+      "pair": "Alerta Café 3 (#670000 / #FFFFFF)",
+      "fg": "#670000",
+      "bg": "#FFFFFF",
+      "ratio": 13.32,
+      "min": 4.5,
+      "passed": true
+    },
+    {
+      "pair": "Verde 4 UCR (#008641 / #FFFFFF)",
+      "fg": "#008641",
+      "bg": "#FFFFFF",
+      "ratio": 4.68,
+      "min": 4.5,
+      "passed": true
+    },
+    {
+      "pair": "Badge archived (#004488 / #EAF5FC)",
+      "fg": "#004488",
+      "bg": "#EAF5FC",
+      "ratio": 8.69,
+      "min": 4.5,
+      "passed": true
+    },
+    {
+      "pair": "Badge post-apagon (#7b3400 / #FFF4E8)",
+      "fg": "#7b3400",
+      "bg": "#FFF4E8",
+      "ratio": 8.3,
+      "min": 4.5,
+      "passed": true
+    },
+    {
+      "pair": "Badge vigente (#006631 / #E8F6EE)",
+      "fg": "#006631",
+      "bg": "#E8F6EE",
+      "ratio": 6.4,
+      "min": 4.5,
+      "passed": true
+    },
+    {
+      "pair": "Badge k-anon (#5C1A4A / #F4EFF7)",
+      "fg": "#5C1A4A",
+      "bg": "#F4EFF7",
+      "ratio": 10.89,
+      "min": 4.5,
+      "passed": true
+    },
+    {
+      "pair": "Badge licencia (#262626 / #F2F2F2)",
+      "fg": "#262626",
+      "bg": "#F2F2F2",
+      "ratio": 13.52,
+      "min": 4.5,
+      "passed": true
+    },
+    {
+      "pair": "Alto contraste énfasis (#FFD700 / #000000)",
+      "fg": "#FFD700",
+      "bg": "#000000",
+      "ratio": 14.97,
+      "min": 7.0,
+      "passed": true
+    },
+    {
+      "pair": "Alto contraste texto (#FFFFFF / #000000)",
+      "fg": "#FFFFFF",
+      "bg": "#000000",
+      "ratio": 21.0,
+      "min": 7.0,
+      "passed": true
+    }
+  ],
+  "severity_counts": {},
+  "category_counts": {},
+  "findings": []
+}

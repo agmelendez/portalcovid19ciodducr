@@ -1,0 +1,179 @@
+---
+title: "Productos de Datos Abiertos (Productos 01–16)"
+subtitle: "Catálogo completo estandarizado (MinCiencia / Frictionless DataPackage · DataCite 4.5) · Licencia CC BY 4.0"
+---
+
+```{r setup-datos}
+library(jsonlite)
+library(htmltools)
+
+dp <- fromJSON("data/datapackage.json", simplifyDataFrame = FALSE)
+dl_all <- fromJSON("data/productos_descargas.json", simplifyDataFrame = FALSE)
+h <- function(x) htmlEscape(as.character(x), attribute = TRUE)
+```
+
+::: {.banner-historico}
+**Arquitectura de datos abiertos reproducibles (Fase 2 + Fase 3 completadas):** Los **16 productos numerados** se generan de forma determinista mediante los pipelines abiertos en R (`01_etl_mvp_productos_01_08_y_15.R` y `05_etl_fase3_productos_09_14_y_16.R`, licencia **GNU GPL-3.0**), con codificación UTF-8, nombres de columna estandarizados en `snake_case`, pruebas automatizadas de integridad, saneamiento anti-inyección CSV y metadatos **Frictionless DataPackage** + **DataCite 4.5**.
+:::
+
+## Exploradores interactivos destacados (Fase 3)
+
+<div class="cards-grid" style="margin-bottom: 1.5rem;">
+<div class="portal-card">
+<div>
+<span class="badge-estado badge-kanon">Nuevo · Fase 3</span>
+<h3>Explorador de 4 Encuestas y Tablas MINSA (k &ge; 5)</h3>
+<p>Consulte distribuciones, cruces demográficos, módulo COVID Prolongado y las 4 tablas MINSA anonimizadas bajo Ley N.º 8968.</p>
+</div>
+<a class="btn-ucr" href="encuestas-y-minsa.html">Abrir explorador interactivo</a>
+</div>
+<div class="portal-card">
+<div>
+<span class="badge-estado badge-vigente">Nuevo · Fase 3</span>
+<h3>Pediatría HNN, IRAG/ETIS, Movilidad y AVPP</h3>
+<p>Tableros interactivos del Hospital Nacional de Niños (HNN), curvas IRAG 2018–2020, escenarios con/sin medidas, IMN, MEP y AVPP.</p>
+</div>
+<a class="btn-ucr" href="pediatria-hnn-y-respiratoria.html">Abrir módulo sectorial y HNN</a>
+</div>
+<div class="portal-card">
+<div>
+<span class="badge-estado badge-archived">Nuevo · Fase 3</span>
+<h3>Galería Histórica de Mapas e Infografías (206)</h3>
+<p>Recorra los 12 cortes cronológicos de Corredores Distritales, Índice de Riesgo, morbimortalidad e infografías históricas.</p>
+</div>
+<a class="btn-ucr" href="galeria-mapas.html">Explorar galería curada</a>
+</div>
+</div>
+
+## 1. Catálogo completo de 16 productos numerados (`producto01`–`producto16`)
+
+```{r render-productos, results='asis'}
+badge_cls <- function(st) {
+  if (st == "post-apagon") return("badge-postapagon")
+  if (st == "vigente") return("badge-vigente")
+  "badge-archived"
+}
+
+dl_map <- list(
+  producto01_serie_nacional_diaria                   = "data/nacional_diario.csv",
+  producto02_serie_cantonal_diaria                   = "data/cantonal_resumen_ultimo_corte.csv",
+  producto03_serie_distrital_diaria                  = "data/distrital_resumen_ultimo_corte.csv",
+  producto04_serie_semanal_post_apagon               = "data/semanal_covid19_cr.csv",
+  producto05_olas_pandemicas                         = "data/resumen_olas.csv",
+  producto06_tasa_reproduccion_rt                    = "data/rt_nacional_diario.csv",
+  producto07_vacunacion_covid                        = "data/vacunacion_semanal_total.csv",
+  producto08_indice_riesgo_sociosanitario            = "data/factores_riesgo_territorial_distrital.csv",
+  producto09_vigilancia_respiratoria_irag_etis       = "data/irag_semanal_nacional_2018_2020.csv",
+  producto10_medidas_sanitarias_movilidad_escenarios = "data/movilidad_diaria_google_2021.csv",
+  producto11_cortes_diarios_minsa_auditoria          = "data/resumen_cobertura_cortes_minsa.csv",
+  producto12_clima_imn_y_educacion_mep               = "data/clima_imn_resumen_estaciones.csv",
+  producto13_encuestas_nacionales_covid_2022         = "data/encuestas_resumen_interactivo.json",
+  producto14_impacto_economico_meic_y_avpp           = "data/avpp_cantonal_2020_2021.csv",
+  producto15_cartografia_wgs84                       = "data/cantones_covid_resumen.geojson",
+  producto16_opinion_publica_redes_agregado          = "data/redes_resumen_consolidado.csv"
+)
+
+cards <- vapply(dp$resources, function(res) {
+  nm <- res$name
+  st <- res$estado_serie
+  dl <- dl_map[[nm]]
+  if (is.null(dl)) dl <- "#"
+  files_txt <- paste(unlist(res$files), collapse = ", ")
+  eje_txt <- if (!is.null(res$eje_tematico)) res$eje_tematico else ""
+  prod_files <- dl_all[[nm]]
+  extra_html <- ""
+  if (!is.null(prod_files) && length(prod_files) > 1) {
+    li_items <- vapply(prod_files, function(pf) {
+      sprintf('<li><a href="%s" download>%s</a> <span style="color:#4A4A4A;font-size:0.82rem;">(%s · %s KB)</span></li>',
+              h(pf$href), h(pf$file), h(pf$ext), h(pf$kb))
+    }, character(1))
+    extra_html <- sprintf(
+      '<details style="margin-top:0.65rem;"><summary style="cursor:pointer;font-weight:700;color:#004488;font-size:0.88rem;">Ver todos los archivos descargables (%d)</summary><ul style="margin:0.45rem 0 0 1.1rem;padding:0;font-size:0.84rem;">%s</ul></details>',
+      length(prod_files), paste(li_items, collapse = "")
+    )
+  }
+  sprintf(
+    '<div class="portal-card"><div><span class="badge-estado %s">%s</span> <span class="badge-estado badge-licencia">%s</span> <span class="badge-estado badge-licencia">%s KB</span><h3>%s</h3><p><strong>Identificador:</strong> <code>%s</code><br><strong>Eje:</strong> %s<br><strong>Cobertura temporal:</strong> %s<br><strong>Archivos en repositorio:</strong> <code>%s</code></p></div><div><a class="btn-ucr-sec" href="%s" download>Descargar archivo principal (%s)</a>%s</div></div>',
+    h(badge_cls(st)), h(st), h(res$license), h(res$size_kb), h(res$title), h(nm), h(eje_txt), h(res$cobertura_temporal),
+    h(files_txt), h(dl), h(toupper(res$format)), extra_html
+  )
+}, character(1))
+
+cat("\n```{=html}\n<div class=\"cards-grid\">\n", paste(cards, collapse = "\n"), "\n</div>\n```\n", sep = "")
+```
+
+## 2. Tablas estadísticas MINSA con <i>k</i>-anonimato (<i>k</i> &ge; 5) y encuestas anonimizadas {#encuestas-y-minsa}
+
+Todas estas entregas fueron auditadas por `00_protocolo_anonimizacion_ley8968.R` en estricto cumplimiento de la **Ley N.º 8968 de Costa Rica** (0 identificadores directos, 0 violaciones de <i>k</i>-anonimato). Puede explorarlas visualmente en el [Explorador Interactivo de Encuestas y Tablas MINSA](encuestas-y-minsa.html) o descargar sus CSV directamente:
+
+<div class="table-scroll">
+<table class="tabla-ucr">
+  <thead>
+<tr>
+<th scope="col">Conjunto de datos auditado</th>
+<th scope="col">Garantía de privacidad</th>
+<th scope="col">Registros</th>
+<th scope="col">Acceso directo</th>
+</tr>
+  </thead>
+  <tbody>
+<tr>
+<td><strong>MINSA Casos por SE, Provincia, Sexo y Grupo Etario</strong></td>
+<td><span class="badge-estado badge-kanon">k &ge; 5 verificado (0 violaciones)</span></td>
+<td>7,143 celdas</td>
+<td><a href="data/minsa_k5_se_provincia.csv" download>Descargar CSV</a> · <a href="encuestas-y-minsa.html#tablas-minsa-k5">Explorar</a></td>
+</tr>
+<tr>
+<td><strong>MINSA Casos por Trimestre, Cantón, Sexo y Grupo Etario</strong></td>
+<td><span class="badge-estado badge-kanon">k &ge; 5 verificado (0 violaciones)</span></td>
+<td>7,496 celdas</td>
+<td><a href="data/minsa_k5_trimestre_canton.csv" download>Descargar CSV</a> · <a href="encuestas-y-minsa.html#tablas-minsa-k5">Explorar</a></td>
+</tr>
+<tr>
+<td><strong>MINSA Factores de Riesgo por Grupo Etario</strong></td>
+<td><span class="badge-estado badge-kanon">k &ge; 5 verificado (0 violaciones)</span></td>
+<td>55 celdas</td>
+<td><a href="data/minsa_k5_factores_riesgo.csv" download>Descargar CSV</a> · <a href="encuestas-y-minsa.html#tablas-minsa-k5">Explorar</a></td>
+</tr>
+<tr>
+<td><strong>MINSA Estado Vacunal en Casos (2021–2022)</strong></td>
+<td><span class="badge-estado badge-kanon">k &ge; 5 verificado (0 violaciones)</span></td>
+<td>73 celdas</td>
+<td><a href="data/minsa_k5_vacunacion.csv" download>Descargar CSV</a> · <a href="encuestas-y-minsa.html#tablas-minsa-k5">Explorar</a></td>
+</tr>
+<tr>
+<td><strong>Encuesta Actualidades 2021 (Módulo COVID-19)</strong></td>
+<td><span class="badge-estado badge-vigente">0 PII verificado (.csv + dicc.)</span></td>
+<td>2,003 encuestas</td>
+<td><a href="data/productos/producto13_encuestas_nacionales_covid_2022/Actualidades_2021_anonimizada.csv" download>Descargar CSV</a> · <a href="data/productos/producto13_encuestas_nacionales_covid_2022/diccionario_Actualidades_2021.csv" download>Diccionario</a> · <a href="encuestas-y-minsa.html#encuestas">Explorar</a></td>
+</tr>
+<tr>
+<td><strong>II Encuesta Nacional COVID-19 (Octubre 2022)</strong></td>
+<td><span class="badge-estado badge-vigente">0 PII verificado (.csv + dicc.)</span></td>
+<td>664 encuestas</td>
+<td><a href="data/productos/producto13_encuestas_nacionales_covid_2022/II_Encuesta_Nacional_COVID19_Oct2022_anonimizada.csv" download>Descargar CSV</a> · <a href="data/productos/producto13_encuestas_nacionales_covid_2022/diccionario_II_Encuesta_Nacional_COVID19_Oct2022.csv" download>Diccionario</a> · <a href="encuestas-y-minsa.html#encuestas">Explorar</a></td>
+</tr>
+<tr>
+<td><strong>Encuesta sobre Uso de Mascarillas (Junio 2022)</strong></td>
+<td><span class="badge-estado badge-vigente">0 PII verificado (.csv + dicc.)</span></td>
+<td>498 encuestas</td>
+<td><a href="data/productos/producto13_encuestas_nacionales_covid_2022/Encuesta_Uso_Mascarillas_Jun2022_anonimizada.csv" download>Descargar CSV</a> · <a href="data/productos/producto13_encuestas_nacionales_covid_2022/diccionario_Encuesta_Uso_Mascarillas_Jun2022.csv" download>Diccionario</a> · <a href="encuestas-y-minsa.html#encuestas">Explorar</a></td>
+</tr>
+<tr>
+<td><strong>Encuesta de Impacto COVID-19 en PYMES (MEIC, Abril 2020)</strong></td>
+<td><span class="badge-estado badge-vigente">0 PII verificado (.csv + dicc.)</span></td>
+<td>2,718 empresas</td>
+<td><a href="data/productos/producto13_encuestas_nacionales_covid_2022/Encuesta_Impacto_COVID19_PYMES_MEIC_Abr2020_anonimizada.csv" download>Descargar CSV</a> · <a href="data/productos/producto13_encuestas_nacionales_covid_2022/diccionario_Encuesta_Impacto_COVID19_PYMES_MEIC.csv" download>Diccionario</a> · <a href="encuestas-y-minsa.html#encuestas">Explorar</a></td>
+</tr>
+  </tbody>
+</table>
+</div>
+
+## 3. Metadatos legibles por máquina (Capa 2 · FAIR &amp; FAIR4RS)
+
+- [Descargar manifiesto Frictionless completo de los 16 productos (`datapackage.json`)](data/datapackage.json)
+- [Descargar reporte de validación ETL Fase 2 (`resumen_validacion_etl_mvp.json`)](data/resumen_validacion_etl_mvp.json)
+- [Descargar reporte de validación ETL Fase 3 (`resumen_validacion_etl_fase3.json`)](data/resumen_validacion_etl_fase3.json)
+- [English Open Data Catalog (Products 01–16 &amp; Dual FAIR4RS Citations)](en-open-data.html)
+- [Esquema de licenciamiento dual, autoría diferenciada y doble citación](glosario.html#licenciamiento-y-citacion)
+- Archivos de gobernanza local en `07_CONSTRUCCION_PORTAL_WEB/`: `LICENSE` (`GNU GPL-3.0-only` · Sistema y portal: © 2026 Agustín Gómez Meléndez, CIOdD-UCR), `LICENSE-DATA-CC-BY-4.0.txt` (`CC BY 4.0` · datos y materiales del proyecto), `CITATION.cff`, `codemeta.json` y `SECURITY.md`.

@@ -1,0 +1,8 @@
+# Dependencias Python — MEGAREPOSITORIO COVID-19 Costa Rica (CIOdD-UCR)
+# Los scripts 02, 03, 04, 06, 07 y 08 utilizan exclusivamente la biblioteca estándar de Python 3
+# (0 dependencias externas obligatorias, máxima reproducibilidad FAIR4RS).
+#
+# Entorno verificado:
+# Python: 3.9.0 (macOS-27.2.1-x86_64-i386-64bit)
+# Quarto CLI >= 1.8.25 (para compilación del portal estático)
+# macOS sips (o Pillow >= 10.0 como alternativa opcional para optimización de galería)

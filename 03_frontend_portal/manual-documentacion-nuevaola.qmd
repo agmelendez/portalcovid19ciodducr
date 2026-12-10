@@ -1,0 +1,311 @@
+---
+title: "Documentación Nueva Ola"
+subtitle: "Modelado de Olas y Curvas (Richards/Logística) · Manual técnico reproducible (Documentación NuevaOla.Rmd · 18 bloques de código R)"
+toc: true
+execute:
+  eval: false
+---
+
+<div class="manual-breadcrumb">
+<a class="btn-ucr-sec" href="modelos-y-sistema-r.html">&larr; Volver a Sistema en R y Laboratorio de Modelos</a>
+<a class="btn-ucr" href="../../../02_CODIGO_Y_MODELOS/03_manuales_codigo_rmd_qmd/Documentación NuevaOla.Rmd" data-repo-rel="02_CODIGO_Y_MODELOS/03_manuales_codigo_rmd_qmd/Documentación NuevaOla.Rmd" data-asset-kind="code" target="_blank" rel="noopener noreferrer">Abrir archivo fuente original (Documentación NuevaOla.Rmd)</a>
+</div>
+
+<div class="banner-historico">
+<strong>Manual histórico curado del CIOdD-UCR (GPL-3.0-only):</strong> Delimitación y ajuste no lineal (Richards, Logística, Gompertz) de las olas pandémicas.<br>
+<strong>Autoría registrada:</strong> MSI. Agustín Gómez Meléndez, Dr. Guaner Rojas Rojas & María Jesús Mora Vásquez · <strong>Bloques de código:</strong> 18 · <strong>Nota técnica:</strong> Este documento se renderiza en HTML de solo lectura preservando íntegramente el código R original (con rutas personales locales sustituidas por <code>&lt;RUTA_LOCAL&gt;</code> en cumplimiento de la auditoría de ciberseguridad SEC-07).
+</div>
+
+El objetivo de este documento es explicar el funcionamiento del código utilizado para la estimación de tres escenarios futuros: Optimista, Pesimista y Optimista de casos diarios/primeros 100 días, a partir de la primera ola. Este es uno de los primeros códigos implementados por el Observatorio del Desarrollo para el análisis de información.  
+
+## **1. Librerías y bases**
+
+Es necesario cargar algunas librerias con el fin de poder generar las funcionalidades del código. Estas liberías son necesarias para que las funciones que contiene cada una, se puedan utilizar en el código. A continuación se presenta el código para cargar todas las liberías utilizadas:
+
+```r
+library(readxl)
+```
+
+
+Después de cargar las librerias es necesario cargar los archivos de excel que contiene los datos a utilizar. Para ello se utiliza el siguiente código: 
+
+```r
+excel_sheets("COVID19CR.xlsx")
+excel_sheets("Olas.xlsx")
+```
+
+
+Además, con el objetivo de facilitar la programación más adelante se procede a renombrar algunas de las columnas o variables de la siguiente forma:
+
+```r
+Datos <- read_excel("COVID19CR.xlsx", sheet = "Datos")
+Datos$`Casos Acumulados`
+Datos <- read_excel("Olas.xlsx", sheet = "Datos")
+diarios <- Datos$CasosporDia
+acumulados <- Datos$CasosAcumulados
+dia <- Datos$Dia...1
+```
+
+
+## **2. Planteamiento incial**
+
+
+Lo primero es crear un modelo de estimación que toma como referencia los datos de la primera ola. Para ello se crean dos variables nuevas *x* y *y* las cuales toman información de los datos acumulados y de los días transcurridos, respectivamente; para ambas variable se toman unicamente los valores del día 1 hasta el día 158. 
+
+```r
+y<-c(acumulados[1:158])
+x<-c(dia[1:158])
+nlmbilo1 <- nls(y ~ ymin + (ymid-ymin)/(1+exp(-(x-tau1)/gamma1)) + (ymax-ymid)/(1+exp(-(x-tau2)/gamma2)),
+                start=c(ymin=8131,ymid=8873,gamma1=7.77, tau1=26,ymax=702,gamma2=-13, tau2=129)) #gamma representa los días contagiados y tau representa los días hospitalizados. 
+```
+
+
+Se hace un *summary* del modelo anterior para observar el comportamiento de cada variable utilizada para la creación del mismo. 
+
+```r
+summary(nlmbilo1)
+```
+
+
+Por último, se crea una secuencia de 1 hasta 158 llamada *xc* con la finalidad de crear una base de datos que incluya los valores predichos del modelo planteado anteriormente. Esto se realiza de la siguiente manera: 
+
+```r
+xc <- seq(1,158, by=1)
+datc <- data.frame(x=xc)
+datc$nlmbilo1 <- predict(nlmbilo1, newdata=datc) #creación de la base 
+```
+
+
+## **3. Simulación**
+
+
+Se crea, a partir de los casos acumulados, una simulación para hacer una repetición de 1000 réplicas con el objetivo generar nuevos datos que permitan identificar una tendencia en el comportamiento de los datos. 
+
+Es importante definir aquellas variables necesarias para el funcionamiento de la simulación: 
+*Rep:* cantidad de réplicas
+*rl:* mínimo de casos que se esperarían obtener en cada ola  
+*ru:* máximo de casos que se esperarían obtener en cada ola
+*dadelan:* días proyectados hacia adelante 
+Tanto *rl* como *ru* están en función del crecimiento que se va viendo conforme avanza la pandemia. 
+
+```r
+Rep<-1000  
+rl<-5500      
+ru<-6500     
+dadelan<-200
+```
+
+
+Una vez definidas las variables a utilizar se crea la simulación que le va a generar a días (*dadelan*) con datos nuevos. Para ello se crea un objeto vacío *(ynew<-list())* y se crea un ciclo con la función *for*. Dentro de este ciclo se crean 3 nuevas variables: 
+
+*1) y0:* es la suma acumulada de la diferencia de los casos acumulados por día, tomando en cuenta los días máximos y mínimos definidos anteriormente. 
+*2) ynew:* es la variable que se encarga de completar la lista creada *(list())*
+*3) x:* cuenta cada uno de los valores en los acumulados y resta la diferencia para generar los casos diarios.
+
+```r
+ynew<-list()
+for (i in 1:Rep){
+  y0<-cumsum(c(1,diff(acumulados),round(runif(dadelan,rl,ru))) )
+  ynew[[i]]<-y0
+  x<-c(dia,seq(length(acumulados)+1,length(acumulados)+1+dadelan-1,1))
+}
+```
+
+
+Después de crear las réplicas de los datos, se utiliza la función *unlist* para simplificar los datos generados por *ynew*; dicha función se encarga de producir un vector que contiene todos los componentes de *ynew*. Además, se crea una matriz con la función *matrix* que contenga la información almacenada en *ynew*. Todo esto se realiza de la siguiente forma: 
+
+```r
+yy0<-unlist(ynew)
+h<-t(matrix(yy0,length(acumulados)+1+dadelan-1,Rep))
+yemp<-round(apply(h,2,mean))
+```
+
+
+También se puede calcular la media de las réplicas con la siguiente línea de código: 
+
+```r
+yemp<-ceiling(apply(h,2,mean)) 
+```
+
+
+### **Planteamiento de los tres escenarios**
+
+
+Ahora bien, se plantea el código que genere datos en los tres escenarios diferentes de estimación. 
+
+*FALTA IDENTIFICAR CUÁL FUNCIONES ES PARA CADA ESCENARIO. Según lo acordado en la última reunión, esto queda pendiente de identificar*
+
+En este modelo se toma un modelo poisson para estimar cada réplica. Se hace de la siguiente manera: 
+
+```r
+zz<-list()
+zzp<-list()
+
+modexpgaussf<-function(y,x){
+  z<-nls(y ~  A / (1+ .1*exp(-k*(x-i)) )^(1/.1), start=c(A=180420.1, i=202.5403, k=0.01775689))
+  return(z)}
+for (i in 1:Rep){
+  zz[[i]]<-modexpgaussf(ynew[[i]],x)
+  zzp[[i]]<-summary(modexpgaussf(ynew[[i]],x))$parameters[,1]
+}
+```
+
+
+En este modelo se toma un modelo exponencial de Gauss y lo que hace es tomar diferentes métodos de inicio. 
+
+```r
+zz1<-list()
+zzp1<-list()
+
+modexpgaussf1<-function(y,x){
+  dat1<-data.frame(x, y)
+  z<-nls(y ~ I(a * exp(b * x)), data = dat1, start = list(a = 5.96, b = .03), trace = T)
+  return(z)}
+for (i in 1:Rep){
+  zz1[[i]]<-modexpgaussf1(ynew[[i]],x)
+  zzp1[[i]]<-summary(modexpgaussf1(ynew[[i]],x))$parameters[,1]
+}
+```
+
+
+En este caso se utiliza el conjunto de funciones de Richard, de la siguiente manera:  
+
+```r
+#source("covid_richard_fpred.R")
+predG=function(x,A,k,i) { 
+  f <- A /( (1+ .1*exp(-k*(x-i) ) )^(1/.1) )
+  return(f)
+}
+predE<-function(x,a1,b1){f<-a1*exp(b1 * x)
+return(f)}
+```
+
+
+Ahora bien, para generar las predicciones (hasta el día que se desee) se debe utilizar el siguiente código en el que se crea un ciclo con las funciones de Richard utilizadas en el código anterior. Para ello se utiliza el siguiente código: 
+
+```r
+ppred<-500 #hasta el día que quiero generar las predicciones 
+x<-seq(1,ppred,1)
+pr<-matrix(NA,Rep,ppred)
+pr1<-matrix(NA,Rep,ppred)
+for (i in 1:Rep){
+  pr[i,] <- predG(x,zzp[[i]][1],zzp[[i]][3],zzp[[i]][2])
+  pr1[i,] <- predE(x,zzp1[[i]][1],zzp1[[i]][2])
+}
+```
+
+
+Para analizar la información obtenida en el ciclo anterior se utiliza el siguiente código:
+
+```r
+prf<-round(apply(pr,2,mean))    #extrae la media de las predicciones y las redondea
+prf1<-round(apply(pr1,2,mean)) 
+prf[tail(dia,n=1)]
+prf1[tail(dia,n=1)]
+acumulados[tail(dia,n=1)]
+```
+
+
+## **4. Exportación de datos**
+
+
+Para exportar los datos se crean tres archivos en formato csv de Excel, uno para cada escenario de estimación. Para ello se utiliza el siguiente código: 
+
+```r
+write.csv(prf1,"EstimacionPesimita.csv")
+write.csv(prf,"EstimacionOptimista.csv")
+write.csv(datc,"EstimacionOptimistaPrimeros.csv")
+```
+
+
+## **5. Análisis gráfico**
+
+Por último, se pueden realizar gráficos para analizar de manera gráfica la estimación de los casos acumulados y de los casos diarios. Estos se pueden realizar con los siguientes códigos: 
+
+### **Casos Acumulados**
+
+```r
+#png(filename = "gr_covid19cr.png", width = 1000, height = 971)
+#par(mfrow=c(2,1))
+#jpeg("C:<RUTA_LOCAL>/OneDrive - Universidad Nacional de Costa Rica/Documentos/UCR/Asistencias/OdD/Códigos R/Escenario de casos Acumulados.jpg", width = 1200, height = 781)
+plot(156:500,prf[156:500],xlim = c(1,500),ylim = c(1,500000),type = "l",lwd=3,col="blue",xlab="Cantidad de días", ylab="Cantidad de casos")
+lines(datc$nlmbilo1,col="blue",lwd=3,lty=1)
+lines(prf1[1:500],col="black",lwd=3,lty=1)
+yy<-acumulados
+lines(yy,col="red",lwd=3,lty=1)
+today <- Sys.Date()
+today <- format(today, "%d/%m/%Y")
+thedate<-Sys.time()
+thedate<-format(thedate,'%d/%m/%Y, %H:%M:%S') 
+title(main = paste("Comportamiento al", today, "de los casos acumulados del coronavirus en Costa Rica"), sub = paste("Elaborado por Guaner Rojas R. IIP y EEs, y Agustín Gomez, OdD UCR.",thedate),cex.sub = 0.80, font.sub = 2, col.sub = "blue" )
+#axis(1,at=c(1:350),col="black", col.ticks="black", col.axis="black", cex.axis=0.8)
+#axis(2,at=seq(1,250000,30000), col="black", col.ticks="black", col.axis="black", cex.axis=0.8)
+abline(v=c(1,3,11,15),lty=1,pch=1, col="blue")
+abline(v=c(27,63),lty=1,pch=1, col="green")
+abline(v=c(88,90,99,108,112),lty=1,pch=1, col="gray")
+abline(v=c(128,136),lty=2,pch=2, col="red")
+abline(v=c(149),lty=1,pch=1, col="orange")
+#abline(v=c(289),lty=1,lwd=3,pch=2, col="pink")  #Día de intesección datos
+#abline(h=c(158500),lty=1,lwd=3,pch=2, col="pink")#Cantidad de casos acumulados
+abline(v=c(294),lty=1,pch=1, col="purple") # 17 Enero 1 febrero
+abline(v=c(318,333),lty=1,pch=1, col="orange") # 17 Enero 1 febrero
+abline(v=c(366),lty=1,pch=1, col="black") # 6 Marzo
+legend(188, 250000, legend=c("Casos Acumulados", "Escenario optimista", "Escenario pesimista"), #"Día 289 = 19/12/2020 ","Estimado casos: 158 500"
+       col=c("red", "blue","black"), lty=1, cex=0.6) #,"pink","pink"
+legend(16, 56000, legend=c("Inicio Pandemia (1)", "Alerta Amarilla (2)", "Emergencia Nacional (3)","Entrega diarios MEP (4)"),
+       col=c("blue", "blue", "blue", "blue"), lty=1, cex=0.6,box.lty=2,box.lwd=1, box.col="blue")
+legend(27, 105000, legend=c("Semana Santa (5)","Transportistas,Fronteras (6)"),
+       col=c("green", "green"), lty=1, cex=0.6,box.lty=2,box.lwd=1, box.col="green")
+legend(88, 255500, legend=c("Fase 2 (7)", "Alertas Específicas (8)","Cambios Lineamientos OMS (9)","Mascarillas (10)","Nueva Fase apertura (11)"),
+       col=c("gray","gray"), lty=1, cex=0.4,box.lty=2,box.lwd=1, box.col="gray")
+legend(148, 140000, legend=c("1 Agosto: Aeropuertos (12)"),
+       col=c("orange"), lty=1, cex=0.6,box.lty=2,box.lwd=1, box.col="orange")
+legend(128, 114000, legend=c("Martillo"),
+       col=c("red"), lty=1, cex=0.6,box.lty=2,box.lwd=1, box.col="red")
+legend(293, 85000, legend=c("Vacuna Covid-19"),
+       col=c("purple"), lty=1, cex=0.6,box.lty=2,box.lwd=1, box.col="red")
+legend(318, 55000, legend=c("17 Enero","1 Febrero"),
+       col=c("orange"), lty=1, cex=0.6,box.lty=2,box.lwd=1, box.col="red")
+legend(366, 55000, legend=c("1 Año Covid-19"),
+       col=c("orange"), lty=1, cex=0.4,box.lty=2,box.lwd=1, box.col="red")
+#dev.off()
+```
+
+
+### **Casos Diarios**
+
+```r
+#jpeg("C:<RUTA_LOCAL>/OneDrive - Universidad Nacional de Costa Rica/Documentos/UCR/Asistencias/OdD/Códigos R/Escenarios de casos Diarios.jpg", width = 1200, height = 781)
+plot(120:500,c(diff(prf[119:500])),xlim = c(1,500),ylim=c(1,3000),type = "l",lwd=4,col="blue",xlab="Cantidad de días", ylab="Cantidad de casos")
+lines(diff(datc$nlmbilo1[1:121]),col="blue",lwd=4,lty=1)
+yy<-diarios
+lines(yy,col="red",lwd=3)
+lines( (length(dia)+1):(length(dia)+1+dadelan-1),diff(y[[1]][(length(dia)+1):(length(dia)+1+dadelan)]),col="skyblue",lwd=3) #grafica la muestra 1
+title(main = paste("Comportamiento al", today, "de los casos diarios del coronavirus en Costa Rica"), sub = paste("Elaborado por Guaner Rojas R. IIP y EEs, y Agustín Gomez, OdD UCR.",thedate),cex.sub = 0.80, font.sub = 3, col.sub = "blue" )
+abline(v=c(1,3,11,15),lty=1,pch=1, col="blue")
+abline(v=c(27,63),lty=1,pch=1, col="green")
+abline(v=c(88,90,99,108,112),lty=1,pch=1, col="gray")
+abline(v=c(128,136),lty=2,pch=2, col="red")
+abline(v=c(149),lty=1,pch=1, col="orange")
+#abline(v=c(288),lty=1,lwd=3,pch=2, col="pink")  #Día de intesección datos
+#abline(h=c(1173),lty=1,lwd=3,pch=2, col="pink")  #Día de intesección datos
+abline(v=c(366),lty=1,pch=1, col="black") # 6 Marzo
+legend(190, 900, legend=c("Casos Diarios", "Escenario optimista"), #"Posible cruce de curvas 14-12","1 173 casos diarios"
+       col=c("red", "blue"), lty=1, cex=0.6) #"pink","pink"
+legend(16, 270, legend=c("Inicio Pandemia (1)", "Alerta Amarilla (2)", "Emergencia Nacional (3)","Entrega diarios MEP (4)"),
+       col=c("blue", "blue", "blue", "blue"), lty=1, cex=0.6,box.lty=2,box.lwd=1, box.col="blue")
+legend(27, 450, legend=c("Semana Santa (5)","Transportistas,Fronteras (6)"),
+       col=c("green", "green"), lty=1, cex=0.6,box.lty=2,box.lwd=1, box.col="green")
+legend(55, 1050, legend=c("Fase 2 (7)", "Alertas Específicas (8)","Cambios Lineamientos OMS (9)","Mascarillas (10)","Nueva Fase apertura (11)"),
+       col=c("gray","gray"), lty=1, cex=0.6,box.lty=2,box.lwd=1, box.col="gray")
+legend(148, 220, legend=c("1 Agosto: Aeropuertos (12)"),
+       col=c("orange"), lty=1, cex=0.6,box.lty=2,box.lwd=1, box.col="orange")
+legend(128, 100, legend=c("Martillo"),
+       col=c("red"), lty=2, cex=0.6,box.lty=2,box.lwd=1, box.col="red")
+legend(366, 200, legend=c("1 Año Covid-19"),
+       col=c("orange"), lty=1, cex=0.4,box.lty=2,box.lwd=1, box.col="red")
+#dev.off()
+```
+
+
+***NOTA:*** En el comando **jpeg** se debe agregar la dirección de ubicación en la que se desea guardar la imagen. Para ver esta ubicación en la consola se puede dirigir a *session > set working directory > Choose Directory*, escoge la carpeta en la que desea que se le guarden los gráficos y la ubicación le aparecerá en la consola. Copia y pega esa dirección, y listo, ya los gráficos se van a guardar como una imagen en formato jpg.

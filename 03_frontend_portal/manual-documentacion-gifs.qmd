@@ -1,0 +1,513 @@
+---
+title: "Documentación GIFs"
+subtitle: "Visualización Dinámica (GIF) · Manual técnico reproducible (Documentación GIFs.Rmd · 29 bloques de código R)"
+toc: true
+execute:
+  eval: false
+---
+
+<div class="manual-breadcrumb">
+<a class="btn-ucr-sec" href="modelos-y-sistema-r.html">&larr; Volver a Sistema en R y Laboratorio de Modelos</a>
+<a class="btn-ucr" href="../../../02_CODIGO_Y_MODELOS/03_manuales_codigo_rmd_qmd/Documentación GIFs.Rmd" data-repo-rel="02_CODIGO_Y_MODELOS/03_manuales_codigo_rmd_qmd/Documentación GIFs.Rmd" data-asset-kind="code" target="_blank" rel="noopener noreferrer">Abrir archivo fuente original (Documentación GIFs.Rmd)</a>
+</div>
+
+<div class="banner-historico">
+<strong>Manual histórico curado del CIOdD-UCR (GPL-3.0-only):</strong> Generación de animaciones temporales y cartográficas de la pandemia en R.<br>
+<strong>Autoría registrada:</strong> MSI. Agustín Gómez Meléndez, Dr. Guaner Rojas Rojas & María Jesús Mora Vásquez · <strong>Bloques de código:</strong> 29 · <strong>Nota técnica:</strong> Este documento se renderiza en HTML de solo lectura preservando íntegramente el código R original (con rutas personales locales sustituidas por <code>&lt;RUTA_LOCAL&gt;</code> en cumplimiento de la auditoría de ciberseguridad SEC-07).
+</div>
+
+El objetivo de este documento es explicar el funcionamiento del código para crear gráficos animados. Se utilizan variables de interés como casos diarios, fallecimientos, tasa de reproducibilidad, entre otras. 
+
+## **1. Librerías y bases**
+
+Es necesario cargar algunas librerias con el fin de poder generar las funcionalidades del código. Estas liberías son necesarias para que las funciones que contiene cada una, se puedan utilizar en el código. A continuación se presenta el código para cargar todas las liberías utilizadas:
+
+```r
+library(readr)
+library(ggplot2)
+library(gganimate)
+library(scales)
+library(dplyr)
+library(readxl)
+```
+
+
+Después de cargar las librerias es necesario cargar los archivos de excel que contiene los datos a utilizar. Para ello se utiliza el siguiente código: 
+
+```r
+nations <- read_csv("nations.csv")
+warming <- read_csv("warming.csv")
+Datos <- read_excel("Olas.xlsx", sheet = "Datos")
+```
+
+
+Además, con el objetivo de facilitar la programación más adelante se procede a renombrar algunas de las columnas o variables de la siguiente forma: *¿POR QUÉ SE USA ESE N Y ESE ZZ??*
+
+```r
+diarios <- Datos$CasosporDia
+acumulados <- Datos$CasosAcumulados
+letalidad <- Datos$letalidad
+descarDiario <- Datos$DescartadosDiarios
+MuestrasDiaria <- Datos$PruebasDiarias
+
+cvhopsit <- Datos$CVInternados
+cvsalon <- Datos$CVSalon
+cvuci <- Datos$CVUCI
+
+movi7casos <- Datos$PromedioMovilCasos7días
+movi7prueba <- Datos$PromedioMovilPrueba7días
+movi7nexo <- Datos$PromedioMovilNExo7días
+movil7falle <- Datos$PromedioMovilFallcimientos7días
+```
+
+
+También se definen dos nuevas variables *N* y *zz*. *N* representa la cantidad de días que lleva Costa Rica de la pandemia, es decir, desde el día que se presentó el primer caso hasta el día más reciente; *zz* representa la cantidad máxima de casos que se han  presentado en un día durante toda la pandemia. 
+
+```r
+N<-672 
+zz<-3500 
+```
+
+
+## **2. Gráficos COVID-19**  
+
+Una vez definidas las variables anteriores se procede a hacer los gráficos para cada variable de interés: casos diarios, fallecimientos, tasa de reproducibilidad, muestras diarias, promedio móvil 7 días: casos diarios, internamientos diarios y tasa de letalidad.
+
+### **Casos Diarios**
+
+*Gráfico simple*
+
+```r
+CasosDiariosCovid_19 <- ggplot(Datos, aes(x = Dia...1, y = CasosporDia)) +
+  geom_line(colour="black") +
+  geom_point(shape = 21, colour = "black", aes(fill = CasosporDia), size=5, stroke=1) +
+  scale_x_continuous(limits = c(1,N)) +
+  scale_y_continuous(limits = c(1,zz)) +
+  scale_fill_distiller(palette = "RdYlBu", guide = FALSE) +
+  xlab("") +
+  ylab("Casos Diarios de Covid-19") +
+  theme_minimal(base_size = 16, base_family = "Georgia")
+
+CasosDiariosCovid_19
+```
+
+
+*Gráfico animado*
+
+```r
+CasosDiariosCovid_19 <- ggplot(Datos, aes(x = Dia...1, y = CasosporDia)) +
+  geom_line(colour = "black") +
+  geom_point(shape = 21, colour = "black", aes(fill = CasosporDia), size = 5, stroke = 1) +
+  scale_x_continuous(limits = c(1,N)) +
+  scale_y_continuous(limits = c(1,zz)) +
+  scale_fill_distiller(palette = "RdYlBu", guide = FALSE) +
+  xlab("Días") +
+  ylab("Casos Diarios de Covid-19") +
+  theme_minimal(base_size = 16, base_family = "Georgia") +
+  # gganimate code
+  transition_reveal(id = 1, along = Dia...1)
+
+# save as a GIF
+animate(CasosDiariosCovid_19, fps = 10 #VELOCIDAD A LA QUE SE HACE EL GIF, width = 750, height = 450)
+anim_save("CasosDiariosCovid-19.gif")
+```
+
+
+### **Fallecimientos**
+
+*Gráfico simple*
+
+```r
+Fallecimientos_Cv19 <- ggplot(Datos, aes(x = Dia...1, y = Fallecidos)) +
+  geom_line(colour="black") +
+  geom_point(shape = 21, colour = "black", aes(fill = Fallecidos), size=5, stroke=1) +
+  scale_x_continuous(limits = c(1,N)) +
+  scale_y_continuous(limits = c(1,3500)) +
+  scale_fill_distiller(palette = "RdYlBu", guide = FALSE) +
+  xlab("") +
+  ylab("Fallecimientos asociados a Covid-19") +
+  theme_minimal(base_size = 16, base_family = "Georgia")
+
+Fallecimientos_Cv19
+```
+
+
+*Gráfico animado*
+
+```r
+Fallecimientos_Cv19 <- ggplot(Datos, aes(x = Dia...1, y = Fallecidos)) +
+  geom_line(colour = "black") +
+  geom_point(shape = 21, colour = "black", aes(fill = Fallecidos), size = 5, stroke = 1) +
+  scale_x_continuous(limits = c(1,N)) +
+  scale_y_continuous(limits = c(1,3500)) +
+  scale_fill_distiller(palette = "RdYlBu", guide = FALSE) +
+  xlab("Días") +
+  ylab("Fallecimientos asociados a Covid-19") +
+  theme_minimal(base_size = 16, base_family = "Georgia") +
+  # gganimate code
+  transition_reveal(id = 1, along = Dia...1)
+
+# save as a GIF
+animate(Fallecimientos_Cv19, fps = 10, width = 750, height = 450)
+anim_save("Fallecimientos_Cv19.gif")
+```
+
+
+### **Tasa de Reproducibilidad Rt**
+
+*Gráfico simple*
+
+```r
+R_t_covid <- ggplot(Datos, aes(x = Dia...1, y = Rt)) +
+  geom_line(colour="black") +
+  geom_point(shape = 21, colour = "black", aes(fill = Rt), size=5, stroke=1) +
+  scale_x_continuous(limits = c(1,N)) +
+  scale_y_continuous(limits = c(0,3)) +
+  scale_fill_distiller(palette = "RdYlBu", guide = FALSE) +
+  xlab("") +
+  ylab("Tasa de reproducibilidad") +
+  theme_minimal(base_size = 16, base_family = "Georgia")
+
+R_t_covid
+```
+
+
+*Gráfico animado*
+
+```r
+R_t_covid <- ggplot(Datos, aes(x = Dia...1, y = Rt)) +
+  geom_line(colour = "black") +
+  geom_point(shape = 21, colour = "black", aes(fill = Rt), size = 5, stroke = 1) +
+  scale_x_continuous(limits = c(1,N)) +
+  scale_y_continuous(limits = c(0,3)) +
+  scale_fill_distiller(palette = "RdYlBu", guide = FALSE) +
+  xlab("Días") +
+  ylab("Tasa de reproducibilidad") +
+  theme_minimal(base_size = 16, base_family = "Georgia") +
+  # gganimate code
+  transition_reveal(id = 1, along = Dia...1)
+
+# save as a GIF
+animate(R_t_covid, fps = 10, width = 750, height = 450)
+anim_save("R_t_covid.gif")
+```
+
+
+### **Muestras Diarias**
+
+*Gráfico simple*
+
+```r
+MuestrasDiarias_Cv <- ggplot(Datos, aes(x = Dia...1, y = PruebasDiarias)) +
+  geom_line(colour="black") +
+  geom_point(shape = 21, colour = "black", aes(fill = PruebasDiarias), size=5, stroke=1) +
+  scale_x_continuous(limits = c(1,N)) +
+  scale_y_continuous(limits = c(0,12000)) +
+  scale_fill_distiller(palette = "RdYlBu", guide = FALSE) +
+  xlab("") +
+  ylab("Pruebas diarias de Covid-19") +
+  theme_minimal(base_size = 16, base_family = "Georgia")
+
+MuestrasDiarias_Cv
+```
+
+
+*Gráfico animado*
+
+```r
+MuestrasDiarias_Cv <- ggplot(Datos, aes(x = Dia...1, y = PruebasDiarias)) +
+  geom_line(colour = "black") +
+  geom_point(shape = 21, colour = "black", aes(fill = PruebasDiarias), size = 5, stroke = 1) +
+  scale_x_continuous(limits = c(1,N)) +
+  scale_y_continuous(limits = c(0,12000)) +
+  scale_fill_distiller(palette = "RdYlBu", guide = FALSE) +
+  xlab("Días") +
+  ylab("Pruebas diarias de Covid-19") +
+  theme_minimal(base_size = 16, base_family = "Georgia") +
+  # gganimate code
+  transition_reveal(id = 1, along = Dia...1)
+
+# save as a GIF
+animate(MuestrasDiarias_Cv, fps = 10, width = 750, height = 450)
+anim_save("MuestrasDiarias_Cv.gif")
+```
+
+
+### **Promedio Movil 7 días: Casos Diarios**
+
+*Gráfico simple*
+
+```r
+PromedioMovilDiarios7dias <- ggplot(Datos, aes(x = Dia...1, y = PromedioMovilCasos7días)) +
+  geom_line(colour="black") +
+  geom_point(shape = 21, colour = "black", aes(fill = PromedioMovilCasos7días), size=5, stroke=1) +
+  scale_x_continuous(limits = c(1,N)) +
+  scale_y_continuous(limits = c(0,3500)) +
+  scale_fill_distiller(palette = "RdYlBu", guide = FALSE) +
+  xlab("") +
+  ylab("Promedio movil de casos Covid-19 cada 7 días") +
+  theme_minimal(base_size = 16, base_family = "Georgia")
+
+PromedioMovilDiarios7dias
+```
+
+
+*Gráfico animado*
+
+```r
+PromedioMovilDiarios7dias <- ggplot(Datos, aes(x = Dia...1, y = PromedioMovilCasos7días)) +
+  geom_line(colour = "black") +
+  geom_point(shape = 21, colour = "black", aes(fill = PromedioMovilCasos7días), size = 5, stroke = 1) +
+  scale_x_continuous(limits = c(1,N)) +
+  scale_y_continuous(limits = c(0,3500)) +
+  scale_fill_distiller(palette = "RdYlBu", guide = FALSE) +
+  xlab("Días") +
+  ylab("Promedio movil de casos Covid-19 cada 7 días") +
+  theme_minimal(base_size = 16, base_family = "Georgia") +
+  # gganimate code
+  transition_reveal(id = 1, along = Dia...1)
+
+# save as a GIF
+animate(PromedioMovilDiarios7dias, fps = 10, width = 750, height = 450)
+anim_save("PromedioMovilDiarios7dias.gif")
+```
+
+
+### **Internamientos en Cuidados Intensivos**
+
+*Gráfico simple*
+
+```r
+UCI <- ggplot(Datos, aes(x = Dia...1, y = CuidadosIntensivos)) +
+  geom_line(colour="black") +
+  geom_point(shape = 21, colour = "black", aes(fill = CuidadosIntensivos), size=5, stroke=1) +
+  scale_x_continuous(limits = c(1,N)) +
+  scale_y_continuous(limits = c(0,800)) +
+  scale_fill_distiller(palette = "RdYlBu", guide = FALSE) +
+  xlab("") +
+  ylab("Ocupación en UCI por día") +
+  theme_minimal(base_size = 16, base_family = "Georgia")
+
+UCI
+```
+
+
+*Gráfico animado*
+
+```r
+UCI <- ggplot(Datos, aes(x = Dia...1, y = CuidadosIntensivos)) +
+  geom_line(colour = "black") +
+  geom_point(shape = 21, colour = "black", aes(fill = CuidadosIntensivos), size = 5, stroke = 1) +
+  scale_x_continuous(limits = c(1,N)) +
+  scale_y_continuous(limits = c(0,800)) +
+  scale_fill_distiller(palette = "RdYlBu", guide = FALSE) +
+  xlab("Días") +
+  ylab("Ocupación en UCI por día") +
+  theme_minimal(base_size = 16, base_family = "Georgia") +
+  # gganimate code
+  transition_reveal(id = 1, along = Dia...1)
+
+# save as a GIF
+animate(UCI, fps = 10, width = 750, height = 450)
+anim_save("UCI.gif")
+```
+
+
+### **Fallecimientos Diarios**
+
+*Gráfico simple*
+
+```r
+FalleciDiario <- ggplot(Datos, aes(x = Dia...1, y = Fall_Dia)) +
+  geom_line(colour="black") +
+  geom_point(shape = 21, colour = "black", aes(fill = Fall_Dia), size=5, stroke=1) +
+  scale_x_continuous(limits = c(1,N)) +
+  scale_y_continuous(limits = c(0,60)) +
+  scale_fill_distiller(palette = "RdYlBu", guide = FALSE) +
+  xlab("") +
+  ylab("Fallecimientos diarios") +
+  theme_minimal(base_size = 16, base_family = "Georgia")
+
+FalleciDiario
+```
+
+
+*Gráfico animado*
+
+```r
+FalleciDiario <- ggplot(Datos, aes(x = Dia...1, y = Fall_Dia)) +
+  geom_line(colour = "black") +
+  geom_point(shape = 21, colour = "black", aes(fill = Fall_Dia), size = 5, stroke = 1) +
+  scale_x_continuous(limits = c(1,N)) +
+  scale_y_continuous(limits = c(0,60)) +
+  scale_fill_distiller(palette = "RdYlBu", guide = FALSE) +
+  xlab("Días") +
+  ylab("Fallecimientos diarios") +
+  theme_minimal(base_size = 16, base_family = "Georgia") +
+  # gganimate code
+  transition_reveal(id = 1, along = Dia...1)
+
+# save as a GIF
+animate(FalleciDiario, fps = 10, width = 750, height = 450)
+anim_save("FalleciDiario.gif")
+```
+
+
+### **Tasa de Letalidad**
+
+*Gráfico simple*
+
+```r
+tasaletalidad <- ggplot(Datos, aes(x = Dia...1, y = letalidad)) +
+  geom_line(colour="black") +
+  geom_point(shape = 21, colour = "black", aes(fill = Fall_Dia), size=5, stroke=1) +
+  scale_x_continuous(limits = c(1,N)) +
+  scale_y_continuous(limits = c(0,1.9)) +
+  scale_fill_distiller(palette = "RdYlBu", guide = FALSE) +
+  xlab("") +
+  ylab("Fallecimientos diarios") +
+  theme_minimal(base_size = 16, base_family = "Georgia")
+
+tasaletalidad
+```
+
+
+*Gráfico animado*
+
+```r
+tasaletalidad <- ggplot(Datos, aes(x = Dia...1, y = letalidad)) +
+  geom_line(colour = "black") +
+  geom_point(shape = 21, colour = "black", aes(fill = letalidad), size = 5, stroke = 1) +
+  scale_x_continuous(limits = c(1,N)) +
+  scale_y_continuous(limits = c(0,1.9)) +
+  scale_fill_distiller(palette = "RdYlBu", guide = FALSE) +
+  xlab("Días") +
+  ylab("Fallecimientos diarios") +
+  theme_minimal(base_size = 16, base_family = "Georgia") +
+  # gganimate code
+  transition_reveal(id = 1, along = Dia...1)
+
+# save as a GIF
+animate(tasaletalidad, fps = 10, width = 750, height = 450)
+anim_save("tasaletalidad.gif") 
+```
+
+
+
+## **3. Anexo**
+
+
+Este anexo tiene como finalidad explicar el código original de los gráficos animados realizados anteriormente. 
+
+Lo primero que se debe hacer es crear el código con el cuál se van a generar los gráficos de las variables de interés. Para ello utilizamos los dos primeros archivos de excel *(nations y warming)*; en el caso del archivo *nations* se le hace un ajuste con un filtro para que tome unicamente los los datos del 2016 de la siguiente forma: 
+
+```r
+nations2016 <- nations %>%
+  filter(year == 2016)
+```
+
+
+Teniendo lo anterior listo, se procede a plantear la primera parte del código. Esta parte unicamente hace un gráfico de burbujas y no hace el gráfico animado. Se hace de la siguiente manera: 
+
+```r
+# make bubble chart
+ggplot(nations2016, aes(x = gdp_percap, y = life_expect)) +
+  xlab("GDP per capita") +
+  ylab("Life expectancy at birth") +
+  theme_minimal(base_size = 12, base_family = "Georgia") +
+  geom_point(aes(size = population, color = region), alpha = 0.7) +
+  scale_size_area(guide = FALSE, max_size = 15) +
+  scale_x_continuous(labels = dollar) +
+  stat_smooth(formula = y ~ log10(x), se = FALSE, size = 0.5, color = "black", linetype="dotted") +
+  scale_color_brewer(name = "", palette = "Set2") +
+  theme(legend.position=c(0.8,0.4))
+```
+
+
+En el siguiente código se agrega (en la línea 379) la parte que hace el gráfico animado (*#gganimate code*)
+
+```r
+nations_plot <- ggplot(nations, aes(x = gdp_percap, y = life_expect)) +
+  xlab("GDP per capita") +
+  ylab("Life expectancy at birth") +
+  theme_minimal(base_size = 12, base_family = "Georgia") +
+  geom_point(aes(size = population, color = region), alpha = 0.7) +
+  scale_size_area(guide = FALSE, max_size = 15) +
+  scale_x_continuous(labels = dollar) +
+  stat_smooth(formula = y ~ log10(x), se = FALSE, size = 0.5, color = "black", linetype="dotted") +
+  scale_color_brewer(name = "", palette = "Set2") +
+  theme(legend.position=c(0.8,0.4)) +
+  # gganimate code
+  ggtitle("{frame_time}") +
+  transition_time(year) +
+  ease_aes("linear") +
+  enter_fade() +
+  exit_fade()
+```
+
+
+Se mete el gráfico realizado anteriormente *(nations_plot)* en la función *animate*. Esta permite que el gráfico sea animado: 
+
+```r
+animate(nations_plot)
+```
+
+
+Por último, se ajustan los parametros para definir el tamaño del gráfico que se desea y se utiliza la función anim_save para guardar el gráfico creado.El *fps* indica la velocidad en segundos, *width* hace referencia al ancho y *height* a la altura. Todo esto de la siguiente forma: 
+
+```r
+animate(nations_plot, fps = 10, width = 750, height = 450)
+anim_save("nations.gif")
+```
+
+
+Además, en caso de ser necesario, se puede utilizar el siguiente código para guardar el gráfico como un video: 
+
+```r
+animate(nations_plot, renderer = ffmpeg_renderer(), width = 800, height = 450)
+anim_save("nations.mp4")
+```
+
+
+También se pueden realizar otro tipo de gráfico animado con los siguientes códigos: 
+
+***Gráfico normal***
+
+```r
+# draw chart
+warming_plot <- ggplot(warming, aes(x = year, y = value)) +
+  geom_line(colour="black") +
+  geom_point(shape = 21, colour = "black", aes(fill = value), size=5, stroke=1) +
+  scale_x_continuous(limits = c(1880,2017)) +
+  scale_y_continuous(limits = c(-0.5,1)) +
+  scale_fill_distiller(palette = "RdYlBu", limits = c(-1,1), guide = FALSE) +
+  xlab("") +
+  ylab("Difference from 1900-2000 (ºC)") +
+  theme_minimal(base_size = 16, base_family = "Georgia")
+```
+
+
+***Gráfico animado***
+
+```r
+warming_plot <- ggplot(warming, aes(x = year, y = value)) +
+  geom_line(colour = "black") +
+  geom_point(shape = 21, colour = "black", aes(fill = value), size = 5, stroke = 1) +
+  scale_x_continuous(limits = c(1880,2017)) +
+  scale_y_continuous(limits = c(-0.5,1)) +
+  scale_fill_distiller(palette = "RdYlBu", limits = c(-1,1), guide = FALSE) +
+  xlab("") +
+  ylab("Difference from 1900-2000 (ºC)") +
+  theme_minimal(base_size = 16, base_family = "Georgia") +
+  # gganimate code
+  transition_reveal(id = 1, along = year)
+```
+
+
+Guardar como un GIFs: 
+
+```r
+# save as a GIF
+animate(warming_plot, fps = 10, width = 750, height = 450)
+anim_save("warming.gif")
+```

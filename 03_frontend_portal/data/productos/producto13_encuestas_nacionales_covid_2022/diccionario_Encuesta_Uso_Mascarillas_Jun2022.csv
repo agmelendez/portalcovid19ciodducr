@@ -1,0 +1,83 @@
+columna,tipo,etiqueta,valores_no_nulos
+id,numeric,id,498
+submitdate,POSIXct/POSIXt,submitdate,498
+lastpage,numeric,lastpage,498
+startlanguage,character,startlanguage,498
+startdate,POSIXct/POSIXt,startdate,498
+datestamp,POSIXct/POSIXt,datestamp,498
+Semana,haven_labelled/vctrs_vctr/double,Semana de aplicación,498
+P1,numeric,# Cuestionario,498
+P3,haven_labelled/vctrs_vctr/character,"Le agradecería mucho su cooperación. La entrevista es confidencial, voluntaria y no le quitaré mucho tiempo. ¿Puedo empezar la entrevista?",498
+P4,haven_labelled/vctrs_vctr/character,¿Usted tiene 18 años o más?,498
+M1,haven_labelled/vctrs_vctr/character,Actualmente. ¿Usted usa mascarilla?,498
+M2,haven_labelled/vctrs_vctr/character,¿Qué tipo de mascarilla usa?,498
+M3_SQ001,haven_labelled/vctrs_vctr/double,[Para no infectarse] ¿Por qué usa la mascarilla?,404
+M3_SQ002,haven_labelled/vctrs_vctr/double,[Para no infectar a otras personas] ¿Por qué usa la mascarilla?,404
+M3_SQ003,haven_labelled/vctrs_vctr/double,[Para protegerse de las mutaciones del virus] ¿Por qué usa la mascarilla?,404
+M3_SQ004,haven_labelled/vctrs_vctr/double,[NS/NR] ¿Por qué usa la mascarilla?,404
+M3_other,character,[Otro] ¿Por qué usa la mascarilla?,498
+M4,haven_labelled/vctrs_vctr/character,¿Por qué no la usa?,498
+M4_other,character,[Otro] ¿Por qué no la usa?,498
+M5,haven_labelled/vctrs_vctr/character,¿Desde cuándo dejó de utilizar la mascarilla?,498
+M6,haven_labelled/vctrs_vctr/character,¿Cuál es su nivel de molestia al usar mascarillas en lugares públicos?,498
+M7,haven_labelled/vctrs_vctr/character,¿Cuál es su nivel de molestia ante las personas que se rehúsan al uso de mascarillas en lugares públicos?,498
+M8,haven_labelled/vctrs_vctr/character,¿Qué tan de acuerdo está usted con que la mascarilla sea de uso obligatorio?,498
+CN1,haven_labelled/vctrs_vctr/character,"Con respecto al COVID-19, ¿Usted se ha contagiado del virus?",498
+CN2,haven_labelled/vctrs_vctr/character,¿Se ha contagiado más de una vez?,498
+CN2B,numeric,¿Cuántas veces se ha contagiado?,37
+CN3,POSIXct/POSIXt,¿En qué mes y año se ha contagiado? (indicar la última vez que se contagió),172
+MesContagio,haven_labelled/vctrs_vctr/double,Mes de Contagio por Covid-19,167
+AñoContagio,numeric,Año de Contagio por Covid-19,167
+CN4,haven_labelled/vctrs_vctr/character,¿Presentó síntomas?,498
+CN5_SQ001,haven_labelled/vctrs_vctr/double,[Fiebre] ¿Cuáles síntomas ha presentado?,160
+CN5_SQ002,haven_labelled/vctrs_vctr/double,[Tos] ¿Cuáles síntomas ha presentado?,160
+CN5_SQ003,haven_labelled/vctrs_vctr/double,[Perdida del gusto y olfato] ¿Cuáles síntomas ha presentado?,160
+CN5_SQ004,haven_labelled/vctrs_vctr/double,[Cansancio] ¿Cuáles síntomas ha presentado?,160
+CN5_SQ005,haven_labelled/vctrs_vctr/double,[Dolor de cabeza] ¿Cuáles síntomas ha presentado?,160
+CN5_SQ006,haven_labelled/vctrs_vctr/double,[Diarrea] ¿Cuáles síntomas ha presentado?,160
+CN5_SQ007,haven_labelled/vctrs_vctr/double,[Dificultad para respirar] ¿Cuáles síntomas ha presentado?,160
+CN5_SQ008,haven_labelled/vctrs_vctr/double,[NS/NR] ¿Cuáles síntomas ha presentado?,160
+CN5_other,numeric,[Otro] ¿Cuáles síntomas ha presentado?,160
+CN6,haven_labelled/vctrs_vctr/character,¿Fue diagnosticado por un examen o por nexo?,498
+CN7,haven_labelled/vctrs_vctr/character,¿Con cuál tipo de examen fue diagnosticado?,498
+CN8,haven_labelled/vctrs_vctr/character, ¿Le dieron una orden sanitaria?,498
+V1,haven_labelled/vctrs_vctr/character,"Sobre el tema de las vacunas contra COVID-19, ¿usted ya se vacunó?",498
+V2,haven_labelled/vctrs_vctr/character,¿Por qué no se ha vacunado?,498
+V3,haven_labelled/vctrs_vctr/character,"En alguna de las dosis que le aplicaron de la vacuna, ¿tuvo algún efecto secundario?",498
+V4_SQ001,haven_labelled/vctrs_vctr/double,[Fiebre] ¿Cuál o cuáles efectos secundarios presentó?,274
+V4_SQ002,haven_labelled/vctrs_vctr/double,[Cansancio] ¿Cuál o cuáles efectos secundarios presentó?,274
+V4_SQ003,haven_labelled/vctrs_vctr/double,[Dolor de cabeza] ¿Cuál o cuáles efectos secundarios presentó?,274
+V4_SQ004,haven_labelled/vctrs_vctr/double,[Dolor muscular] ¿Cuál o cuáles efectos secundarios presentó?,274
+V4_SQ005,haven_labelled/vctrs_vctr/double,[Escalofríos] ¿Cuál o cuáles efectos secundarios presentó?,274
+V4_SQ006,haven_labelled/vctrs_vctr/double,[Diarrea] ¿Cuál o cuáles efectos secundarios presentó?,274
+V4_SQ007,haven_labelled/vctrs_vctr/double,[Dolor en la zona de inyección] ¿Cuál o cuáles efectos secundarios presentó?,274
+V4_SQ008,haven_labelled/vctrs_vctr/double,[NS/NR] ¿Cuál o cuáles efectos secundarios presentó?,274
+V4_other,numeric,[Otro] ¿Cuál o cuáles efectos secundarios presentó?,274
+V5,haven_labelled/vctrs_vctr/character,¿Cuántas dosis de vacunas de COVID-19 tiene?,498
+V6,haven_labelled/vctrs_vctr/character,¿Se pondría la vacuna de refuerzo? (TERCERA O CUARTA DOSÍS),498
+V7,haven_labelled/vctrs_vctr/character,¿Dentro de cuántas semanas debe ponerse la dosis de refuerzo?,498
+V8,haven_labelled/vctrs_vctr/character,¿Qué tan de acuerdo está con la obligatoriedad de la vacuna contra el coronavirus?,498
+V9,haven_labelled/vctrs_vctr/character,¿Qué tanto confía en la efectividad y seguridad de la vacuna contra el COVID-19?,498
+G1,character,"Con respecto al COVID-19, ¿Cuál es su opinión del actual gobierno dirigido por Rodrigo Chaves?",498
+CS1,numeric,Indique su edad en años cumplidos,498
+CS2,haven_labelled/vctrs_vctr/character,Indique su sexo,498
+CS3,haven_labelled/vctrs_vctr/character,¿Cuál es su ocupación?,498
+CS3_other,character,[Otro] ¿Cuál es su ocupación?,498
+CS4,haven_labelled/vctrs_vctr/character,Especifique cuál es su nivel educativo,498
+NivelEduca,haven_labelled/vctrs_vctr/double,NivelEducativo,498
+CS4_other,character,[Otro] Especifique cuál es su nivel educativo,498
+CS5,haven_labelled/vctrs_vctr/character,"Aproximadamente, ¿cuánto es su ingreso mensual en colones?",498
+CS6,numeric,Incluyéndose usted. ¿cuántas personas forman su hogar?,498
+CS7,haven_labelled/vctrs_vctr/character,¿Vive con adultos mayores?,498
+CS8,haven_labelled/vctrs_vctr/character,¿Vive con niños en edad escolar?,498
+CS8B,numeric,¿Con cuántos menores de edad vive?,175
+CS9,character,¿Cuál es su nacionalidad?,498
+CS10,haven_labelled/vctrs_vctr/character,¿Cuál es su preferencia religiosa?,498
+CS10_other,character,[Otro] ¿Cuál es su preferencia religiosa?,498
+CS11,haven_labelled/vctrs_vctr/character,¿Cuál es su provincia de residencia?,498
+CS12,haven_labelled/vctrs_vctr/character,¿Cuál es su cantón de residencia?,498
+EdadCod,haven_labelled/vctrs_vctr/double,EdadCod,498
+EdadEnaho,haven_labelled/vctrs_vctr/double,1 2 3,498
+IND_SINT,numeric,,153
+IND_REAC,numeric,,211
+id_anonimo,character,,498

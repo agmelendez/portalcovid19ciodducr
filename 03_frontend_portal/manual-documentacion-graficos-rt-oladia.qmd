@@ -1,0 +1,956 @@
+---
+title: "Documentación Gráficos Rt_OlaDia"
+subtitle: "Tasa de Reproducción (Rt) · Manual técnico reproducible (Documentación Gráficos Rt_Oladia.Rmd · 41 bloques de código R)"
+toc: true
+execute:
+  eval: false
+---
+
+<div class="manual-breadcrumb">
+<a class="btn-ucr-sec" href="modelos-y-sistema-r.html">&larr; Volver a Sistema en R y Laboratorio de Modelos</a>
+<a class="btn-ucr" href="../../../02_CODIGO_Y_MODELOS/03_manuales_codigo_rmd_qmd/Documentación Gráficos Rt_Oladia.Rmd" data-repo-rel="02_CODIGO_Y_MODELOS/03_manuales_codigo_rmd_qmd/Documentación Gráficos Rt_Oladia.Rmd" data-asset-kind="code" target="_blank" rel="noopener noreferrer">Abrir archivo fuente original (Documentación Gráficos Rt_Oladia.Rmd)</a>
+</div>
+
+<div class="banner-historico">
+<strong>Manual histórico curado del CIOdD-UCR (GPL-3.0-only):</strong> Cálculo bayesiano y visualización de Rt nacional, por ola y por día.<br>
+<strong>Autoría registrada:</strong> MSI. Agustín Gómez Meléndez, Dr. Guaner Rojas Rojas & María Jesús Mora Vásquez · <strong>Bloques de código:</strong> 41 · <strong>Nota técnica:</strong> Este documento se renderiza en HTML de solo lectura preservando íntegramente el código R original (con rutas personales locales sustituidas por <code>&lt;RUTA_LOCAL&gt;</code> en cumplimiento de la auditoría de ciberseguridad SEC-07).
+</div>
+
+El objetivo de este documento es mostrar los códigos utilizados para la visualización de los datos obtenidos en el documento de *Rt_OlaDia*. Además, incluye un modelo que visualiza los datos por semana de acuerdo a la variable de interés. 
+
+## **1. Librerías y bases**
+
+Es necesario cargar algunas librerias con el fin de poder generar las funcionalidades de los gráficos. Estas liberías son necesarias para que las funciones que contiene cada una, se puedan utilizar en el código. A continuación se presenta el código para cargar todas las liberías utilizadas:
+
+```r
+library(dplyr)
+library(EpiEstim)
+library(readxl)
+library(readxl)
+library(plotly)
+library(ggplot2)
+```
+
+
+Se deben cargador dos archivos: 
+1. El archivo *Olas.xlsx* y tomar del archivo de excel unicamente los datos de interés, en este caso es la hoja que se llama *"Datos"*
+2. El archivo *RT_CR2.csv* creado con el código explicado en el documento *Documentación Rt_OlaDia*
+
+```r
+excel_sheets("Olas.xlsx")
+Datos <- read_excel("Olas.xlsx", sheet = "Datos")
+
+Datos2 <- read.csv("RT_CR2.csv")
+```
+
+
+Además, con el objetivo de facilitar la visualización se procede a renombrar algunas de las columnas o variables de la siguiente forma:
+
+```r
+diarios <- Datos$CasosporDia
+acumulados <- Datos$CasosAcumulados
+
+letalidad <- Datos$letalidad
+descarDiario <- Datos$DescartadosDiarios
+MuestrasDiaria <- Datos$PruebasDiarias
+
+cvhopsit <- Datos$CVInternados
+cvsalon <- Datos$CVSalon
+cvuci <- Datos$CVUCI
+
+movi7casos <- Datos$PromedioMovilCasos7días
+movi7prueba <- Datos$PromedioMovilPrueba7días
+movi7nexo <- Datos$PromedioMovilNExo7días
+movil7falle <- Datos$PromedioMovilFallcimientos7días
+```
+
+
+## **2. Gráficos**
+
+
+### **Tasa Rt**
+
+```r
+plot(Datos2$res_parametric_si$R$`Mean(R)`,type="l",lwd=3,lty=1, main = "Tasa de Reproducibilidad Rt para Costa Rica",
+     sub="Elaborado por Observatorio del Desarrollo, UCR",
+     xlab="Cantidad de días", ylab="Rt")
+mtext("Se presentan las principales medidas sanitarias o hitos implementados durante Covd-19",line=1,cex=0.6)
+mtext("Cada medida sanitaria indica entre paréntesis el orden en el cual se implemento",line=0,cex=0.5)
+lines(res_parametric_si$R$`Quantile.0.025(R)`,lty=2,pch=20, col="red")
+lines(res_parametric_si$R$`Quantile.0.975(R)`,lty=2,pch=20, col="red")
+abline(h=c(1,2),lty=2)
+abline(v=c(1,3,11,15),lty=1,pch=1, col="blue")
+abline(v=c(27,63),lty=1,pch=1, col="green")
+abline(v=c(88,90,99,108,112),lty=1,pch=1, col="gray")
+abline(v=c(128,136),lty=2,pch=2, col="red")
+abline(v=c(149),lty=1,pch=1, col="orange")
+abline(v=c(181),lty=1,pch=1, col="red")
+abline(v=c(211),lty=1,pch=1, col="brown")
+abline(v=c(219),lty=1,pch=1, col="red")
+abline(v=c(212,223),lty=3,pch=3, col="black")
+abline(v=c(294),lty=3,pch=3, col="purple")
+abline(v=c(340,354,368,396),lty=3,pch=3, col="red")
+abline(v=c(345),lty=1,pch=3, col="yellow")
+abline(v=c(389,393),lty=1,pch=1, col="green")
+abline(v=c(424,431,439),lty=1,pch=1, col="blue")
+abline(v=c(475,480),lty=1,pch=1, col="red")
+legend(0.10, 1, legend=c("Q0,025", "Rt", "Q0,975"),
+       col=c("red", "black", "red"), lty=1, cex=0.4)
+legend(16, 4, legend=c("Inicio Pandemia (1)", "Alerta Amarilla (2)", "Emergencia Nacional (3)","Entrega diarios MEP (4)"),
+       col=c("blue", "blue", "blue", "blue"), lty=1, cex=0.4)
+legend(27, 3, legend=c("Semana Santa (5)","Transportistas,Fronteras (6)"),
+       col=c("green", "green"), lty=1, cex=0.4)
+legend(88, 4, legend=c("Fase 2 (7)", "Alertas Específicas (8)","Cambios Lineamientos OMS (9)","Mascarillas (10)","Nueva Fase apertura (11)"),
+       col=c("gray","gray"), lty=1, cex=0.4)
+legend(149, 2.5, legend=c("1 Agosto: Aeropuertos (13)"),
+       col=c("orange"), lty=1, cex=0.4)
+legend(128, 3, legend=c("Martillo(12)"),
+       col=c("red"), lty=2, cex=0.4)
+legend(140, 0.7, legend=c("Responsabilidad Compartida (14)"),
+       col=c("red"), lty=1, cex=0.4)
+legend(170, 1.7, legend=c("Apertura Bares(15)"),
+       col=c("brown"), lty=1, cex=0.4)
+legend(175, 3.5, legend=c("Modificación restricciones(16)"),
+       col=c("red"), lty=1, cex=0.5)
+legend(212, 4, legend=c("Bloqueos(17)"),
+       col=c("black"), lty=3, cex=0.5)
+legend(296, 4, legend=c("1 Enero 2021"),
+       col=c("purple"), lty=3, cex=0.5)
+legend(340, 3, legend=c("Entrada Clases(MEP-CONARE)"),
+       col=c("red"), lty=3, cex=0.3)
+legend(389, 2, legend=c("Semana Santa"),
+       col=c("green"), lty=3, cex=0.4)
+legend(420, 2.5, legend=c("Medidass"),
+       col=c("blue"), lty=1, cex=0.4)
+legend(345, 2, legend=c("2 Ola"),
+       col=c("yellow"), lty=1, cex=0.4)
+legend(477, 2, legend=c("DELTA"),
+       col=c("red"), lty=1, cex=0.4)
+#dev.off()
+```
+
+
+### **Tasa de Letalidad**
+
+```r
+plot(letalidad,type="l",lwd=3,lty=1, main = "Tasa de Letalidad para Costa Rica",
+     sub="Elaborado por Observatorio del Desarrollo, UCR",
+     xlab="Cantidad de días", ylab="Rt")
+mtext("Se presentan las principales medidas sanitarias o hitos implementados durante Covd-19",line=1,cex=0.6)
+mtext("Cada medida sanitaria indica entre paréntesis el orden en el cual se implemento",line=0,cex=0.5)
+abline(h=c(1),lty=2)
+abline(v=c(1,3,11,15),lty=1,pch=1, col="blue")
+abline(v=c(27,63),lty=1,pch=1, col="green")
+abline(v=c(88,90,99,108,112),lty=1,pch=1, col="gray")
+abline(v=c(128,136),lty=2,pch=2, col="red")
+abline(v=c(149),lty=1,pch=1, col="orange")
+abline(v=c(181),lty=1,pch=1, col="red")
+abline(v=c(212,223),lty=3,pch=3, col="black")
+abline(v=c(475,480),lty=1,pch=1, col="red")
+legend(1, 1.8, legend=c("Inicio Pandemia (1)", "Alerta Amarilla (2)", "Emergencia Nacional (3)","Entrega diarios MEP (4)"),
+       col=c("blue", "blue", "blue", "blue"), lty=1, cex=0.5)
+legend(27, 1.4, legend=c("Semana Santa (5)","Transportistas,Fronteras (6)"),
+       col=c("green", "green"), lty=1, cex=0.5)
+legend(88, 1.18, legend=c("Fase 2 (7)", "Alertas Específicas (8)","Cambios Lineamientos OMS (9)","Mascarillas (10)","Nueva Fase apertura (11)"),
+       col=c("gray","gray"), lty=1, cex=0.5)
+legend(149, 1.5, legend=c("1 Agosto: Aeropuertos (12)"),
+       col=c("orange"), lty=1, cex=0.5)
+legend(128, 0.85, legend=c("Martillo"),
+       col=c("red"), lty=2, cex=0.5)
+legend(150, 0.7, legend=c("Responsabilidad Compartida (14)"),
+       col=c("red"), lty=1, cex=0.5)
+legend(212, 1.7, legend=c("Bloqueos(17)"),
+       col=c("black"), lty=3, cex=0.5)
+legend(477, 1.7, legend=c("DELTA"),
+       col=c("red"), lty=1, cex=0.4)
+#dev.off()
+```
+
+
+### **Casos Nuevos**
+
+```r
+plot(diarios,type="l",lwd=3,lty=1, main = "Casos Diarios Covid-19 para Costa Rica",
+     sub="Elaborado por Observatorio del Desarrollo, UCR",
+     xlab="Cantidad de días", ylab="Rt")
+lines(movi7casos,lwd=3,lty=1,col="red")
+mtext("Se presentan las principales medidas sanitarias o hitos implementados durante Covd-19",line=1,cex=0.6)
+mtext("Cada medida sanitaria indica entre paréntesis el orden en el cual se implemento",line=0,cex=0.5)
+abline(h=c(1),lty=2)
+abline(v=c(1,3,11,15),lty=1,pch=1, col="blue")
+abline(v=c(27,63),lty=1,pch=1, col="green")
+abline(v=c(88,90,99,108,112),lty=1,pch=1, col="gray")
+abline(v=c(128,136),lty=2,pch=2, col="red")
+abline(v=c(149),lty=1,pch=1, col="orange")
+abline(v=c(181),lty=1,pch=1, col="red")
+abline(v=c(212,223),lty=3,pch=3, col="black")
+abline(v=c(340,354,368,396),lty=3,pch=3, col="red")
+abline(v=c(345),lty=1,pch=3, col="yellow")
+abline(v=c(389,393),lty=1,pch=1, col="green")
+abline(v=c(424,431,439),lty=1,pch=1, col="blue")
+abline(v=c(475,480),lty=1,pch=1, col="red")
+legend(250,300,legend=c("Casos Diarios","Promedio movil 7 días"),
+      col=c("black","red"),lty=1, cex=0.4)
+legend(1, 350, legend=c("Inicio Pandemia (1)", "Alerta Amarilla (2)", "Emergencia Nacional (3)","Entrega diarios MEP (4)"),
+       col=c("blue", "blue", "blue", "blue"), lty=1, cex=0.4)
+legend(27, 550, legend=c("Semana Santa (5)","Transportistas,Fronteras (6)"),
+       col=c("green", "green"), lty=1, cex=0.4)
+legend(88, 1250, legend=c("Fase 2 (7)", "Alertas Específicas (8)","Cambios Lineamientos OMS (9)","Mascarillas (10)","Nueva Fase apertura (11)"),
+       col=c("gray","gray"), lty=1, cex=0.4)
+legend(149, 130, legend=c("1 Agosto: Aeropuertos (12)"),
+       col=c("orange"), lty=1, cex=0.4)
+legend(128, 1400, legend=c("Martillo"),
+       col=c("red"), lty=2, cex=0.4)
+legend(150, 270, legend=c("Responsabilidad Compartida (14)"),
+       col=c("red"), lty=1, cex=0.4)
+legend(212, 400, legend=c("Bloqueos(17)"),
+       col=c("black"), lty=3, cex=0.4)
+legend(340, 900, legend=c("Entrada Clases(MEP-CONARE)"),
+       col=c("red"), lty=3, cex=0.4)
+legend(389, 200, legend=c("Semana Santa"),
+       col=c("green"), lty=3, cex=0.4)
+legend(424, 100, legend=c("Medidass"),
+       col=c("blue"), lty=1, cex=0.4)
+legend(345, 2000, legend=c("2 Ola"),
+       col=c("yellow"), lty=1, cex=0.4)
+legend(477, 2800, legend=c("DELTA"),
+       col=c("red"), lty=1, cex=0.4)
+#dev.off()
+```
+
+
+### **Casos Acumulados**
+
+```r
+plot(acumulados,type="l",lwd=3,lty=1, main = "Casos acumulados Covid-19 para Costa Rica",
+     sub="Elaborado por Observatorio del Desarrollo, UCR",
+     xlab="Cantidad de días", ylab="Acumulados")
+mtext("Se presentan las principales medidas sanitarias o hitos implementados durante Covd-19",line=1,cex=0.6)
+mtext("Cada medida sanitaria indica entre paréntesis el orden en el cual se implemento",line=0,cex=0.5)
+abline(h=c(1),lty=2)
+abline(v=c(1,3,11,15),lty=1,pch=1, col="blue")
+abline(v=c(27,63),lty=1,pch=1, col="green")
+abline(v=c(88,90,99,108,112),lty=1,pch=1, col="gray")
+abline(v=c(128,136),lty=2,pch=2, col="red")
+abline(v=c(149),lty=1,pch=1, col="orange")
+abline(v=c(188),lty=1,pch=1, col="red")
+abline(v=c(212,223),lty=3,pch=3, col="black")
+abline(v=c(475,480),lty=1,pch=1, col="red")
+legend(1, 42500, legend=c("Inicio Pandemia (1)", "Alerta Amarilla (2)", "Emergencia Nacional (3)","Entrega diarios MEP (4)"),
+       col=c("blue", "blue", "blue", "blue"), lty=1, cex=0.4)
+legend(27, 84500, legend=c("Semana Santa (5)","Transportistas,Fronteras (6)"),
+       col=c("green", "green"), lty=1, cex=0.4)
+legend(88, 175500, legend=c("Fase 2 (7)", "Alertas Específicas (8)","Cambios Lineamientos OMS (9)","Mascarillas (10)","Nueva Fase apertura (11)"),
+       col=c("gray","gray"), lty=1, cex=0.4)
+legend(149, 10000, legend=c("1 Agosto: Aeropuertos (12)"),
+       col=c("orange"), lty=1, cex=0.4)
+legend(128, 28000, legend=c("Martillo"),
+       col=c("red"), lty=2, cex=0.4)
+legend(150, 55000, legend=c("Responsabilidad Compartida (14)"),
+       col=c("red"), lty=1, cex=0.4)
+legend(212, 89000, legend=c("Bloqueos(17)"),
+       col=c("black"), lty=3, cex=0.4)
+legend(477, 98000, legend=c("DELTA"),
+       col=c("red"), lty=1, cex=0.4)
+#dev.off()
+```
+
+
+### **Fallecidos versus Internados**
+
+```r
+plot(Datos$Fallecidos,type="l",col="red",lwd=3,lty=1, main = "Evolución de las personas internadas y fallecidas por Covid-19 para Costa Rica",
+     sub="Elaborado por Observatorio del Desarrollo, UCR",
+     xlab="Cantidad de días", ylab="Casos")
+mtext("Se presentan las principales medidas sanitarias o hitos implementados durante Covd-19",line=1,cex=0.6)
+mtext("Cada medida sanitaria indica entre paréntesis el orden en el cual se implemento",line=0,cex=0.5)
+lines(Datos$Internados,col="blue",lwd=3,lty=1)
+abline(h=c(1),lty=2)
+abline(v=c(1,3,11,15),lty=1,pch=1, col="blue")
+abline(v=c(27,63),lty=1,pch=1, col="green")
+abline(v=c(88,90,99,108,112),lty=1,pch=1, col="gray")
+abline(v=c(128,136),lty=2,pch=2, col="red")
+abline(v=c(149),lty=1,pch=1, col="orange")
+abline(v=c(188),lty=1,pch=1, col="red")
+abline(v=c(212,223),lty=3,pch=3, col="black")
+abline(v=c(340,354,368,396),lty=3,pch=3, col="red")
+abline(v=c(345),lty=1,pch=3, col="yellow")
+abline(v=c(389,393),lty=1,pch=1, col="green")
+abline(v=c(424,431,439),lty=1,pch=1, col="blue")
+abline(v=c(475,480),lty=1,pch=1, col="red")
+legend(10, 1500, legend=c("Internados", "Fallecidos"),
+       col=c("Blue", "red"), lty=1, cex=0.6)
+legend(1, 650, legend=c("Inicio Pandemia (1)", "Alerta Amarilla (2)", "Emergencia Nacional (3)","Entrega diarios MEP (4)"),
+       col=c("blue", "blue", "blue", "blue"), lty=1, cex=0.5)
+legend(27, 3200, legend=c("Semana Santa (5)","Transportistas,Fronteras (6)"),
+       col=c("green", "green"), lty=1, cex=0.4)
+legend(88, 1800, legend=c("Fase 2 (7)", "Alertas Específicas (8)","Cambios Lineamientos OMS (9)","Mascarillas (10)","Nueva Fase apertura (11)"),
+       col=c("gray","gray"), lty=1, cex=0.4)
+legend(149, 510, legend=c("1 Agosto: Aeropuertos (12)"),
+       col=c("orange"), lty=1, cex=0.4)
+legend(128, 2500, legend=c("Martillo"),
+       col=c("red"), lty=2, cex=0.4)
+legend(150, 1000, legend=c("Responsabilidad Compartida (14)"),
+       col=c("red"), lty=1, cex=0.4)
+legend(212, 1800, legend=c("Bloqueos(17)"),
+       col=c("black"), lty=3, cex=0.4)
+legend(340, 1900, legend=c("Entrada Clases(MEP-CONARE)"),
+       col=c("red"), lty=3, cex=0.4)
+legend(389, 3000, legend=c("Semana Santa"),
+       col=c("green"), lty=3, cex=0.4)
+legend(424, 2500, legend=c("Medidas"),
+       col=c("blue"), lty=1, cex=0.4)
+legend(345, 4000, legend=c("2 Ola"),
+       col=c("yellow"), lty=1, cex=0.4)
+legend(477, 4000, legend=c("DELTA"),
+       col=c("red"), lty=1, cex=0.4)
+#dev.off()
+```
+
+
+### **Fallecidos diarios**
+
+```r
+plot(Datos$FallecidosDiarios,type="l",col="red",lwd=3,lty=1, main = "Evolución de los fallecimientos diarios asociados a Covid-19 para Costa Rica",
+     sub="Elaborado por Observatorio del Desarrollo, UCR",
+     xlab="Cantidad de días", ylab="Casos")
+mtext("Se presentan las principales medidas sanitarias o hitos implementados durante Covd-19",line=1,cex=0.6)
+mtext("Cada medida sanitaria indica entre paréntesis el orden en el cual se implemento",line=0,cex=0.5)
+lines(movil7falle,col="blue",lwd=3,lty=1)
+abline(h=c(1),lty=2)
+abline(v=c(1,3,11,15),lty=1,pch=1, col="blue")
+abline(v=c(27,63),lty=1,pch=1, col="green")
+abline(v=c(88,90,99,108,112),lty=1,pch=1, col="gray")
+abline(v=c(128,136),lty=2,pch=2, col="red")
+abline(v=c(149),lty=1,pch=1, col="orange")
+abline(v=c(188),lty=1,pch=1, col="red")
+abline(v=c(212,223),lty=3,pch=3, col="black")
+abline(v=c(340,354,368,396),lty=3,pch=3, col="red")
+abline(v=c(345),lty=1,pch=3, col="yellow")
+abline(v=c(389,393),lty=1,pch=1, col="green")
+abline(v=c(424,431,439),lty=1,pch=1, col="blue")
+abline(v=c(475,480),lty=1,pch=1, col="red")
+legend(10, 4, legend=c("Fallecimientos Diarios", "Promedio Movil 7 Días"),
+       col=c("red", "blue"), lty=1, cex=0.4)
+legend(1, 10, legend=c("Inicio Pandemia (1)", "Alerta Amarilla (2)", "Emergencia Nacional (3)","Entrega diarios MEP (4)"),
+       col=c("blue", "blue", "blue", "blue"), lty=1, cex=0.4)
+legend(27, 20, legend=c("Semana Santa (5)","Transportistas,Fronteras (6)"),
+       col=c("green", "green"), lty=1, cex=0.4)
+legend(88, 14, legend=c("Fase 2 (7)", "Alertas Específicas (8)","Cambios Lineamientos OMS (9)","Mascarillas (10)","Nueva Fase apertura (11)"),
+       col=c("gray","gray"), lty=1, cex=0.4)
+legend(149, 3, legend=c("1 Agosto: Aeropuertos (12)"),
+       col=c("orange"), lty=1, cex=0.4)
+legend(128, 20, legend=c("Martillo"),
+       col=c("red"), lty=2, cex=0.4)
+legend(150, 1, legend=c("Responsabilidad Compartida (14)"),
+       col=c("red"), lty=1, cex=0.4)
+legend(212, 8, legend=c("Bloqueos(17)"),
+       col=c("black"), lty=3, cex=0.4)
+legend(340, 30, legend=c("Entrada Clases(MEP-CONARE)"),
+       col=c("red"), lty=3, cex=0.4)
+legend(389, 35, legend=c("Semana Santa"),
+       col=c("green"), lty=3, cex=0.4)
+legend(424, 40, legend=c("Medidas"),
+       col=c("blue"), lty=1, cex=0.4)
+legend(345, 20, legend=c("2 Ola"),
+       col=c("yellow"), lty=1, cex=0.4)
+legend(477, 40, legend=c("DELTA"),
+       col=c("red"), lty=1, cex=0.4)
+#dev.off()
+```
+
+
+### **Pruebas versus Nexos**
+
+```r
+plot(Datos$Prueba,type="l",col="red",xlim = c(150,550), ylim=c(0,3000),lwd=3,lty=1, main = "Evolución de los casos diarios por prueba y nexo por Covid-19 para Costa Rica",
+     sub="Elaborado por Observatorio del Desarrollo, UCR",
+     xlab="Cantidad de días", ylab="Casos")
+mtext("Se presentan las principales medidas sanitarias o hitos implementados durante Covd-19",line=1,cex=0.6)
+mtext("Cada medida sanitaria indica entre paréntesis el orden en el cual se implemento",line=0,cex=0.5)
+lines(Datos$Nexo,col="blue",lwd=3,lty=1)
+abline(v=c(149),lty=1,pch=1, col="orange")
+abline(v=c(188),lty=1,pch=1, col="red")
+abline(v=c(212,223),lty=3,pch=3, col="black")
+legend(149, 1100, legend=c("1 Agosto: Aeropuertos (1)"),
+       col=c("orange"), lty=1, cex=0.7)
+legend(188, 500, legend=c("Responsabilidad Compartida (2)"),
+       col=c("red"), lty=1, cex=0.7)
+legend(150, 1250, legend=c("Prueba", "Nexo"),
+       col=c("red", "blue"), lty=1, cex=0.6)
+legend(212, 800, legend=c("Bloqueos(17)"),
+       col=c("black"), lty=3, cex=0.5)
+#dev.off()
+```
+
+
+### **Pruebas versus Nexos Móvil**
+
+```r
+#jpeg("C:<RUTA_LOCAL>/OneDrive - Universidad Nacional de Costa Rica/Documentos/UCR/Asistencias/OdD/Códigos R/Rt Diario.jpg", width = 1200, height = 781)
+plot(movi7prueba,type="l",col="red",xlim = c(150,550), ylim=c(0,3000),lwd=3,lty=1, main = "Evolución de los casos diarios por prueba y nexo por Covid-19 para Costa Rica",
+     sub="Elaborado por Observatorio del Desarrollo, UCR",
+     xlab="Cantidad de días", ylab="Casos")
+mtext("Se presentan las principales medidas sanitarias o hitos implementados durante Covd-19",line=1,cex=0.6)
+mtext("Cada medida sanitaria indica entre paréntesis el orden en el cual se implemento",line=0,cex=0.5)
+lines(movi7nexo,col="blue",lwd=3,lty=1)
+abline(v=c(149),lty=1,pch=1, col="orange")
+abline(v=c(188),lty=1,pch=1, col="red")
+abline(v=c(212,223),lty=3,pch=3, col="black")
+legend(149, 1100, legend=c("1 Agosto: Aeropuertos (1)"),
+       col=c("orange"), lty=1, cex=0.4)
+legend(188, 500, legend=c("Responsabilidad Compartida (2)"),
+       col=c("red"), lty=1, cex=0.4)
+legend(150, 1250, legend=c("Prueba", "Nexo"),
+       col=c("red", "blue"), lty=1, cex=0.4)
+legend(212, 800, legend=c("Bloqueos(17)"),
+       col=c("black"), lty=3, cex=0.5)
+#dev.off()
+```
+
+
+### **Hospitalización**
+
+```r
+#jpeg("C:<RUTA_LOCAL>/OneDrive - Universidad Nacional de Costa Rica/Documentos/UCR/Asistencias/OdD/Códigos R/Rt Diario.jpg", width = 1200, height = 781)
+plot(Datos$Internados,type="l",col="brown",lwd=3,lty=1, main = "Evolución de las personas internadas por Covid-19 para Costa Rica",
+     sub="Elaborado por Observatorio del Desarrollo, UCR",
+     xlab="Cantidad de días", ylab="Casos")
+mtext("Se presentan las principales medidas sanitarias o hitos implementados durante Covd-19",line=1,cex=0.6)
+mtext("Cada medida sanitaria indica entre paréntesis el orden en el cual se implemento",line=0,cex=0.5)
+lines(Datos$EnSalon,col="blue",lwd=3,lty=1)
+lines(Datos$CuidadosIntensivos,col="red",lwd=3,lty=1)
+abline(h=c(1),lty=2)
+abline(v=c(1,3,11,15),lty=1,pch=1, col="blue")
+abline(v=c(27,63),lty=1,pch=1, col="green")
+abline(v=c(88,90,99,108,112),lty=1,pch=1, col="gray")
+abline(v=c(128,136),lty=2,pch=2, col="red")
+abline(v=c(149),lty=1,pch=1, col="orange")
+abline(v=c(188),lty=1,pch=1, col="red")
+abline(v=c(212,223),lty=3,pch=3, col="black")
+abline(v=c(219,236),lty=1,pch=3, col="blue")
+abline(v=c(340,354,368,396),lty=3,pch=3, col="red")
+abline(v=c(345),lty=1,pch=3, col="yellow")
+abline(v=c(389,393),lty=1,pch=1, col="green")
+abline(v=c(424,431,439),lty=1,pch=1, col="blue")
+abline(v=c(475,480),lty=1,pch=1, col="red")
+legend(10, 300, legend=c("Internados", "En Salón","UCI"),
+       col=c("Brown", "Blue","Red"), lty=1, cex=0.3)
+legend(1, 900, legend=c("Inicio Pandemia (1)", "Alerta Amarilla (2)", "Emergencia Nacional (3)","Entrega diarios MEP (4)"),
+       col=c("blue", "blue", "blue", "blue"), lty=1, cex=0.4)
+legend(27, 600, legend=c("Semana Santa (5)","Transportistas,Fronteras (6)"),
+       col=c("green", "green"), lty=1, cex=0.4)
+legend(88, 1500, legend=c("Fase 2 (7)", "Alertas Específicas (8)","Cambios Lineamientos OMS (9)","Mascarillas (10)","Nueva Fase apertura (11)"),
+       col=c("gray","gray"), lty=1, cex=0.4)
+legend(149, 110, legend=c("1 Agosto: Aeropuertos (12)"),
+       col=c("orange"), lty=1, cex=0.4)
+legend(128, 250, legend=c("Martillo"),
+       col=c("red"), lty=2, cex=0.4)
+legend(150, 800, legend=c("Responsabilidad Compartida (14)"),
+       col=c("red"), lty=1, cex=0.4)
+legend(212, 450, legend=c("Bloqueos(17)"),
+       col=c("black"), lty=3, cex=0.5)
+legend(236,140, legend=c("Encuesta Actualidades"),
+        col=c("blue"), lty=1, cex=0.5)
+legend(340, 900, legend=c("Entrada Clases(MEP-CONARE)"),
+       col=c("red"), lty=3, cex=0.4)
+legend(389, 200, legend=c("Semana Santa"),
+       col=c("green"), lty=3, cex=0.4)
+legend(424, 1400, legend=c("Medidas"),
+       col=c("blue"), lty=1, cex=0.4)
+legend(345, 1300, legend=c("2 Ola"),
+       col=c("yellow"), lty=1, cex=0.4)
+legend(477, 200, legend=c("DELTA"),
+       col=c("red"), lty=1, cex=0.4)
+#dev.off()
+```
+
+
+### **Nuevo recuperado versus Recuperado**
+
+```r
+plot(Datos$Recuperados,type="l",col="red",xlim = c(0,400), ylim=c(0,180000),lwd=3,lty=1, main = "Evolución de los casos recuperados y la estimación de casos recuperados de Covid-19 para Costa Rica",
+     sub="Elaborado por Observatorio del Desarrollo, UCR",
+     xlab="Cantidad de días", ylab="Casos")
+mtext("Se presentan las principales medidas sanitarias o hitos implementados durante Covd-19",line=1,cex=0.6)
+mtext("Cada medida sanitaria indica entre paréntesis el orden en el cual se implemento",line=0,cex=0.5)
+lines(Datos$Recup_Estimado,col="blue",lwd=3,lty=1)
+#lines(Datos$Recup_Est,col="yellow",lwd=3,lty=1)
+abline(v=c(149),lty=1,pch=1, col="orange")
+abline(v=c(188),lty=1,pch=1, col="red")
+abline(v=c(212,223),lty=3,pch=3, col="black")
+legend(149, 90000, legend=c("1 Agosto: Aeropuertos (1)"),
+       col=c("orange"), lty=1, cex=0.7)
+legend(170, 10000, legend=c("Responsabilidad Compartida (2)"),
+       col=c("red"), lty=1, cex=0.7)
+legend(50, 60000, legend=c("Recuperados", "Nueva Estimación"),
+       col=c("red", "blue"), lty=1, cex=0.6)
+legend(212, 110000, legend=c("Bloqueos(17)"),
+       col=c("black"), lty=3, cex=0.5)
+```
+
+
+### **Nuevo activo versus Activo**
+
+```r
+plot(Datos$Activecases,type="l",col="red",xlim = c(0,300), ylim=c(0,60000),lwd=3,lty=1, main = "Evolución de los casos activos y la estimación de casos activos Covid-19 para Costa Rica",
+     sub="Elaborado por Observatorio del Desarrollo, UCR",
+     xlab="Cantidad de días", ylab="Casos")
+mtext("Se presentan las principales medidas sanitarias o hitos implementados durante Covd-19",line=1,cex=0.6)
+mtext("Cada medida sanitaria indica entre paréntesis el orden en el cual se implemento",line=0,cex=0.5)
+lines(Datos$Acti_Estimado,col="blue",lwd=3,lty=1)
+#lines(Datos$ActiNca,col="yellow",lwd=3,lty=1)
+abline(v=c(149),lty=1,pch=1, col="orange")
+abline(v=c(188),lty=1,pch=1, col="red")
+abline(v=c(212,223),lty=3,pch=3, col="black")
+legend(149, 50000, legend=c("1 Agosto: Aeropuertos (1)"),
+       col=c("orange"), lty=1, cex=0.7)
+legend(170, 20000, legend=c("Responsabilidad Compartida (2)"),
+       col=c("red"), lty=1, cex=0.7)
+legend(50, 25000, legend=c("Casos Activos", "Estimación Activos"),
+       col=c("red", "blue"), lty=1, cex=0.6)
+legend(212, 6000, legend=c("Bloqueos(17)"),
+       col=c("black"), lty=3, cex=0.5)
+```
+
+
+## **3. Modelo por semana**
+
+
+Este modelo permite analizar los datos de Covid-19 según el comportamiento semanal. Para ello se toma como dato principal la variable *diarios* definida anteriormente y se plantean dos nuevas variables *t_start* y *t_end* las cuales indican los días de inicio y final del modelo. Se utiliza el siguiente código: 
+
+```r
+data <- diarios
+
+t_start <- c(2, 11,18,25,32,39,46,53,60,67,74,81,88,95, 102,109,116,123,130,137,144,151,157,165,172,179,186,193,200,207,214,221,228,235,242,249,256,263,270,277,284,291,298,305,312,319,326,333,340,347,354,361,368,375,382,389,396,403,410,417,424,431,438,445,452,459,466,473,480,487,494,501,508,514,521,528,535,542,549,556,563,570,577,584,591,598,605,612,618,626) 
+t_end <-   c(10,17,24,31,38,45,52,59,66,73,80,87,94,101,108,115,122,129,136,143,150,156,164,171,178,185,192,199,206,213,220,227,234,241,248,255,262,269,276,283,290,297,304,311,318,325,332,339,346,353,360,367,374,381,388,395,402,409,416,423,430,437,444,451,458,465,472,479,486,493,500,507,513,520,527,534,541,548,555,562,569,576,583,590,597,604,611,618,625,628)
+            
+res_before_during_after_closure2 <- estimate_R(data, 
+                                               method="parametric_si",
+                                               config = make_config(list(
+                                                 t_start = t_start,
+                                                 t_end = t_end,
+                                                 mean_si = 6, 
+                                                 std_si = .5)))
+```
+
+
+Se hace un gráfico con los datos obtenidos del código anterior:
+
+```r
+plot.new()
+vertical.lines <- c(1,3,11,15,27,63,88,90,99,108,112,128,136,149)
+plot(res_before_during_after_closure2, "R")+geom_hline(aes(yintercept = 1), color = "blue",lty = 2) + geom_vline(xintercept = vertical.lines, color ="red", lty = 2)
+```
+
+
+Se definen las nuevas variables con los datos obtenidos: 
+
+```r
+res_before_during_after_closure2$R$`Mean(R)`
+res_before_during_after_closure2$R$`Quantile.0.05(R)`
+res_before_during_after_closure2$R$`Quantile.0.975(R)`
+
+r=res_before_during_after_closure2$R$`Mean(R)`
+lim_i=res_before_during_after_closure2$R$`Quantile.0.05(R)`
+lim_s = res_before_during_after_closure2$R$`Quantile.0.975(R)`
+```
+
+
+## **4. Gráficos por semana**
+
+
+### **Rt por semana epidemiológica**
+
+```r
+#jpeg("~/Desktop/1 CoronavirusCostaRica/CoronavirusCostaRica/Graficos/Rt Semanal.jpg", width = 1200, height = 781)
+plot(r,type="l",lwd=3,lty=1, main = "Rt por Semana epidemiológica",
+     sub="Elaborado por Observatorio del Desarrollo, UCR",
+     xlab="Semanas", ylab="Rt")
+mtext("Se presentan las principales medidas sanitarias o hitos implementados durante Covd-19",line=1,cex=0.6)
+mtext("Cada medida sanitaria indica entre paréntesis el orden en el cual se implemento",line=0,cex=0.5)
+lines(lim_i,lty=2,pch=20, col="red")
+lines(lim_s,lty=2,pch=20, col="red")
+abline(h=c(1,2),lty=2)
+abline(v=c(1),lty=1,pch=1, col="blue")
+abline(v=c(4,9),lty=1,pch=1, col="green")
+abline(v=c(13,14,15,16),lty=1,pch=1, col="gray")
+abline(v=c(18,19),lty=2,pch=2, col="red")
+abline(v=c(21),lty=1,pch=1, col="orange")
+abline(v=c(30,32),lty=3,pch=3, col="black")
+abline(v=c(66),lty=3,pch=3, col="red")
+legend(1, 2, legend=c("Inicio Pandemia (1)", "Alerta Amarilla (2)", "Emergencia Nacional (3)","Entrega diarios MEP (4)"),
+       col=c("blue", "blue", "blue", "blue"), lty=1, cex=0.4)
+legend(4, 3, legend=c("Semana Santa (5)","Transportistas,Fronteras (6)"),
+       col=c("green", "green"), lty=1, cex=0.4)
+legend(13, 2.5, legend=c("Fase 2 (7)", "Alertas Específicas (8)","Cambios Lineamientos OMS (9)","Mascarillas (10)","Nueva Fase apertura (11)"),
+       col=c("gray","gray"), lty=1, cex=0.4)
+legend(18,0.89, legend=c("Martillo"),
+       col=c("red"), lty=2, cex=0.4)
+legend(17.5, 2, legend=c("1 Agosto: Aeropuertos (12)"),
+       col=c("orange"), lty=1, cex=0.4)
+legend(30, 2, legend=c("Bloqueos(17)"),
+       col=c("black"), lty=3, cex=0.4)
+legend(66, 2, legend=c("DELTA"),
+       col=c("red"), lty=3, cex=0.4)
+#dev.off()
+```
+
+
+
+### **Comportamiento de casos cada 50 días**
+
+
+En este caso de definen nuevas variables *y* en las que se hacen nuevas matrices de acuerdo a los días que se necesiten para gráficar el comportamiento de los casos de acuerdo a cada 50 días: 
+
+```r
+y1<-cbind(Datos$CasosAcumulados[1:50])
+y2<-cbind(Datos$CasosAcumulados[50:100])
+y3<-cbind(Datos$CasosAcumulados[100:150])
+y4<-cbind(Datos$CasosAcumulados[150:200])
+y5<-cbind(Datos$CasosAcumulados[200:250])
+y6<-cbind(Datos$CasosAcumulados[250:300])
+y7<-cbind(Datos$CasosAcumulados[300:350])
+y8<-cbind(Datos$CasosAcumulados[350:400])
+y9<-cbind(Datos$CasosAcumulados[400:450])
+```
+
+
+
+```r
+plot(y1 ,main="Comportamiento Casos cada 50 días", type="l",xlim = c(0,51), ylim=c(0,300000),axes = F,lwd=4,col="blue",xlab="Cantidad de días", ylab="Cantidad de casos", sub="Elaborado por OdD, UCR")
+lines(y2,lwd=4,lty=2,pch=20, col="red")
+lines(y3,lwd=4,lty=2,pch=20, col="green")
+lines(y4,lwd=4,lty=2,pch=20, col="brown")
+lines(y5,lwd=4,lty=2,pch=20, col="pink")
+lines(y6,lwd=4,lty=2,pch=20, col="orange")
+lines(y7,lwd=4,lty=2,pch=20, col="purple")
+lines(y8,lwd=4,lty=2,pch=20, col="yellow")
+lines(y9,lwd=4,lty=2,pch=20, col="blue")
+axis(1,at=c(1:1500),col="black", col.ticks="black", col.axis="black", cex.axis=0.8)
+axis(2,at=seq(1,350000,50000), col="black", col.ticks="black", col.axis="black", cex.axis=0.8)
+legend(40, 90000, legend=c("50 días", "100 días", "150 días", "200 días","250 días","300 días","350 días","400 días","442 días"),
+       col=c("Blue", "red","green","brown","pink","orange","purple","yellow","blue"), lty=1, cex=0.6)
+```
+
+
+### **Comportamiento de casos diarios cada 50 días**
+
+
+En este caso de definen nuevas variables *y* en las que se hacen nuevas matrices de acuerdo a los días que se necesiten para gráficar el comportamiento de los casos de acuerdo a cada 50 días: 
+
+```r
+y1<-cbind(diarios[1:50])
+y2<-cbind(diarios[50:100])
+y3<-cbind(diarios[100:150])
+y4<-cbind(diarios[150:200])
+y5<-cbind(diarios[200:250])
+y6<-cbind(diarios[250:300])
+y7<-cbind(diarios[300:350])
+y8<-cbind(diarios[350:373])
+y8<-cbind(diarios[350:373])
+```
+
+
+
+```r
+plot(y1 ,main="Comportamiento Casos diarios cada 50 días", type="l",xlim = c(0,51), ylim=c(0,1600),axes = F,lwd=4,col="blue",xlab="Cantidad de días", ylab="Cantidad de casos", sub="Elaborado por OdD, UCR")
+lines(y2,lwd=4,lty=2,pch=20, col="red")
+lines(y3,lwd=4,lty=2,pch=20, col="green")
+lines(y4,lwd=4,lty=2,pch=20, col="brown")
+lines(y5,lwd=4,lty=2,pch=20, col="pink")
+lines(y6,lwd=4,lty=2,pch=20, col="orange")
+lines(y7,lwd=4,lty=2,pch=20, col="purple")
+lines(y8,lwd=4,lty=2,pch=20, col="yellow")
+axis(1,at=c(1:1500),col="black", col.ticks="black", col.axis="black", cex.axis=0.8)
+axis(2,at=seq(1,1800,100), col="black", col.ticks="black", col.axis="black", cex.axis=0.8)
+legend(2, 1500, legend=c("50 días", "100 días", "150 días", "200 días","250 días","300 días","350 días","22 días"),
+       col=c("Blue", "red","green","brown","pink","orange","purple","yellow"), lty=1, cex=0.4)
+```
+
+
+### **Comportamiento de fallecimientos cada 50 días**
+
+
+En este caso de definen nuevas variables *y* en las que se hacen nuevas matrices de acuerdo a los días que se necesiten para gráficar el comportamiento de los casos de acuerdo a cada 50 días: 
+
+```r
+y1<-cbind(Datos$Fallecidos[1:50])
+y2<-cbind(Datos$Fallecidos[50:100])
+y3<-cbind(Datos$Fallecidos[100:150])
+y4<-cbind(Datos$Fallecidos[150:200])
+y5<-cbind(Datos$Fallecidos[200:250])
+y6<-cbind(Datos$Fallecidos[250:300])
+y7<-cbind(Datos$Fallecidos[300:350])
+y8<-cbind(Datos$Fallecidos[350:400])
+y9<-cbind(Datos$Fallecidos[400:443])
+```
+
+
+
+```r
+plot(y1 ,main="Comportamiento Fallecimientos cada 50 días", type="l",xlim = c(0,51), ylim=c(0,3500),axes = F,lwd=4,col="blue",xlab="Cantidad de días", ylab="Cantidad de casos", sub="Elaborado por OdD, UCR")
+lines(y2,lwd=4,lty=2,pch=20, col="red")
+lines(y3,lwd=4,lty=2,pch=20, col="green")
+lines(y4,lwd=4,lty=2,pch=20, col="brown")
+lines(y5,lwd=4,lty=2,pch=20, col="pink")
+lines(y6,lwd=4,lty=2,pch=20, col="orange")
+lines(y7,lwd=4,lty=2,pch=20, col="purple")
+lines(y8,lwd=4,lty=2,pch=20, col="yellow")
+lines(y9,lwd=4,lty=2,pch=20, col="blue")
+axis(1,at=c(1:1500),col="black", col.ticks="black", col.axis="black", cex.axis=0.8)
+axis(2,at=seq(1,3500,100), col="black", col.ticks="black", col.axis="black", cex.axis=0.8)
+legend(40, 1100, legend=c("50 días", "100 días", "150 días", "200 días","250 días","300 días","350 días","400 días","443 días"),
+       col=c("Blue", "red","green","brown","pink","orange","purple","yellow","blue"), lty=1, cex=0.6)
+```
+
+
+### **Comportamiento Rt cada 50 días**
+
+
+En este caso de definen nuevas variables *y* en las que se hacen nuevas matrices de acuerdo a los días que se necesiten para gráficar el comportamiento de los casos de acuerdo a cada 50 días: 
+
+```r
+y1<-cbind(Datos$Rt[1:50])
+y2<-cbind(Datos$Rt[50:100])
+y3<-cbind(Datos$Rt[100:150])
+y4<-cbind(Datos$Rt[150:200])
+y5<-cbind(Datos$Rt[200:250])
+y6<-cbind(Datos$Rt[250:300])
+y7<-cbind(Datos$Rt[300:350])
+y8<-cbind(Datos$Rt[350:400])
+y9<-cbind(Datos$Rt[400:450])
+```
+
+
+
+```r
+plot(y1 ,main="Comportamiento Rt cada 50 días", type="l",xlim = c(0,51), ylim=c(0,5),axes = F,lwd=4,col="blue",xlab="Cantidad de días", ylab="Cantidad de casos", sub="Elaborado por OdD, UCR")
+lines(y2,lwd=4,lty=2,pch=20, col="red")
+lines(y3,lwd=4,lty=2,pch=20, col="green")
+lines(y4,lwd=4,lty=2,pch=20, col="brown")
+lines(y5,lwd=4,lty=2,pch=20, col="pink")
+lines(y6,lwd=4,lty=2,pch=20, col="orange")
+lines(y7,lwd=4,lty=2,pch=20, col="purple")
+lines(y8,lwd=4,lty=2,pch=20, col="yellow")
+lines(y9,lwd=4,lty=2,pch=20, col="black")
+abline(h=c(1,2),lty=2)
+axis(1,at=c(1:1500),col="black", col.ticks="black", col.axis="black", cex.axis=0.8)
+axis(2,at=seq(0,4.5,0.5), col="black", col.ticks="black", col.axis="black", cex.axis=0.8)
+
+legend(40, 4, legend=c("50 días", "100 días", "150 días", "200 días","250 días","300 dias","350 días","22 días"),
+       col=c("Blue", "red","green","brown","pink","orange","purple","yellow"), lty=1, cex=0.6)
+```
+
+
+### **Comportamiento de casos descartados cada 50 días**
+
+
+En este caso de definen nuevas variables *y* en las que se hacen nuevas matrices de acuerdo a los días que se necesiten para gráficar el comportamiento de los casos de acuerdo a cada 50 días: 
+
+```r
+y1<-cbind(descarDiario[1:50])
+y2<-cbind(descarDiario[50:100])
+y3<-cbind(descarDiario[100:150])
+y4<-cbind(descarDiario[150:200])
+y5<-cbind(descarDiario[200:250])
+y6<-cbind(descarDiario[250:300])
+y7<-cbind(descarDiario[300:350])
+y8<-cbind(descarDiario[350:373])
+```
+
+
+
+```r
+plot(y1 ,main="Comportamiento casos descartados diarios cada 50 días", type="l",xlim = c(0,51), ylim=c(0,3500),axes = F,lwd=4,col="blue",xlab="Cantidad de días", ylab="Cantidad de casos", sub="Elaborado por OdD, UCR")
+lines(y2,lwd=4,lty=2,pch=20, col="red")
+lines(y3,lwd=4,lty=2,pch=20, col="green")
+lines(y4,lwd=4,lty=2,pch=20, col="brown")
+lines(y5,lwd=4,lty=2,pch=20, col="pink")
+lines(y6,lwd=4,lty=2,pch=20, col="orange")
+lines(y7,lwd=4,lty=2,pch=20, col="purple")
+lines(y8,lwd=4,lty=2,pch=20, col="yellow")
+axis(1,at=c(1:1500),col="black", col.ticks="black", col.axis="black", cex.axis=0.8)
+axis(2,at=seq(1,3500,100), col="black", col.ticks="black", col.axis="black", cex.axis=0.8)
+legend(18, 3500, legend=c("50 días", "100 días", "150 días", "200 días","250 días","300 días","350 días","22 días"),
+       col=c("Blue", "red","green","brown","pink","orange","purple","yellow"), lty=1, cex=0.6)
+```
+
+
+### **Comportamiento muestras realizadas cada 50 días**
+
+
+En este caso de definen nuevas variables *y* en las que se hacen nuevas matrices de acuerdo a los días que se necesiten para gráficar el comportamiento de los casos de acuerdo a cada 50 días: 
+
+```r
+y1<-cbind(MuestrasDiaria[1:50])
+y2<-cbind(MuestrasDiaria[50:100])
+y3<-cbind(MuestrasDiaria[100:150])
+y4<-cbind(MuestrasDiaria[150:200])
+y5<-cbind(MuestrasDiaria[200:250])
+y6<-cbind(MuestrasDiaria[250:300])
+y7<-cbind(MuestrasDiaria[300:350])
+y8<-cbind(MuestrasDiaria[350:373])
+```
+
+
+
+```r
+plot(y1 ,main="Comportamiento muestras realizadas cada 50 días", type="l",xlim = c(0,51), ylim=c(0,4500),axes = F,lwd=4,col="blue",xlab="Cantidad de días", ylab="Cantidad de casos", sub="Elaborado por OdD, UCR")
+lines(y2,lwd=4,lty=2,pch=20, col="red")
+lines(y3,lwd=4,lty=2,pch=20, col="green")
+lines(y4,lwd=4,lty=2,pch=20, col="brown")
+lines(y5,lwd=4,lty=2,pch=20, col="pink")
+lines(y6,lwd=4,lty=2,pch=20, col="orange")
+lines(y7,lwd=4,lty=2,pch=20, col="purple")
+lines(y8,lwd=4,lty=2,pch=20, col="yellow")
+axis(1,at=c(1:1500),col="black", col.ticks="black", col.axis="black", cex.axis=0.8)
+axis(2,at=seq(1,4500,100), col="black", col.ticks="black", col.axis="black", cex.axis=0.8)
+legend(2, 1400, legend=c("50 días", "100 días", "150 días", "200 días","250 días","300 días","350 días","22 días"),
+       col=c("Blue", "red","green","brown","pink","orange","purple","yellow"), lty=1, cex=0.6)
+```
+
+
+## **5. Otros gráficos
+
+
+### **Variación porcentual de personas hospitalizadas**
+
+```r
+boxplot(cvhopsit~ reorder(format(Datos$Fecha,'%Y / %B'),Datos$Fecha),xlab="mes",ylab="Variación porcentual",main="Variación Porcentual de personas hospitalizadas",sub="Elaborado OdD-UCR",
+        col.main="blue", col.lab="black", col.sub="blue",
+        font.main=3, font.lab=2, font.sub=3,
+        cex.main=1, cex.lab=0.8, cex.sub=0.7,cex.axis=0.6)
+#dev.off()
+```
+
+
+### **Variación porcentual de personas en salón**
+
+```r
+boxplot(cvsalon ~ reorder(format(Datos$Fecha,'%Y / %B'),Datos$Fecha),xlab="mes",ylab="Variación porcentual",main="Variación Porcentual de personas en Salón",sub="Elaborado OdD-UCR",
+        col.main="blue", col.lab="black", col.sub="blue",
+        font.main=3, font.lab=2, font.sub=3,
+        cex.main=1, cex.lab=0.9, cex.sub=0.7,cex.axis=0.6)
+#dev.off()
+```
+
+
+### **Variación porcentual de personas en UCI**
+
+```r
+boxplot(cvuci ~ reorder(format(Datos$Fecha,'%Y / %B'),Datos$Fecha),xlab="mes",ylab="Variación porcentual",main="Variación Porcentual de personas en UCI",sub="Elaborado OdD-UCR",
+        col.main="blue", col.lab="black", col.sub="blue",
+        font.main=3, font.lab=2, font.sub=3,
+        cex.main=1, cex.lab=0.9, cex.sub=0.7,cex.axis=0.6)
+#dev.off()
+```
+
+
+### **Casos recuperados por día**
+
+```r
+boxplot(Datos$Recp_dia~ reorder(format(Datos$Fecha,'%Y / %B'),Datos$Fecha),xlab="mes",ylab="Casos",main="Casos Recuperados por Día",sub="Elaborado OdD-UCR",
+        col.main="blue", col.lab="black", col.sub="blue",
+        font.main=3, font.lab=2, font.sub=3,
+        cex.main=1, cex.lab=0.9, cex.sub=0.7,cex.axis=0.6)
+#dev.off()
+```
+
+
+### **Tasa de letalidad**
+
+```r
+boxplot(Datos$letalidad ~ reorder(format(Datos$Fecha,'%Y / %B'),Datos$Fecha),xlab="mes",ylab="Tasa",main="Tasa de Letalidad",sub="Elaborado OdD-UCR",
+        col.main="blue", col.lab="black", col.sub="blue",
+        font.main=3, font.lab=2, font.sub=3,
+        cex.main=1, cex.lab=0.9, cex.sub=0.7,cex.axis=0.6)
+#dev.off()
+```
+
+
+### **Fallecidos por día**
+
+```r
+boxplot(Datos$Fall_Dia ~ reorder(format(Datos$Fecha,'%Y / %B'),Datos$Fecha),xlab="mes",ylab="Casos",main="Fallecidos por día",sub="Elaborado OdD-UCR",
+        col.main="blue", col.lab="black", col.sub="blue",
+        font.main=3, font.lab=2, font.sub=3,
+        cex.main=1, cex.lab=0.9, cex.sub=0.7,cex.axis=0.6)
+#dev.off()
+```
+
+
+### **Tasa de reproducibilidad por mes**
+
+```r
+boxplot(Datos$Rt ~ reorder(format(Datos$Fecha,'%Y / %B'),Datos$Fecha),xlab="mes",ylab="Tasa",main="Tasa de Reproducibilidad por mes",sub="Elaborado OdD-UCR",
+        col.main="blue", col.lab="black", col.sub="blue",
+        font.main=3, font.lab=2, font.sub=3,
+        cex.main=1, cex.lab=0.9, cex.sub=0.7,cex.axis=0.6)
+#dev.off()
+```
+
+
+### **Casos acumulados**
+
+```r
+boxplot(acumulados ~ reorder(format(Datos$Fecha,'%Y / %B'),Datos$Fecha),xlab="mes",ylab="Casos",main="Casos Acumulados de Covid-19",sub="Elaborado OdD-UCR",
+        col.main="blue", col.lab="black", col.sub="blue",
+        font.main=3, font.lab=2, font.sub=3,
+        cex.main=1, cex.lab=0.9, cex.sub=0.7,cex.axis=0.6)
+#dev.off()
+```
+
+
+### **Casos diarios**
+
+```r
+boxplot(Datos$CasosporDia ~ reorder(format(Datos$Fecha,'%Y / %B'),Datos$Fecha),xlab="mes",ylab="Casos",main="Casos Diarios de Covid-19",sub="Elaborado OdD-UCR",
+        col.main="blue", col.lab="black", col.sub="blue",
+        font.main=3, font.lab=2, font.sub=3,
+        cex.main=1, cex.lab=0.9, cex.sub=0.7,cex.axis=0.6)
+#dev.off()
+```
+
+
+### **Evolución de los casos Diarios Covid-19 por mes y día**
+
+```r
+library(ggplot2)
+dia  <- reorder(format(Datos$Fecha,'%A'),Datos$Fecha)
+               
+BoxCasoDiarios <- ggplot(Datos, aes(x=reorder(format(Datos$Fecha,'%Y / %B'),Datos$Fecha), y=Datos$CasosporDia))  +
+  ggtitle("Evolución de los casos Diarios Covid-19 \n por mes y día") +
+  xlab("Meses") +
+  ylab("Casos Diarios") +
+   theme(
+    plot.title = element_text(color="blue", size=14, face="bold.italic"),
+    axis.title.x = element_text(color="black", size=6, face="bold"),
+    axis.title.y = element_text(color="black", size=14, face="bold")
+  ) +
+  geom_boxplot() +
+  facet_wrap(~Datos$Dia...10, scale="free")
+```
+
+
+### **Comportamiento de la Tasa de Reproducibilidad por mes y día**
+
+```r
+BoxRt <- ggplot(Datos, aes(x=reorder(format(Datos$Fecha,'%Y / %B'),Datos$Fecha), y=Datos$Rt))  +
+  ggtitle("Comportamiento de la Tasa de Reproducibilidad \n por mes y día") +
+  xlab("Meses") +
+  ylab("Rt") +
+  theme(
+    plot.title = element_text(color="blue", size=14, face="bold.italic"),
+    axis.title.x = element_text(color="black", size=14, face="bold"),
+    axis.title.y = element_text(color="black", size=14, face="bold")
+  ) +
+  geom_boxplot() +
+  facet_wrap(~Datos$Dia...10, scale="free")
+BoxRt
+```
+
+
+
+**NOTA:** Para guardar los gráficos como imagen *.jpg* basta con agregar la línea de código *jpeg("dirección de la carpeta en la que se desea guardar el gráfico/Nombre de la imagen.jpg", width = 1200, height = 781)*. Por ejemplo: *jpeg("~/Desktop/1 CoronavirusCostaRica/CoronavirusCostaRica/Graficos/Box Casos Dia.jpg", width = 1200, height = 781)*
+Esta línea se agrega al inicio del código de cada gráfico.

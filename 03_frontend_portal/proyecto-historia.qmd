@@ -1,0 +1,183 @@
+---
+title: "Red de Colaboración Institucional, Historia del Proyecto y Premios"
+subtitle: "Memoria científica del proyecto UCR 748-C0-245 y la alianza interinstitucional COVID-19 Costa Rica (2020–2026)"
+---
+
+::: {.banner-historico}
+**Un hito de articulación científica nacional:** El proyecto inscrito ante la Vicerrectoría de Investigación de la Universidad de Costa Rica **`748-C0-245` — «Análisis y simulación espacial de la Pandemia Covid-19 a nivel cantonal, para el caso de Costa Rica»** y la **Plataforma de Información para la Toma de Decisiones MS–UCR** integraron el esfuerzo coordinado de **8 unidades académicas de la UCR**, **otras universidades públicas (UNA, UNED, CONARE)** y **6 instituciones rectoras del Estado costarricense** para responder en tiempo real a la mayor crisis sanitaria del siglo.
+:::
+
+## 1. Red de Colaboración Interinstitucional (Unidades UCR y Aliados Nacionales)
+
+A continuación se destaca la red oficial documentada en los **visores Power BI** (*Visor 5.0*, *CoronavirusCostaRica*, *Covid-19*) y en los **16 Informes Conjuntos UCR–Ministerio de Salud–MIDEPLAN**:
+
+<div class="cards-grid-2">
+  <div class="portal-card">
+<div>
+<span class="badge-estado badge-archived">Universidad de Costa Rica · 8 Unidades</span>
+<h3>Red Académica Interna UCR</h3>
+<div class="logo-frame">
+<img src="assets/logos/logos_unidades_ucr.png" alt="Escudo de la Universidad de Costa Rica y logotipos de EAP, IIP, EEs, EG, Sede de Occidente Ingeniería Industrial, CCP y Observatorio del Desarrollo" style="max-width:240px; width:100%; height:auto;">
+</div>
+<ul>
+<li><strong>CIOdD</strong> — Centro de Investigación Observatorio del Desarrollo <em>(Unidad coordinadora)</em></li>
+<li><strong>EAP</strong> — Escuela de Administración Pública</li>
+<li><strong>EEs</strong> — Escuela de Estadística</li>
+<li><strong>EG</strong> — Escuela de Geografía</li>
+<li><strong>IIP</strong> — Instituto de Investigaciones Psicológicas</li>
+<li><strong>CCP</strong> — Centro Centroamericano de Población</li>
+<li><strong>Sede de Occidente</strong> — Carrera de Ingeniería Industrial</li>
+<li><strong>INISA</strong> — Instituto de Investigaciones en Salud</li>
+</ul>
+</div>
+  </div>
+
+  <div class="portal-card">
+<div>
+<span class="badge-estado badge-vigente">Sector Público y Universidades Estatales</span>
+<h3>Instituciones Públicas y Universidades Aliadas</h3>
+<div class="logos-strip">
+<img src="assets/logos/logo_minsa.png" alt="Logotipo del Ministerio de Salud de Costa Rica">
+<img src="assets/logos/logo_mideplan.png" alt="Logotipo de MIDEPLAN">
+<img src="assets/logos/logo_uned.png" alt="Logotipo de la Universidad Estatal a Distancia UNED">
+</div>
+<div class="logo-frame">
+<img src="assets/logos/logos_otros_aliados.png" alt="Logotipos de IMAS, CCSS Seguro Social, INEC y MICITT" style="max-width:100%; height:auto;">
+</div>
+<ul>
+<li><strong>Ministerio de Salud (MS)</strong> — Contraparte técnica rectora y fuente primaria diaria</li>
+<li><strong>MIDEPLAN</strong> — Índice de Desarrollo Social (IDS) y prospectiva territorial</li>
+<li><strong>CCSS</strong> — Datos hospitalarios (Salón/UCI), vacunación y Hospital Nacional de Niños</li>
+<li><strong>INEC</strong> — Proyecciones poblacionales cantonales y distritales, ECE y ENAHO</li>
+<li><strong>IMAS</strong> y <strong>MICITT</strong> — Articulación social y tecnológica</li>
+<li><strong>Universidad Nacional (UNA)</strong>, <strong>UNED</strong> y Subcomisión Gestión de Riesgo <strong>CONARE</strong></li>
+</ul>
+</div>
+  </div>
+</div>
+
+## 2. Historia y cronología de hitos (2020–2026)
+
+<div class="table-scroll">
+<table class="tabla-ucr">
+  <thead>
+<tr>
+<th scope="col">Periodo</th>
+<th scope="col">Hito científico e institucional</th>
+<th scope="col">Evidencia en el Megarepositorio</th>
+</tr>
+  </thead>
+  <tbody>
+<tr>
+<td><strong>Mar – May 2020</strong></td>
+<td>Inicio de la sistematización diaria ininterrumpida (6 marzo 2020), creación de la base maestra <code>COVID19CR.xlsx</code> (314 variables) y lanzamiento de los tableros en R/Shiny (<em>Territorio Vivo</em>) y Power BI.</td>
+<td><code>producto01</code>–<code>03</code>, reportes diarios UCR–OdD y Encuesta PYMES MEIC.</td>
+</tr>
+<tr>
+<td><strong>Jun – Nov 2020</strong></td>
+<td>Consolidación del proyecto <code>748-C0-245</code> con las 8 unidades UCR, MIDEPLAN y Ministerio de Salud. Desarrollo del <strong>Índice de Vulnerabilidad Sociosanitaria (ISS)</strong> cantonal/distrital, conglomerados, corredores y modelo de Probabilidad de Contención (P y Q).</td>
+<td>Informes Conjuntos UCR–MS–MIDEPLAN (1–7), Anexos Metodológicos 1–6 y <code>Visor 5.0.pbix</code>.</td>
+</tr>
+<tr>
+<td><strong>Dic 2020</strong></td>
+<td><strong>Reconocimientos y Premios Vicerrectoría de Investigación UCR (<code>VI-017</code> y <code>VI-022</code>)</strong>, respaldo del <strong>Fondo Especial COVID-19 / Estímulo a la Investigación 2021</strong> y ejecución del Plan Nacional de Capacitación a equipos del Ministerio de Salud.</td>
+<td>Videoteca de Premios VI-UCR y presentaciones Módulos 1–3 en la Biblioteca.</td>
+</tr>
+<tr>
+<td><strong>Mar 2021</strong></td>
+<td><strong>I Congreso «Un Año de COVID-19 en Costa Rica: Lecciones Aprendidas»</strong> con investigadores UCR, UNA y autoridades de salud.</td>
+<td>13 videos oficiales editados en la Videoteca y presentaciones en la Biblioteca.</td>
+</tr>
+<tr>
+<td><strong>2021 – May 2022</strong></td>
+<td>Informes Conjuntos 8 al 16, modelos SEAIHR/ARIMA, cobertura distrital de 487 distritos, Antología CIOdD-UCR 2021, Encuesta Actualidades 2021 y <strong>II Congreso «Dos Años de COVID-19»</strong> (marzo 2022).</td>
+<td>543 PDFs propios, 20 visores Power BI (hasta 52 págs.) y 13 manuales R Markdown.</td>
+</tr>
+<tr>
+<td><strong>30 – 31 May 2022</strong></td>
+<td>Cierre de <strong>816 días consecutivos</strong> de monitoreo diario tras el ciberataque institucional a la CCSS; reconversión a vigilancia semanal continua (235 SE hasta agosto 2024) y encuestas de Mascarillas y II Encuesta COVID-19.</td>
+<td><code>producto04_serie_semanal_post_apagon</code> y encuestas anonimizadas.</td>
+</tr>
+<tr>
+<td><strong>2026</strong></td>
+<td>Curación SHA-256 (21,123 → 4,901 activos), anonimización Ley 8968 (<i>k</i> &ge; 5), auditoría de ciberseguridad (8/8 PASS) y creación del sistema y portal <strong>MEGAREPOSITORIO COVID-19 Costa Rica</strong> por <strong>MSI. Agustín Gómez Meléndez</strong> (CIOdD-UCR), desarrollado con el apoyo de una licencia especial de <strong>Google Antigravity</strong>.</td>
+<td>Portal estático accesible WCAG 2.2 AA con SIG dual cantonal/distrital (<code>GNU GPL-3.0-only</code>).</td>
+</tr>
+  </tbody>
+</table>
+</div>
+
+## 3. Premios, fondos concursables y reconocimientos recibidos
+
+<div class="cards-grid">
+  <div class="portal-card">
+<div>
+<span class="badge-estado badge-vigente">Diciembre 2020 · UCR</span>
+<h3>Reconocimientos Vicerrectoría de Investigación UCR (VI-017 y VI-022)</h3>
+<p>Distinción institucional de la Vicerrectoría de Investigación de la Universidad de Costa Rica a los proyectos de mayor aporte científico y social durante la pandemia de COVID-19.</p>
+</div>
+<a class="btn-ucr-sec" href="videoteca-eventos.html">Ver videos del reconocimiento</a>
+  </div>
+
+  <div class="portal-card">
+<div>
+<span class="badge-estado badge-archived">2020–2021 · Fondos Concursables</span>
+<h3>Fondo Especial COVID-19 y Estímulo a la Investigación (VI-UCR)</h3>
+<p>Respaldo institucional al proyecto interdisciplinario <code>748-C0-245</code> dentro de la convocatoria de proyectos transdisciplinarios COVID-19 de la Vicerrectoría de Investigación UCR.</p>
+</div>
+<a class="btn-ucr-sec" href="hemeroteca-informes.html">Consultar informes resultantes</a>
+  </div>
+
+  <div class="portal-card">
+<div>
+<span class="badge-estado badge-postapagon">2020–2021 · Incidencia Nacional y Esri</span>
+<h3>Mención en Conferencia Nacional, Adopción MS–MIDEPLAN y Esri 2021</h3>
+<p>Reconocimiento público en conferencia nacional (20 agosto 2020), adopción oficial de la plataforma por el Ministerio de Salud y ponencia invitada en la <em>Reunión de Usuarios Esri Geotecnologías 2021</em>.</p>
+</div>
+<a class="btn-ucr-sec" href="biblioteca-recursos.html">Ver presentaciones y mención</a>
+  </div>
+</div>
+
+## 4. Equipo interdisciplinario, contraparte técnica y asistentes
+
+*(Nómina consolidada a partir de los documentos del proyecto `748-C0-245`, `Perfil de investigadores (as)` y créditos oficiales de los visores Power BI y Shiny. Por cumplimiento de la Ley N.º 8968 se publican únicamente nombres, roles académicos e institucionales.)*
+
+<div class="table-scroll">
+<table class="tabla-ucr">
+  <thead>
+<tr>
+<th scope="col">Persona participante</th>
+<th scope="col">Rol en el proyecto</th>
+<th scope="col">Unidad académica / Institución</th>
+</tr>
+  </thead>
+  <tbody>
+<tr><td><strong>MSI. Agustín Gómez Meléndez</strong></td><td>Investigador Principal · Conceptualización, Coordinación y Sistematización</td><td>Centro de Investigación Observatorio del Desarrollo (CIOdD) y Escuela de Estadística, UCR</td></tr>
+<tr><td><strong>Dr. Guaner Rojas Rojas</strong></td><td>Investigador Asociado · Modelado Estadístico Bayesiano y <i>R</i><sub>t</sub></td><td>Instituto de Investigaciones Psicológicas (IIP) y Escuela de Estadística, UCR</td></tr>
+<tr><td><strong>Ing. Rodolfo Romero Redondo</strong></td><td>Investigador Asociado · Gestión de Riesgos y Sistemas de Información</td><td>Escuela de Administración Pública (EAP) / Subcomisión Gestión de Riesgo CONARE, UCR</td></tr>
+<tr><td><strong>Dr. Gilbert Brenes Camacho</strong></td><td>Investigador Asociado · Demografía y Salud de la Población</td><td>Centro Centroamericano de Población (CCP) y Escuela de Estadística, UCR</td></tr>
+<tr><td><strong>M.Sc. Melvin Arnoldo Lizano Araya</strong></td><td>Investigador Asociado · Geomática, Cartografía y Análisis Espacial SIG</td><td>Escuela de Geografía, UCR</td></tr>
+<tr><td><strong>M.Sc. Carlos Alonso von Marschall Murillo</strong></td><td>Investigador Asociado · Estadística y Prospectiva Estratégica</td><td>Escuela de Estadística (UCR) y MIDEPLAN</td></tr>
+<tr><td><strong>Ing. Diego Quirós Morales</strong></td><td>Investigador Asociado · Ingeniería de Datos y Plataformas TI</td><td>Escuela de Estadística, UCR</td></tr>
+<tr><td><strong>Lic. Eric Morales Mora</strong></td><td>Investigador Colaborador · Salud Pública</td><td>Instituto de Investigaciones en Salud (INISA), UCR</td></tr>
+<tr><td><strong>Dr. Juan José Romero Zúñiga</strong></td><td>Investigador Colaborador · Epidemiología (Director Maestría Epidemiología)</td><td>Universidad Nacional (UNA)</td></tr>
+<tr><td><strong>Lic. Leonardo Castellón Rodríguez</strong></td><td>Apoyo Directivo e Institucional</td><td>Dirección, Escuela de Administración Pública (EAP), UCR</td></tr>
+<tr><td><strong>Luis Fernando Salazar Alvarado</strong></td><td>Investigador Colaborador · Gestión de Emergencias y Calidad</td><td>Escuela de Administración Pública (EAP), UCR</td></tr>
+<tr><td><strong>Ing. María del Mar Pacheco Rojas</strong></td><td>Investigadora Asociada · Ingeniería Industrial y Procesos</td><td>Sede de Occidente, UCR</td></tr>
+<tr><td><strong>Ing. Paula María Ramírez Alfaro</strong></td><td>Investigadora Asociada · Ingeniería Industrial</td><td>Sede de Occidente, UCR</td></tr>
+<tr><td><strong>Ing. Ronny Pacheco Segura</strong></td><td>Investigador Asociado · Ingeniería Industrial</td><td>Sede de Occidente, UCR</td></tr>
+<tr><td><strong>Ing. Carlos Villalobos Araya</strong></td><td>Investigador Asociado · Ingeniería de Calidad y Estadística</td><td>Sede de Occidente, UCR</td></tr>
+<tr><td><strong>Flor Murillo Rodríguez &amp; Federico Ugalde Montero</strong></td><td>Contraparte Técnica Institucional</td><td>Ministerio de Salud de Costa Rica</td></tr>
+<tr><td><strong>Keylor Castro Chacón &amp; Tania Rivas Chaves</strong></td><td>Enlaces Técnicos Institucionales</td><td>Ministerio de Salud de Costa Rica</td></tr>
+<tr><td><strong>Licda. Catalina Artavia Pereira</strong></td><td>Investigadora / Asistente · Minería de Datos y Gestión Pública</td><td>Escuela de Administración Pública (EAP), UCR</td></tr>
+<tr><td><strong>Amram Esteban Aragón Ramírez</strong></td><td>Asistente de Investigación · Programación en R y Visor Shiny</td><td>Observatorio del Desarrollo (CIOdD), UCR</td></tr>
+<tr><td><strong>Camila Aguilar Gómez</strong></td><td>Asistente de Investigación · Programación en R y Visualización</td><td>Observatorio del Desarrollo (CIOdD), UCR</td></tr>
+<tr><td><strong>Isai O. Ugalde A., Keicy Ureña y Sebastián Cruz</strong></td><td>Asistentes de Investigación · Datos y Visores</td><td>Observatorio del Desarrollo (CIOdD), UCR</td></tr>
+<tr><td><strong>Estudiantes de Práctica Profesional de Estadística y TC-677</strong></td><td>Análisis territorial, reportes, antología y apoyo operativo</td><td>Observatorio del Desarrollo (CIOdD) y Escuela de Estadística, UCR</td></tr>
+  </tbody>
+</table>
+</div>
+
+::: {.banner-historico}
+**Autoría diferenciada y reconocimiento tecnológico:** La nómina anterior corresponde a las investigaciones, datos, informes y modelos históricos colectivos del **Proyecto UCR 748-C0-245 (2020–2024)**, de uso libre bajo licencia **CC BY 4.0** (materiales y datos) y **GNU GPL-3.0-only** (modelos históricos). Por su parte, el **sistema MEGAREPOSITORIO, la arquitectura ETL reproducible y el portal web (2026)** fueron creados exclusivamente por **MSI. Agustín Gómez Meléndez** (afiliación institucional: CIOdD-UCR, software libre `GNU GPL-3.0-only`). Desarrollado con el apoyo de una licencia especial de **Google Antigravity** para ingeniería, curación científica y desarrollo del portal. Consulte el [esquema completo de doble citación en el Glosario](glosario.html#licenciamiento-y-citacion).
+:::

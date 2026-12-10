@@ -1,0 +1,330 @@
+{
+  "_instrucciones": "Pegue la URL pública de YouTube en el campo 'youtube_url' para cada evento que ya esté publicado en YouTube (ej. https://www.youtube.com/watch?v=...). Luego vuelva a ejecutar 08_curar_videoteca_y_activos_web.py y re-compile Quarto. Los videos con URL mostrarán el botón 'Ver en YouTube' tanto en local como en GitHub Pages.",
+  "actualizado": "2026-12-08",
+  "total_curados": 46,
+  "total_con_youtube": 0,
+  "videos": [
+    {
+      "id": "rt-agosto",
+      "coleccion": "Animaciones Cartográficas (Rt y Riesgo)",
+      "titulo": "Animación Cartográfica: Evolución Territorial de Rt (Agosto 2020 · Corte 1)",
+      "archivo": "Rt-Agosto.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "rtagosto3",
+      "coleccion": "Animaciones Cartográficas (Rt y Riesgo)",
+      "titulo": "Animación Cartográfica: Evolución Territorial de Rt (Agosto 2020 · Corte 2)",
+      "archivo": "RTAgosto3.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "r-t-evoluci-n4",
+      "coleccion": "Animaciones Cartográficas (Rt y Riesgo)",
+      "titulo": "Animación Cartográfica: Evolución Territorial de Rt (Agosto 2020 · Corte 3)",
+      "archivo": "R-t Evolución4.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "rtagosto29",
+      "coleccion": "Animaciones Cartográficas (Rt y Riesgo)",
+      "titulo": "Animación Cartográfica: Evolución Territorial de Rt (29 de agosto de 2020)",
+      "archivo": "RTAgosto29.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "mortalidad-y-morbilidad-2021",
+      "coleccion": "Animaciones Cartográficas (Rt y Riesgo)",
+      "titulo": "Animación Cartográfica: Mortalidad y Morbilidad Cantonal 2021",
+      "archivo": "Mortalidad y Morbilidad 2021.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "indice-de-riesgo-de-contagio-por-covid-19-sd-480p",
+      "coleccion": "Animaciones Cartográficas (Rt y Riesgo)",
+      "titulo": "Animación Cartográfica: Índice de Riesgo de Contagio por COVID-19 (2020–2022)",
+      "archivo": "Indice de Riesgo de Contagio por Covid-19 - SD 480p.mov",
+      "youtube_url": ""
+    },
+    {
+      "id": "plataforma-prototipo-covid-19-m-de-salud-ucr",
+      "coleccion": "Eventos Generales y Cápsulas Divulgativas CIOdD-UCR",
+      "titulo": "Presentación Institucional: Prototipo de Plataforma COVID-19 (Ministerio de Salud – UCR)",
+      "archivo": "plataforma prototipo covid 19 m de salud ucr.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "video-informativo-016-tasa-rt-17-10-2020",
+      "coleccion": "Eventos Generales y Cápsulas Divulgativas CIOdD-UCR",
+      "titulo": "Cápsula Explicativa CIOdD-UCR: ¿Qué es la Tasa de Reproducción Efectiva (Rt)?",
+      "archivo": "Video informativo-016-Tasa Rt-17-10-2020.mov",
+      "youtube_url": ""
+    },
+    {
+      "id": "seair-epidemic-spreading-modeling-of-covid19-for-costa-rica",
+      "coleccion": "Eventos Generales y Cápsulas Divulgativas CIOdD-UCR",
+      "titulo": "Ponencia Científica: SEAIR Epidemic Spreading Modeling of COVID-19 for Costa Rica (SIMMAC)",
+      "archivo": "SEAIR Epidemic Spreading modeling of Covid19 for Costa Rica.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "4-ola-covid-19",
+      "coleccion": "Eventos Generales y Cápsulas Divulgativas CIOdD-UCR",
+      "titulo": "Cápsula Divulgativa CIOdD-UCR: Análisis de la 4.ª Ola COVID-19",
+      "archivo": "4 ola Covid-19.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "proceso-hospitalizaci-n-covid-19",
+      "coleccion": "Eventos Generales y Cápsulas Divulgativas CIOdD-UCR",
+      "titulo": "Cápsula Divulgativa CIOdD-UCR: Dinámica del Proceso de Hospitalización",
+      "archivo": "Proceso Hospitalización Covid-19.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "indice-sociosanitario-covid-19",
+      "coleccion": "Eventos Generales y Cápsulas Divulgativas CIOdD-UCR",
+      "titulo": "Cápsula Divulgativa CIOdD-UCR: Índice Sociosanitario COVID-19",
+      "archivo": "Indice Sociosanitario Covid-19.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "5-ola-covid-19-ciodd-ucr",
+      "coleccion": "Eventos Generales y Cápsulas Divulgativas CIOdD-UCR",
+      "titulo": "Cápsula Divulgativa CIOdD-UCR: Análisis de la 5.ª Ola COVID-19",
+      "archivo": "5 ola Covid-19 CIODD-UCR.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "comportamiento-fallecimientos-covid-19",
+      "coleccion": "Eventos Generales y Cápsulas Divulgativas CIOdD-UCR",
+      "titulo": "Cápsula Divulgativa CIOdD-UCR: Comportamiento de Fallecimientos por COVID-19",
+      "archivo": "Comportamiento Fallecimientos Covid-19.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "estado-actual-covid-19-en-cr-ante-hackeo-ccss",
+      "coleccion": "Eventos Generales y Cápsulas Divulgativas CIOdD-UCR",
+      "titulo": "Cápsula Divulgativa CIOdD-UCR: Estado del COVID-19 ante la Ruptura Estadística (Hackeo CCSS)",
+      "archivo": "Estado actual Covid-19 en CR ante Hackeo CCSS.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "datos-encuesta-mascarilla",
+      "coleccion": "Eventos Generales y Cápsulas Divulgativas CIOdD-UCR",
+      "titulo": "Presentación de Resultados: Encuesta Nacional sobre Uso de Mascarillas (Jun 2022)",
+      "archivo": "Datos Encuesta Mascarilla.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "modelo-7-ola-mundo-y-cr-a-2022-2023",
+      "coleccion": "Eventos Generales y Cápsulas Divulgativas CIOdD-UCR",
+      "titulo": "Cápsula Divulgativa CIOdD-UCR: Escenarios de 7.ª Ola en el Mundo y Costa Rica (2022–2023)",
+      "archivo": "Modelo 7 ola mundo y CR a 2022-2023.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "video-covid-19-se41-ciodd",
+      "coleccion": "Eventos Generales y Cápsulas Divulgativas CIOdD-UCR",
+      "titulo": "Boletín Audiovisual CIOdD-UCR: Situación Epidemiológica Semana Epidemiológica 41 (2022)",
+      "archivo": "Video COVID-19 SE41 CIOdD.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "aspectos-metodol-gicos-de-la-ii-encuesta-covid-19-cr",
+      "coleccion": "Eventos Generales y Cápsulas Divulgativas CIOdD-UCR",
+      "titulo": "Presentación Pública: Aspectos Metodológicos de la II Encuesta Nacional COVID-19 (2022)",
+      "archivo": "Aspectos Metodológicos de la II Encuesta Covid-19 CR.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "resultados-ii-encuesta-covid-19-cr",
+      "coleccion": "Eventos Generales y Cápsulas Divulgativas CIOdD-UCR",
+      "titulo": "Presentación Pública: Resultados de la II Encuesta Nacional COVID-19 (Oct 2022)",
+      "archivo": "Resultados II Encuesta Covid-19 CR.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "uso-mascarilla-ii-encuesta-covid-19-ciodd-ucr",
+      "coleccion": "Eventos Generales y Cápsulas Divulgativas CIOdD-UCR",
+      "titulo": "Presentación Pública: Uso de Mascarilla en la II Encuesta Nacional COVID-19",
+      "archivo": "Uso mascarilla II Encuesta Covid-19 CIOdD-UCr.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "reporte-covid-19-internamientos",
+      "coleccion": "Eventos Generales y Cápsulas Divulgativas CIOdD-UCR",
+      "titulo": "Boletín Audiovisual CIOdD-UCR: Reporte de Internamientos COVID-19 (Feb 2023)",
+      "archivo": "Reporte Covid-19 Internamientos.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "tendencia-2023-covid-19",
+      "coleccion": "Eventos Generales y Cápsulas Divulgativas CIOdD-UCR",
+      "titulo": "Boletín Audiovisual CIOdD-UCR: Tendencias Epidemiológicas COVID-19 en 2023",
+      "archivo": "Tendencia 2023 Covid-19.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "escenario-covid-19-cr-2023-ciodd",
+      "coleccion": "Eventos Generales y Cápsulas Divulgativas CIOdD-UCR",
+      "titulo": "Presentación Pública CIOdD-UCR: Escenario COVID-19 Costa Rica 2023",
+      "archivo": "Escenario Covid-19 CR 2023 CIOdD.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "video-1-gilbert-melvin-guaner-edit",
+      "coleccion": "I Congreso: 1 Año de COVID-19 (Mar 2021)",
+      "titulo": "I Congreso (Video 1): Análisis Estadístico y Modelado — Dr. Gilbert Brenes, M.Sc. Melvin Lizano y Dr. Guaner Rojas",
+      "archivo": "VIDEO 1. GILBERT MELVIN GUANER_Edit.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "video-2-dr-luis-rosero-b-edit-1",
+      "coleccion": "I Congreso: 1 Año de COVID-19 (Mar 2021)",
+      "titulo": "I Congreso (Video 2): Ponencia Magistral — Dr. Luis Rosero-Bixby",
+      "archivo": "VIDEO 2. Dr. Luis Rosero-B_Edit_1.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "video-3-dr-juan-jose-romero-edit",
+      "coleccion": "I Congreso: 1 Año de COVID-19 (Mar 2021)",
+      "titulo": "I Congreso (Video 3): Epidemiología y Evolución de la Pandemia — Dr. Juan José Romero",
+      "archivo": "Video 3. Dr Juan Jose Romero_Edit.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "video-5-gesti-n-institucional",
+      "coleccion": "I Congreso: 1 Año de COVID-19 (Mar 2021)",
+      "titulo": "I Congreso (Video 5): Gestión Institucional ante la Pandemia",
+      "archivo": "VIDEO 5. Gestión Institucional.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "video-4-agust-n-g-mez",
+      "coleccion": "I Congreso: 1 Año de COVID-19 (Mar 2021)",
+      "titulo": "I Congreso (Video 4): Observatorio del Desarrollo y Gestión de Datos — MSI. Agustín Gómez Meléndez",
+      "archivo": "Video 4 Agustín Gómez.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "video-6-medidas-de-contenci-n",
+      "coleccion": "I Congreso: 1 Año de COVID-19 (Mar 2021)",
+      "titulo": "I Congreso (Video 6): Medidas de Contención Sanitaria",
+      "archivo": "Video 6. Medidas de Contención.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "canal-ucr-protocolos",
+      "coleccion": "I Congreso: 1 Año de COVID-19 (Mar 2021)",
+      "titulo": "I Congreso: Cápsula Canal UCR — Protocolos y Ciencia Abierta",
+      "archivo": "Canal UCR protocolos.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "rodolfo-romero-docente-e-investigardor-de-la-ucr",
+      "coleccion": "I Congreso: 1 Año de COVID-19 (Mar 2021)",
+      "titulo": "I Congreso: Gestión del Riesgo Territorial — Ing. Rodolfo Romero Redondo",
+      "archivo": "Rodolfo Romero Docente e Investigardor de la UCR.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "gmt20210315-220911-lecciones-1920x1120",
+      "coleccion": "I Congreso: 1 Año de COVID-19 (Mar 2021)",
+      "titulo": "I Congreso: Sesión Completa «Lecciones Aprendidas a un Año del COVID-19» (15 mar 2021)",
+      "archivo": "GMT20210315-220911_Lecciones-_1920x1120.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "observatorio-del-desarrollo-master-hd",
+      "coleccion": "I Congreso: 1 Año de COVID-19 (Mar 2021)",
+      "titulo": "I Congreso: Video Institucional Máster HD — Observatorio del Desarrollo (CIOdD-UCR)",
+      "archivo": "Observatorio del desarrollo_Master HD.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "lecciones-a-un-a-o-del-covid-19-en-costa-rica",
+      "coleccion": "I Congreso: 1 Año de COVID-19 (Mar 2021)",
+      "titulo": "I Congreso: Síntesis «Lecciones a un Año del COVID-19 en Costa Rica»",
+      "archivo": "Lecciones a un año del Covid-19 en Costa Rica.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "video-7-simulaci-n",
+      "coleccion": "I Congreso: 1 Año de COVID-19 (Mar 2021)",
+      "titulo": "I Congreso (Video 7): Modelado y Simulación Matemática",
+      "archivo": "Video 7. Simulación.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "video-8-covid-19-asistentes",
+      "coleccion": "I Congreso: 1 Año de COVID-19 (Mar 2021)",
+      "titulo": "I Congreso (Video 8): Experiencia de Personas Asistentes de Investigación",
+      "archivo": "Video 8. Covid-19 Asistentes.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "lecciones-aprendidas-2-a-os-de-covid-19-actividad-3-marzo",
+      "coleccion": "II Congreso: 2 Años de COVID-19 (Mar 2022)",
+      "titulo": "II Congreso: Actividad Central «Lecciones Aprendidas a 2 Años» (3 mar 2022)",
+      "archivo": "Lecciones Aprendidas 2 años de Covid-19 Actividad 3 Marzo.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "dos-a-os-del-covid-19-en-cr",
+      "coleccion": "II Congreso: 2 Años de COVID-19 (Mar 2022)",
+      "titulo": "II Congreso: Síntesis Audiovisual «Dos Años del COVID-19 en CR»",
+      "archivo": "Dos Años del Covid-19 en CR.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "2-a-os-covid-19",
+      "coleccion": "II Congreso: 2 Años de COVID-19 (Mar 2022)",
+      "titulo": "II Congreso: Video Inaugural «Dos Años de COVID-19 en Costa Rica»",
+      "archivo": "2 años Covid-19.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "an-lisis-epidemiol-gico-covid19-2-a-os-alta",
+      "coleccion": "II Congreso: 2 Años de COVID-19 (Mar 2022)",
+      "titulo": "II Congreso: Mesa de Análisis Epidemiológico (2 Años de COVID-19)",
+      "archivo": "Análisis Epidemiológico Covid19 2 años Alta.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "el-papel-de-los-medios-de-comunicaci-n-alta",
+      "coleccion": "II Congreso: 2 Años de COVID-19 (Mar 2022)",
+      "titulo": "II Congreso: Mesa «El Papel de los Medios de Comunicación»",
+      "archivo": "El papel de los medios de Comunicación Alta.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "el-proceso-de-vacunaci-n-alta",
+      "coleccion": "II Congreso: 2 Años de COVID-19 (Mar 2022)",
+      "titulo": "II Congreso: Mesa «El Proceso de Vacunación en Costa Rica»",
+      "archivo": "El proceso de Vacunación Alta.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "metodos-y-modelos-alta",
+      "coleccion": "II Congreso: 2 Años de COVID-19 (Mar 2022)",
+      "titulo": "II Congreso: Mesa «Métodos y Modelos Matemáticos y Estadísticos»",
+      "archivo": "Metodos y modelos Alta.mp4",
+      "youtube_url": ""
+    },
+    {
+      "id": "009-video-premio-vi-017-guaner-rojas-2020-12-09-a-la-s-11-38-19",
+      "coleccion": "Premios Vicerrectoría de Investigación UCR (Dic 2020)",
+      "titulo": "Premio Vicerrectoría de Investigación UCR (VI-017) — Dr. Guaner Rojas Rojas",
+      "archivo": "009. Video premio VI-017_Guaner Rojas_2020-12-09 a la(s) 11.38.19.mov",
+      "youtube_url": ""
+    },
+    {
+      "id": "011-video-premio-vi-022-9-12-2020",
+      "coleccion": "Premios Vicerrectoría de Investigación UCR (Dic 2020)",
+      "titulo": "Premio Vicerrectoría de Investigación UCR (VI-022) — Proyecto COVID-19 CIOdD-UCR",
+      "archivo": "011. Video Premio VI-022_9_12_2020.mov",
+      "youtube_url": ""
+    }
+  ]
+}
