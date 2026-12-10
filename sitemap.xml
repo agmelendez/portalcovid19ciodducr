@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://agmelendez.github.io/portalcovid19ciodducr/datos-abiertos.html</loc>
-    <lastmod>2026-12-08T14:55:58.744Z</lastmod>
+    <lastmod>2026-12-10T17:31:15.003Z</lastmod>
   </url>
   <url>
     <loc>https://agmelendez.github.io/portalcovid19ciodducr/manual-documentacion-arima.html</loc>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://agmelendez.github.io/portalcovid19ciodducr/pediatria-hnn-y-respiratoria.html</loc>
-    <lastmod>2026-12-03T21:04:47.823Z</lastmod>
+    <lastmod>2026-12-10T17:31:38.405Z</lastmod>
   </url>
   <url>
     <loc>https://agmelendez.github.io/portalcovid19ciodducr/glosario.html</loc>
@@ -30,7 +30,7 @@
   </url>
   <url>
     <loc>https://agmelendez.github.io/portalcovid19ciodducr/index.html</loc>
-    <lastmod>2026-12-08T14:56:24.847Z</lastmod>
+    <lastmod>2026-12-10T17:31:53.870Z</lastmod>
   </url>
   <url>
     <loc>https://agmelendez.github.io/portalcovid19ciodducr/manual-documentacion-seaihr-1.html</loc>
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://agmelendez.github.io/portalcovid19ciodducr/hemeroteca-informes.html</loc>
-    <lastmod>2026-12-08T14:55:37.501Z</lastmod>
+    <lastmod>2026-12-10T17:31:38.421Z</lastmod>
   </url>
   <url>
     <loc>https://agmelendez.github.io/portalcovid19ciodducr/manual-documentacion-modelados-olas2.html</loc>
@@ -46,7 +46,7 @@
   </url>
   <url>
     <loc>https://agmelendez.github.io/portalcovid19ciodducr/en-index.html</loc>
-    <lastmod>2026-12-08T14:56:17.972Z</lastmod>
+    <lastmod>2026-12-10T17:31:38.448Z</lastmod>
   </url>
   <url>
     <loc>https://agmelendez.github.io/portalcovid19ciodducr/manual-documentacion-covid-polinomial02.html</loc>
@@ -54,15 +54,19 @@
   </url>
   <url>
     <loc>https://agmelendez.github.io/portalcovid19ciodducr/modelos-y-sistema-r.html</loc>
-    <lastmod>2026-12-08T14:55:37.527Z</lastmod>
+    <lastmod>2026-12-10T17:31:53.888Z</lastmod>
   </url>
   <url>
     <loc>https://agmelendez.github.io/portalcovid19ciodducr/en-open-data.html</loc>
-    <lastmod>2026-12-08T14:55:58.755Z</lastmod>
+    <lastmod>2026-12-10T17:31:38.434Z</lastmod>
+  </url>
+  <url>
+    <loc>https://agmelendez.github.io/portalcovid19ciodducr/continuidad-2024-2026.html</loc>
+    <lastmod>2026-12-10T17:34:28.917Z</lastmod>
   </url>
   <url>
     <loc>https://agmelendez.github.io/portalcovid19ciodducr/vigilancia.html</loc>
-    <lastmod>2026-11-26T20:09:25.785Z</lastmod>
+    <lastmod>2026-12-10T17:31:14.987Z</lastmod>
   </url>
   <url>
     <loc>https://agmelendez.github.io/portalcovid19ciodducr/accesibilidad.html</loc>
@@ -106,7 +110,7 @@
   </url>
   <url>
     <loc>https://agmelendez.github.io/portalcovid19ciodducr/en-about.html</loc>
-    <lastmod>2026-12-03T21:31:29.458Z</lastmod>
+    <lastmod>2026-12-10T17:33:41.788Z</lastmod>
   </url>
   <url>
     <loc>https://agmelendez.github.io/portalcovid19ciodducr/mapa-cantonal.html</loc>

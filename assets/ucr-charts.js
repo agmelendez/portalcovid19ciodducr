@@ -226,25 +226,32 @@
       t.textContent = cfg.hLine.label;
     }
 
-    // Vertical reference line (e.g., Ciberataque CCSS)
-    if (cfg.vLine) {
+    // Vertical reference line(s) (e.g., Ciberataque CCSS, Continuidad Boletines MINSA)
+    const vList = Array.isArray(cfg.vLines) ? cfg.vLines : (cfg.vLine ? [cfg.vLine] : []);
+    vList.forEach((vl, vIdx) => {
+      if (!vl || !vl.date) return;
       let idx = 0;
-      for (let i = 0; i < n; i++) if (dates[i] <= cfg.vLine.date) idx = i;
+      for (let i = 0; i < n; i++) if (dates[i] <= vl.date) idx = i;
       const x = xOf(idx);
+      const col = vl.color || "#9E3447";
       el("line", {
         x1: x, y1: m.t, x2: x, y2: m.t + ph,
-        stroke: cfg.vLine.color || "#9E3447", "stroke-width": "2", "stroke-dasharray": "4,4"
+        stroke: col, "stroke-width": "2", "stroke-dasharray": "4,4"
       }, svg);
+      const lblTxt = String(vl.label || "");
+      const boxW = Math.min(275, Math.max(170, lblTxt.length * 6.8 + 18));
+      const boxY = m.t + 6 + (vIdx % 3) * 28;
+      const boxX = Math.max(m.l + 4, Math.min(x + 6, W - m.r - boxW - 4));
       el("rect", {
-        x: Math.min(x + 6, W - m.r - 235), y: m.t + 6, width: 230, height: 24,
-        fill: "#FFF8F2", stroke: cfg.vLine.color || "#9E3447", "stroke-width": "1"
+        x: boxX, y: boxY, width: boxW, height: 24,
+        fill: "#FFF8F2", stroke: col, "stroke-width": "1"
       }, svg);
       const lbl = el("text", {
-        x: Math.min(x + 13, W - m.r - 228), y: m.t + 22,
-        fill: cfg.vLine.color || "#9E3447", "font-size": "12", "font-weight": "700"
+        x: boxX + 8, y: boxY + 16,
+        fill: col, "font-size": "11.5", "font-weight": "700"
       }, svg);
-      lbl.textContent = cfg.vLine.label;
-    }
+      lbl.textContent = lblTxt;
+    });
 
     // Interactive crosshair + point dots + accessible status readout
     const guide = el("line", {
